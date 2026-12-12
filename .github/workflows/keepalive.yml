@@ -1,0 +1,11 @@
+name: Keep the live engine awake
+# Render's free plan sleeps after 15 idle minutes; a light ping keeps custom calculations fast.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS -m 120 https://gridfuture-ai.onrender.com/api/rebuild/status || true

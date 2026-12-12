@@ -6,10 +6,10 @@
 <title>GridFuture AI - Global electricity market intelligence</title>
 <meta name="description" content="See where electricity demand, prices and clean energy are heading in every country, with forecasts, what-if scenarios and openly stated methods.">
 <meta name="theme-color" content="#14251f">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="GridFuture">
@@ -25,7 +25,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
   <nav class="side" aria-label="Main">
-    <a class="brand" href="#/home"><img class="logo" src="/icon.svg" alt="" width="30" height="30"><span>GridFuture<b>AI</b></span></a>
+    <a class="brand" href="#/home"><img class="logo" src="icon.svg" alt="" width="30" height="30"><span>GridFuture<b>AI</b></span></a>
     <div class="navgroup">Explore</div>
     <a href="#/home" data-r="home">Start here</a>
     <a href="#/overview" data-r="overview">1 &middot; Global overview</a>
@@ -62,9 +62,10 @@
     <footer class="foot">GridFuture AI &middot; research prototype &middot; Forecasts are model estimates with uncertainty, not guarantees, and not investment advice. Data: Ember, World Bank, IMF (via OWID), NREL, US EIA &mdash; see Methods.</footer>
   </div>
 </div>
+<div class="waking" id="waking" hidden role="status">Waking up the live forecasting engine for this custom calculation. The first one can take up to a minute&hellip;</div>
 <div class="iosmodal" id="iosHint" hidden role="dialog" aria-modal="true" aria-labelledby="iosT">
   <div class="iosbox">
-    <img src="/icon-192.png" alt="" width="64" height="64">
+    <img src="icon-192.png" alt="" width="64" height="64">
     <h3 id="iosT">Add GridFuture to your Home Screen</h3>
     <ol><li>Tap the <b>Share</b> button <svg viewBox="0 0 24 24" width="17" height="17" aria-label="Share icon"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. GridFuture opens full-screen like an app.</li></ol>
     <button class="btn" id="iosClose">Got it</button>
@@ -76,7 +77,7 @@
 (function(){
   var btn=document.getElementById('installBtn'), hint=document.getElementById('iosHint'), deferred=null;
   var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-  if('serviceWorker' in navigator) addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});
+  if('serviceWorker' in navigator) addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
   if(standalone) return;
   addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;btn.hidden=false});
   addEventListener('appinstalled',function(){btn.hidden=true;deferred=null});

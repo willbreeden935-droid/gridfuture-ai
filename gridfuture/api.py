@@ -17,7 +17,10 @@ from .config import RAW, ROOT, WEB
 
 app = FastAPI(title="GridFuture AI", docs_url="/api/docs")
 _rebuild = dict(running=False, last=None, reason=None)
-app.add_middleware(GZipMiddleware, minimum_size=1500)   # smaller downloads = faster pages
+app.add_middleware(GZipMiddleware, minimum_size=1500)
+from fastapi.middleware.cors import CORSMiddleware
+# the public GitHub Pages copy of the site calls this server for custom (not precomputed) calculations
+app.add_middleware(CORSMiddleware, allow_origins=["https://willbreeden935-droid.github.io"], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])   # smaller downloads = faster pages
 
 # --- Shared-link safety -------------------------------------------------------------------
 # When the site is reached through a public tunnel, visitors can look at and use everything,

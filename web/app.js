@@ -15,8 +15,19 @@ const grp = g => { const o = {}; STACK.forEach(k => o[k] = k === 'bio' ? g.bioen
 const cname = iso => (S.meta.countries.find(c => c.iso3 === iso) || {}).name || iso;
 const scnName = id => (S.meta.scenarios.find(s => s.id === id) || {}).name || id;
 
+// On GitHub Pages the site reads precomputed answers (instant); anything not precomputed goes to the live engine on Render.
+const LIVE = /github\.io$/.test(location.hostname) ? 'https://gridfuture-ai.onrender.com' : '';
+const skey = p => 'sapi/' + p.replace(/[^A-Za-z0-9._-]/g, '_') + '.json';
+let QA = null, wakeT = null;
+function waking(on) { const w = document.getElementById('waking'); if (w) w.hidden = !on; }
 async function api(path, body) {
-  const r = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined);
+  if (LIVE && !body) { try { const r = await fetch(skey(path)); if (r.ok) return await r.json(); } catch (e) { } }
+  if (LIVE && path === 'assistant') { QA = QA || await fetch('sapi/assistant_answers.json').then(r => r.json()).catch(() => ({})); if (QA[body.question]) return QA[body.question]; }
+  if (LIVE) { clearTimeout(wakeT); wakeT = setTimeout(() => waking(true), 2500); }
+  let r;
+  try { r = await fetch(LIVE + '/api/' + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : undefined); }
+  catch (e) { throw new Error(LIVE ? 'The live forecasting engine could not be reached. Please try again in a minute.' : e.message); }
+  finally { if (LIVE) { clearTimeout(wakeT); waking(false); } }
   const j = await r.json();
   if (j && j.error) throw new Error(j.error);
   return j;
@@ -122,7 +133,7 @@ P.home = async () => {
 
 async function ensureGeo() {
   if (S.geo) return;
-  const g = await (await fetch('/geo/world.geojson')).json();
+  const g = await (await fetch(LIVE ? 'sapi/world.geojson' : 'geo/world.geojson')).json();
   g.features.forEach(f => { const p = f.properties; p.name = (p.ISO_A3_EH && p.ISO_A3_EH !== '-99') ? p.ISO_A3_EH : p.ADM0_A3; });
   echarts.registerMap('world', g); S.geo = true;
 }
@@ -549,7 +560,7 @@ async function route() {
   document.querySelectorAll('.side a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === name));
   $('.side').classList.remove('open');
   main.innerHTML = '<div class="loading">Loading…</div>';
-  try { await (P[name] || P.home)(q); } catch (e) { main.innerHTML = `<h1>Something went wrong</h1><p class="err">${esc(e.message)}</p><p>Is the server running? Start it with <span class="mono">./run.sh</span></p>`; console.error(e); }
+  try { await (P[name] || P.home)(q); } catch (e) { main.innerHTML = `<h1>Something went wrong</h1><p class="err">${esc(e.message)}</p>${LIVE ? '' : '<p>Is the server running? Start it with <span class="mono">./run.sh</span></p>'}`; console.error(e); }
   main.focus({ preventScroll: true }); scrollTo(0, 0);
 }
 (async function init() {
