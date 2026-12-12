@@ -1,0 +1,292 @@
+[
+ {
+  "key": "ember_yearly",
+  "source_id": "ember_yearly",
+  "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_yearly_global.csv",
+  "retrieved_at": "2026-12-12T15:00:14+00:00",
+  "status": "OK",
+  "file": "ember_yearly.csv",
+  "bytes": 16149413,
+  "sha256": "130295933e12e7918c64a998b71aef07e7c139d470b1c0f520a937a1767b3f81"
+ },
+ {
+  "key": "ember_monthly",
+  "source_id": "ember_monthly",
+  "url": "https://files.ember-energy.org/public-downloads/generation/outputs/release_generation_monthly_global.csv",
+  "retrieved_at": "2026-12-12T15:00:16+00:00",
+  "status": "OK",
+  "file": "ember_monthly.csv",
+  "bytes": 30148288,
+  "sha256": "bd3648ef53097f5eb0c0a1e69856826de994c9717ae35d233e24b37ab3115685"
+ },
+ {
+  "key": "owid_energy",
+  "source_id": "owid_energy",
+  "url": "https://owid-public.owid.io/data/energy/owid-energy-data.csv",
+  "retrieved_at": "2026-12-12T15:00:16+00:00",
+  "status": "OK",
+  "file": "owid_energy.csv",
+  "bytes": 15926881,
+  "sha256": "77b3db513f02f5fffb69fe02832907ce70b01d3906fc2c5dd40fa47e3ee7d0f3"
+ },
+ {
+  "key": "owid_lcoe",
+  "source_id": "owid_lcoe",
+  "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy.csv?v=1&csvType=full&useColumnShortNames=true",
+  "retrieved_at": "2026-12-12T15:00:17+00:00",
+  "status": "OK",
+  "file": "owid_lcoe.csv",
+  "bytes": 36059,
+  "sha256": "16f3dcf93a8dcf3eba0be4969ae2dbcdb7a0a83f7d6038bbf8057c187365ca90"
+ },
+ {
+  "key": "owid_gdp_growth",
+  "source_id": "owid_gdp_growth",
+  "url": "https://ourworldindata.org/grapher/real-gdp-growth.csv?v=1&csvType=full&useColumnShortNames=true",
+  "retrieved_at": "2026-12-12T15:00:17+00:00",
+  "status": "OK",
+  "file": "owid_gdp_growth.csv",
+  "bytes": 284946,
+  "sha256": "f8c5105ee12df1636237603d941490737be426c91c895c7574c34c77bbc7e2e9"
+ },
+ {
+  "key": "wb_pink_sheet",
+  "source_id": "wb_pink_sheet",
+  "url": "https://thedocs.worldbank.org/en/doc/5d903e848db1d1b83e0ec8f744e55570-0350012021/related/CMO-Historical-Data-Annual.xlsx",
+  "retrieved_at": "2026-12-12T15:00:17+00:00",
+  "status": "OK",
+  "file": "wb_commodities_annual.xlsx",
+  "bytes": 3132896,
+  "sha256": "53558e24cc363f57f3536ca8dd6c8e5cf1ac937ecaec8f485d5266b0b52b080c"
+ },
+ {
+  "key": "wri_gppd",
+  "source_id": "wri_gppd",
+  "url": "https://raw.githubusercontent.com/wri/global-power-plant-database/master/output_database/global_power_plant_database.csv",
+  "retrieved_at": "2026-12-12T15:00:18+00:00",
+  "status": "OK",
+  "file": "wri_gppd.csv",
+  "bytes": 11973385,
+  "sha256": "4b1f93e0fd93664f18684d9b05d0a52ed9658c6a8cf0d21ff2520791379ba7fc"
+ },
+ {
+  "key": "world_geo",
+  "source_id": "natural_earth",
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson",
+  "retrieved_at": "2026-12-12T15:00:18+00:00",
+  "status": "OK",
+  "file": "world.geojson",
+  "bytes": 838726,
+  "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+ },
+ {
+  "key": "eia860m_latest",
+  "source_id": "eia_860m",
+  "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
+  "retrieved_at": "2026-12-12T15:00:19+00:00",
+  "status": "OK",
+  "file": "eia860m_2026_10.xlsx",
+  "bytes": 14033583,
+  "sha256": "18b37ac0aeb9e78da6fb0733dc857df2ed5c8f33dc506872fac7cdd61ab98a2c"
+ },
+ {
+  "key": "eia860m_2016",
+  "source_id": "eia_860m",
+  "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/december_generator2016.xlsx",
+  "retrieved_at": "2026-12-12T15:00:20+00:00",
+  "status": "OK",
+  "file": "eia860m_2016_12.xlsx",
+  "bytes": 3803842,
+  "sha256": "d2dda1e0cefb0be955bb39319fa5e237b949bb2f4cf2d086d9792c862b377531"
+ },
+ {
+  "key": "eia860m_2017",
+  "source_id": "eia_860m",
+  "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/december_generator2017.xlsx",
+  "retrieved_at": "2026-12-12T15:00:21+00:00",
+  "status": "OK",
+  "file": "eia860m_2017_12.xlsx",
+  "bytes": 7302896,
+  "sha256": "6633792cccda29ad1c3a933bb5f3d3e75b1ea000fc41d79e6d7511a511e202cc"
+ },
+ {
+  "key": "eia860m_2018",
+  "source_id": "eia_860m",
+  "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/december_generator2018.xlsx",
+  "retrieved_at": "2026-12-12T15:00:22+00:00",
+  "status": "OK",
+  "file": "eia860m_2018_12.xlsx",
+  "bytes": 7634652,
+  "sha256": "efb04cdaa96323a3f50f91cc4ea98d5aecde55f4e4fcd86078f5454c12a176c1"
+ },
+ {
+  "key": "eia860m_2019",
+  "source_id": "eia_860m",
+  "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/december_generator2019.xlsx",
+  "retrieved_at": "2026-12-12T15:00:23+00:00",
+  "status": "OK",
+  "file": "eia860m_2019_12.xlsx",
+  "bytes": 8039316,
+  "sha256": "c202eb88b17cd60e3c712f5935312c57b9568da4c30102dd585993030177a3c5"
+ },
+ {
+  "key": "eia860m_2020",
+  "source_id": "eia_860m",
+  "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/december_generator2020.xlsx",
+  "retrieved_at": "2026-12-12T15:00:23+00:00",
+  "status": "OK",
+  "file": "eia860m_2020_12.xlsx",
+  "bytes": 8399884,
+  "sha256": "ce6b97997d25a7d0e1ac94b1881e9c337c849c3fdfb0eace856ab46f8285a13e"
+ },
+ {
+  "key": "eia860m_2021",
+  "source_id": "eia_860m",
+  "url": "https://www.eia.gov/electricity/data/eia860m/archive/xls/december_generator2021.xlsx",
+  "retrieved_at": "2026-12-12T15:00:24+00:00",
+  "status": "OK",
+  "file": "eia860m_2021_12.xlsx",
+  "bytes": 8786363,
+  "sha256": "b66eab4a167c493d530d59792930f88e69bb934b88831e9795f0e779bd642698"
+ },
+ {
+  "key": "cckp_cdd65_historical",
+  "source_id": "wb_cckp",
+  "url": "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd65_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries?_format=json",
+  "retrieved_at": "2026-12-12T15:00:24+00:00",
+  "status": "OK",
+  "file": "cckp_cdd65_historical.json",
+  "bytes": 6315,
+  "sha256": "9bc98cae8624589080e04c637639db62b98ca8aaafc312784989764b4ef49e60"
+ },
+ {
+  "key": "cckp_cdd65_ssp245",
+  "source_id": "wb_cckp",
+  "url": "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd65_climatology_annual_2040-2059_median_ssp245_ensemble_all_mean/all_countries?_format=json",
+  "retrieved_at": "2026-12-12T15:00:24+00:00",
+  "status": "OK",
+  "file": "cckp_cdd65_ssp245.json",
+  "bytes": 6348,
+  "sha256": "46fc9d736f0214bdb155a345bb52699e361a7a04e875e633759d04756eec6695"
+ },
+ {
+  "key": "cckp_cdd65_ssp585",
+  "source_id": "wb_cckp",
+  "url": "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_cdd65_climatology_annual_2040-2059_median_ssp585_ensemble_all_mean/all_countries?_format=json",
+  "retrieved_at": "2026-12-12T15:00:25+00:00",
+  "status": "OK",
+  "file": "cckp_cdd65_ssp585.json",
+  "bytes": 6354,
+  "sha256": "41ed7a6e3d5fa253413cd5699bcdf7b33bb4234614c124bb2374d94d5f3c58b9"
+ },
+ {
+  "key": "cckp_hdd65_historical",
+  "source_id": "wb_cckp",
+  "url": "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hdd65_climatology_annual_1995-2014_median_historical_ensemble_all_mean/all_countries?_format=json",
+  "retrieved_at": "2026-12-12T15:00:25+00:00",
+  "status": "OK",
+  "file": "cckp_hdd65_historical.json",
+  "bytes": 5878,
+  "sha256": "3bce7bb549d4cc6e279657071376b8b441235759d149116598a23d3d3abf4858"
+ },
+ {
+  "key": "cckp_hdd65_ssp245",
+  "source_id": "wb_cckp",
+  "url": "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hdd65_climatology_annual_2040-2059_median_ssp245_ensemble_all_mean/all_countries?_format=json",
+  "retrieved_at": "2026-12-12T15:00:25+00:00",
+  "status": "OK",
+  "file": "cckp_hdd65_ssp245.json",
+  "bytes": 5845,
+  "sha256": "4d8734e4d9792a68d3612f699ae9bc39a6b7cb07ae8e798583132f9e770a349d"
+ },
+ {
+  "key": "cckp_hdd65_ssp585",
+  "source_id": "wb_cckp",
+  "url": "https://cckpapi.worldbank.org/cckp/v1/cmip6-x0.25_climatology_hdd65_climatology_annual_2040-2059_median_ssp585_ensemble_all_mean/all_countries?_format=json",
+  "retrieved_at": "2026-12-12T15:00:25+00:00",
+  "status": "OK",
+  "file": "cckp_hdd65_ssp585.json",
+  "bytes": 5823,
+  "sha256": "08efd9de8d7392cc96214ef8d29854cb10bcf60b30377bc0e8370e6c370a8ed4"
+ },
+ {
+  "key": "wb_population",
+  "source_id": "wb_wdi",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&per_page=20000&date=1990:2025",
+  "retrieved_at": "2026-12-12T15:00:26+00:00",
+  "status": "OK",
+  "file": "wb_population.json",
+  "bytes": 464288,
+  "sha256": "98e38f5378deae66e8266a5be9584ca8481e74cb8f51d87fb56e20afea54c948"
+ },
+ {
+  "key": "wb_gdp_ppp",
+  "source_id": "wb_wdi",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.PP.KD?format=json&per_page=20000&date=1990:2025",
+  "retrieved_at": "2026-12-12T15:00:27+00:00",
+  "status": "OK",
+  "file": "wb_gdp_ppp.json",
+  "bytes": 533874,
+  "sha256": "528d41f86af61f9cf5dda70b5fa1c16572779de365f863b9237f9c2bbdd5460d"
+ },
+ {
+  "key": "wb_urban_share",
+  "source_id": "wb_wdi",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.URB.TOTL.IN.ZS?format=json&per_page=20000&date=1990:2025",
+  "retrieved_at": "2026-12-12T15:00:28+00:00",
+  "status": "OK",
+  "file": "wb_urban_share.json",
+  "bytes": 538857,
+  "sha256": "2f24d4b464c2a57ff3566ebeec4aa02094f3c546d0bbcd2821fc0e4b43db4408"
+ },
+ {
+  "key": "wb_elec_access",
+  "source_id": "wb_wdi",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/EG.ELC.ACCS.ZS?format=json&per_page=20000&date=1990:2025",
+  "retrieved_at": "2026-12-12T15:00:29+00:00",
+  "status": "OK",
+  "file": "wb_elec_access.json",
+  "bytes": 447678,
+  "sha256": "f2017834ec9ac5f94dd0e8fcca4ad3d598b81e0572981506ecd5ed70b3e1b891"
+ },
+ {
+  "key": "wb_industry_share",
+  "source_id": "wb_wdi",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NV.IND.TOTL.ZS?format=json&per_page=20000&date=1990:2025",
+  "retrieved_at": "2026-12-12T15:00:31+00:00",
+  "status": "OK",
+  "file": "wb_industry_share.json",
+  "bytes": 528331,
+  "sha256": "9a9b584ef502fba5f3514da784867f2270c39527d1af33fd3e8b4f4dd7213932"
+ },
+ {
+  "key": "wb_land_km2",
+  "source_id": "wb_wdi",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/AG.LND.TOTL.K2?format=json&per_page=20000&date=1990:2025",
+  "retrieved_at": "2026-12-12T15:00:31+00:00",
+  "status": "OK",
+  "file": "wb_land_km2.json",
+  "bytes": 450340,
+  "sha256": "9316d3b48e1c5eaa9e42dc4834f2e0d4d0b42a010adaf19d6373d9d29da032fc"
+ },
+ {
+  "key": "wb_pop_projection",
+  "source_id": "wb_pop_proj",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?source=40&format=json&per_page=20000&date=2020:2050",
+  "retrieved_at": "2026-12-12T15:00:32+00:00",
+  "status": "OK",
+  "file": "wb_pop_projection.json",
+  "bytes": 398379,
+  "sha256": "5f8670bc0f53b910de653f3bdb21e2c58d4d6907aeb4c83aef20e7fb1d681e31"
+ },
+ {
+  "key": "nrel_atb",
+  "source_id": "nrel_atb",
+  "url": "https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/csv/2024/v3.0.0/ATBe.csv",
+  "retrieved_at": "2026-12-12T15:44:34+00:00",
+  "status": "OK",
+  "file": "atb_full.csv",
+  "bytes": 98516887,
+  "sha256": "beb07e64aa4d43a9388fc75d19912bc13e1a30e0effa8bd593c0a3e5bba59302"
+ }
+]

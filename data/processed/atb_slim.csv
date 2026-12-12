@@ -1,0 +1,1534 @@
+tech,scenario,metric,year,value
+coal,Advanced,CAPEX,2022,4078.562869122297
+coal,Advanced,CAPEX,2023,4067.1964634528663
+coal,Advanced,CAPEX,2024,4055.830057783436
+coal,Advanced,CAPEX,2025,4044.4636521140046
+coal,Advanced,CAPEX,2026,4033.097246444574
+coal,Advanced,CAPEX,2027,4021.7308407751425
+coal,Advanced,CAPEX,2028,4010.364435105712
+coal,Advanced,CAPEX,2029,3998.9980294362817
+coal,Advanced,CAPEX,2030,3987.63162376685
+coal,Advanced,CAPEX,2031,3976.265218097419
+coal,Advanced,CAPEX,2032,3964.898812427989
+coal,Advanced,CAPEX,2033,3953.532406758558
+coal,Advanced,CAPEX,2034,3942.413096864549
+coal,Advanced,CAPEX,2035,3930.799595419696
+coal,Advanced,CAPEX,2036,3892.129106566089
+coal,Advanced,CAPEX,2037,3853.4586177124816
+coal,Advanced,CAPEX,2038,3814.788128858874
+coal,Advanced,CAPEX,2039,3775.9940921175566
+coal,Advanced,CAPEX,2040,3737.3236032639497
+coal,Advanced,CAPEX,2041,3698.653114410342
+coal,Advanced,CAPEX,2042,3659.982625556735
+coal,Advanced,CAPEX,2043,3621.312136703128
+coal,Advanced,CAPEX,2044,3582.518099961809
+coal,Advanced,CAPEX,2045,3543.8476111082023
+coal,Advanced,CAPEX,2046,3505.177122254595
+coal,Advanced,CAPEX,2047,3466.506633400988
+coal,Advanced,CAPEX,2048,3427.8361445473806
+coal,Advanced,CAPEX,2049,3389.042107806062
+coal,Advanced,CAPEX,2050,3350.3716189524553
+coal,Advanced,Fixed O&M,2022,86.5
+coal,Advanced,Fixed O&M,2023,86.3
+coal,Advanced,Fixed O&M,2024,86.1
+coal,Advanced,Fixed O&M,2025,85.9
+coal,Advanced,Fixed O&M,2026,85.7
+coal,Advanced,Fixed O&M,2027,85.4
+coal,Advanced,Fixed O&M,2028,85.2
+coal,Advanced,Fixed O&M,2029,85.0
+coal,Advanced,Fixed O&M,2030,84.8
+coal,Advanced,Fixed O&M,2031,84.6
+coal,Advanced,Fixed O&M,2032,84.4
+coal,Advanced,Fixed O&M,2033,84.0
+coal,Advanced,Fixed O&M,2034,84.0
+coal,Advanced,Fixed O&M,2035,83.8
+coal,Advanced,Fixed O&M,2036,83.1
+coal,Advanced,Fixed O&M,2037,82.3
+coal,Advanced,Fixed O&M,2038,81.6
+coal,Advanced,Fixed O&M,2039,80.9
+coal,Advanced,Fixed O&M,2040,80.2
+coal,Advanced,Fixed O&M,2041,79.4
+coal,Advanced,Fixed O&M,2042,78.7
+coal,Advanced,Fixed O&M,2043,78.0
+coal,Advanced,Fixed O&M,2044,77.2
+coal,Advanced,Fixed O&M,2045,76.5
+coal,Advanced,Fixed O&M,2046,75.8
+coal,Advanced,Fixed O&M,2047,75.1
+coal,Advanced,Fixed O&M,2048,74.3
+coal,Advanced,Fixed O&M,2049,73.6
+coal,Advanced,Fixed O&M,2050,72.9
+coal,Advanced,Heat Rate,2022,8.49
+coal,Advanced,Heat Rate,2023,8.442
+coal,Advanced,Heat Rate,2024,8.395
+coal,Advanced,Heat Rate,2025,8.347
+coal,Advanced,Heat Rate,2026,8.3
+coal,Advanced,Heat Rate,2027,8.253
+coal,Advanced,Heat Rate,2028,8.205
+coal,Advanced,Heat Rate,2029,8.158
+coal,Advanced,Heat Rate,2030,8.111
+coal,Advanced,Heat Rate,2031,8.063
+coal,Advanced,Heat Rate,2032,8.016
+coal,Advanced,Heat Rate,2033,7.97
+coal,Advanced,Heat Rate,2034,7.92
+coal,Advanced,Heat Rate,2035,7.874
+coal,Advanced,Heat Rate,2036,7.874
+coal,Advanced,Heat Rate,2037,7.874
+coal,Advanced,Heat Rate,2038,7.874
+coal,Advanced,Heat Rate,2039,7.874
+coal,Advanced,Heat Rate,2040,7.874
+coal,Advanced,Heat Rate,2041,7.874
+coal,Advanced,Heat Rate,2042,7.874
+coal,Advanced,Heat Rate,2043,7.874
+coal,Advanced,Heat Rate,2044,7.874
+coal,Advanced,Heat Rate,2045,7.874
+coal,Advanced,Heat Rate,2046,7.874
+coal,Advanced,Heat Rate,2047,7.874
+coal,Advanced,Heat Rate,2048,7.874
+coal,Advanced,Heat Rate,2049,7.874
+coal,Advanced,Heat Rate,2050,7.874
+coal,Advanced,Variable O&M,2022,9.3
+coal,Advanced,Variable O&M,2023,9.25
+coal,Advanced,Variable O&M,2024,9.2
+coal,Advanced,Variable O&M,2025,9.15
+coal,Advanced,Variable O&M,2026,9.1
+coal,Advanced,Variable O&M,2027,9.05
+coal,Advanced,Variable O&M,2028,9.0
+coal,Advanced,Variable O&M,2029,8.95
+coal,Advanced,Variable O&M,2030,8.9
+coal,Advanced,Variable O&M,2031,8.85
+coal,Advanced,Variable O&M,2032,8.8
+coal,Advanced,Variable O&M,2033,8.75
+coal,Advanced,Variable O&M,2034,8.7
+coal,Advanced,Variable O&M,2035,8.65
+coal,Advanced,Variable O&M,2036,8.62
+coal,Advanced,Variable O&M,2037,8.58
+coal,Advanced,Variable O&M,2038,8.55
+coal,Advanced,Variable O&M,2039,8.52
+coal,Advanced,Variable O&M,2040,8.48
+coal,Advanced,Variable O&M,2041,8.45
+coal,Advanced,Variable O&M,2042,8.42
+coal,Advanced,Variable O&M,2043,8.38
+coal,Advanced,Variable O&M,2044,8.35
+coal,Advanced,Variable O&M,2045,8.32
+coal,Advanced,Variable O&M,2046,8.28
+coal,Advanced,Variable O&M,2047,8.25
+coal,Advanced,Variable O&M,2048,8.22
+coal,Advanced,Variable O&M,2049,8.18
+coal,Advanced,Variable O&M,2050,8.15
+coal,Conservative,CAPEX,2022,4078.562869122297
+coal,Conservative,CAPEX,2023,4046.6875140928064
+coal,Conservative,CAPEX,2024,4014.812159063315
+coal,Conservative,CAPEX,2025,3982.936804033825
+coal,Conservative,CAPEX,2026,3951.0614490043336
+coal,Conservative,CAPEX,2027,3919.1860939748426
+coal,Conservative,CAPEX,2028,3887.310738945352
+coal,Conservative,CAPEX,2029,3855.4353839158607
+coal,Conservative,CAPEX,2030,3823.56002888637
+coal,Conservative,CAPEX,2031,3791.8082217445904
+coal,Conservative,CAPEX,2032,3759.9328667151
+coal,Conservative,CAPEX,2033,3728.675251124165
+coal,Conservative,CAPEX,2034,3696.552800319252
+coal,Conservative,CAPEX,2035,3664.306801626627
+coal,Conservative,CAPEX,2036,3632.431446597136
+coal,Conservative,CAPEX,2037,3600.5560915676456
+coal,Conservative,CAPEX,2038,3568.680736538154
+coal,Conservative,CAPEX,2039,3536.8053815086632
+coal,Conservative,CAPEX,2040,3504.9300264791727
+coal,Conservative,CAPEX,2041,3473.054671449682
+coal,Conservative,CAPEX,2042,3441.1793164201913
+coal,Conservative,CAPEX,2043,3409.3039613907
+coal,Conservative,CAPEX,2044,3377.428606361209
+coal,Conservative,CAPEX,2045,3345.5532513317185
+coal,Conservative,CAPEX,2046,3313.6778963022275
+coal,Conservative,CAPEX,2047,3281.802541272737
+coal,Conservative,CAPEX,2048,3249.9271862432456
+coal,Conservative,CAPEX,2049,3218.0518312137547
+coal,Conservative,CAPEX,2050,3186.176476184264
+coal,Conservative,Fixed O&M,2022,86.5
+coal,Conservative,Fixed O&M,2023,85.9
+coal,Conservative,Fixed O&M,2024,85.3
+coal,Conservative,Fixed O&M,2025,84.7
+coal,Conservative,Fixed O&M,2026,84.1
+coal,Conservative,Fixed O&M,2027,83.5
+coal,Conservative,Fixed O&M,2028,82.9
+coal,Conservative,Fixed O&M,2029,82.3
+coal,Conservative,Fixed O&M,2030,81.7
+coal,Conservative,Fixed O&M,2031,81.1
+coal,Conservative,Fixed O&M,2032,80.5
+coal,Conservative,Fixed O&M,2033,80.0
+coal,Conservative,Fixed O&M,2034,79.0
+coal,Conservative,Fixed O&M,2035,78.7
+coal,Conservative,Fixed O&M,2036,78.1
+coal,Conservative,Fixed O&M,2037,77.5
+coal,Conservative,Fixed O&M,2038,76.9
+coal,Conservative,Fixed O&M,2039,76.3
+coal,Conservative,Fixed O&M,2040,75.7
+coal,Conservative,Fixed O&M,2041,75.1
+coal,Conservative,Fixed O&M,2042,74.5
+coal,Conservative,Fixed O&M,2043,73.9
+coal,Conservative,Fixed O&M,2044,73.3
+coal,Conservative,Fixed O&M,2045,72.7
+coal,Conservative,Fixed O&M,2046,72.1
+coal,Conservative,Fixed O&M,2047,71.5
+coal,Conservative,Fixed O&M,2048,70.9
+coal,Conservative,Fixed O&M,2049,70.3
+coal,Conservative,Fixed O&M,2050,69.7
+coal,Conservative,Heat Rate,2022,8.49
+coal,Conservative,Heat Rate,2023,8.49
+coal,Conservative,Heat Rate,2024,8.49
+coal,Conservative,Heat Rate,2025,8.49
+coal,Conservative,Heat Rate,2026,8.49
+coal,Conservative,Heat Rate,2027,8.49
+coal,Conservative,Heat Rate,2028,8.49
+coal,Conservative,Heat Rate,2029,8.49
+coal,Conservative,Heat Rate,2030,8.49
+coal,Conservative,Heat Rate,2031,8.49
+coal,Conservative,Heat Rate,2032,8.49
+coal,Conservative,Heat Rate,2033,8.49
+coal,Conservative,Heat Rate,2034,8.49
+coal,Conservative,Heat Rate,2035,8.49
+coal,Conservative,Heat Rate,2036,8.49
+coal,Conservative,Heat Rate,2037,8.49
+coal,Conservative,Heat Rate,2038,8.49
+coal,Conservative,Heat Rate,2039,8.49
+coal,Conservative,Heat Rate,2040,8.49
+coal,Conservative,Heat Rate,2041,8.49
+coal,Conservative,Heat Rate,2042,8.49
+coal,Conservative,Heat Rate,2043,8.49
+coal,Conservative,Heat Rate,2044,8.49
+coal,Conservative,Heat Rate,2045,8.49
+coal,Conservative,Heat Rate,2046,8.49
+coal,Conservative,Heat Rate,2047,8.49
+coal,Conservative,Heat Rate,2048,8.49
+coal,Conservative,Heat Rate,2049,8.49
+coal,Conservative,Heat Rate,2050,8.49
+coal,Conservative,Variable O&M,2022,9.3
+coal,Conservative,Variable O&M,2023,9.27
+coal,Conservative,Variable O&M,2024,9.24
+coal,Conservative,Variable O&M,2025,9.21
+coal,Conservative,Variable O&M,2026,9.19
+coal,Conservative,Variable O&M,2027,9.16
+coal,Conservative,Variable O&M,2028,9.13
+coal,Conservative,Variable O&M,2029,9.1
+coal,Conservative,Variable O&M,2030,9.07
+coal,Conservative,Variable O&M,2031,9.05
+coal,Conservative,Variable O&M,2032,9.02
+coal,Conservative,Variable O&M,2033,8.99
+coal,Conservative,Variable O&M,2034,8.96
+coal,Conservative,Variable O&M,2035,8.94
+coal,Conservative,Variable O&M,2036,8.91
+coal,Conservative,Variable O&M,2037,8.88
+coal,Conservative,Variable O&M,2038,8.85
+coal,Conservative,Variable O&M,2039,8.83
+coal,Conservative,Variable O&M,2040,8.8
+coal,Conservative,Variable O&M,2041,8.77
+coal,Conservative,Variable O&M,2042,8.74
+coal,Conservative,Variable O&M,2043,8.72
+coal,Conservative,Variable O&M,2044,8.69
+coal,Conservative,Variable O&M,2045,8.66
+coal,Conservative,Variable O&M,2046,8.63
+coal,Conservative,Variable O&M,2047,8.61
+coal,Conservative,Variable O&M,2048,8.58
+coal,Conservative,Variable O&M,2049,8.55
+coal,Conservative,Variable O&M,2050,8.52
+coal,Moderate,CAPEX,2022,4078.562869122297
+coal,Moderate,CAPEX,2023,4056.941988772836
+coal,Moderate,CAPEX,2024,4035.3211084233753
+coal,Moderate,CAPEX,2025,4013.7002280739143
+coal,Moderate,CAPEX,2026,3992.079347724454
+coal,Moderate,CAPEX,2027,3970.458467374993
+coal,Moderate,CAPEX,2028,3948.837587025532
+coal,Moderate,CAPEX,2029,3927.2167066760703
+coal,Moderate,CAPEX,2030,3905.5958263266098
+coal,Moderate,CAPEX,2031,3883.974945977149
+coal,Moderate,CAPEX,2032,3862.354065627688
+coal,Moderate,CAPEX,2033,3841.103828941362
+coal,Moderate,CAPEX,2034,3818.865209153345
+coal,Moderate,CAPEX,2035,3797.4914245793057
+coal,Moderate,CAPEX,2036,3762.280276581612
+coal,Moderate,CAPEX,2037,3726.945580696208
+coal,Moderate,CAPEX,2038,3691.7344326985144
+coal,Moderate,CAPEX,2039,3656.39973681311
+coal,Moderate,CAPEX,2040,3621.0650409277055
+coal,Moderate,CAPEX,2041,3585.853892930012
+coal,Moderate,CAPEX,2042,3550.5191970446076
+coal,Moderate,CAPEX,2043,3515.308049046914
+coal,Moderate,CAPEX,2044,3479.973353161509
+coal,Moderate,CAPEX,2045,3444.6386572761044
+coal,Moderate,CAPEX,2046,3409.427509278411
+coal,Moderate,CAPEX,2047,3374.0928133930065
+coal,Moderate,CAPEX,2048,3338.881665395313
+coal,Moderate,CAPEX,2049,3303.5469695099086
+coal,Moderate,CAPEX,2050,3268.3358215122153
+coal,Moderate,Fixed O&M,2022,86.5
+coal,Moderate,Fixed O&M,2023,86.1
+coal,Moderate,Fixed O&M,2024,85.7
+coal,Moderate,Fixed O&M,2025,85.3
+coal,Moderate,Fixed O&M,2026,84.9
+coal,Moderate,Fixed O&M,2027,84.5
+coal,Moderate,Fixed O&M,2028,84.1
+coal,Moderate,Fixed O&M,2029,83.7
+coal,Moderate,Fixed O&M,2030,83.3
+coal,Moderate,Fixed O&M,2031,82.9
+coal,Moderate,Fixed O&M,2032,82.5
+coal,Moderate,Fixed O&M,2033,82.0
+coal,Moderate,Fixed O&M,2034,82.0
+coal,Moderate,Fixed O&M,2035,81.2
+coal,Moderate,Fixed O&M,2036,80.6
+coal,Moderate,Fixed O&M,2037,79.9
+coal,Moderate,Fixed O&M,2038,79.3
+coal,Moderate,Fixed O&M,2039,78.6
+coal,Moderate,Fixed O&M,2040,77.9
+coal,Moderate,Fixed O&M,2041,77.3
+coal,Moderate,Fixed O&M,2042,76.6
+coal,Moderate,Fixed O&M,2043,75.9
+coal,Moderate,Fixed O&M,2044,75.3
+coal,Moderate,Fixed O&M,2045,74.6
+coal,Moderate,Fixed O&M,2046,74.0
+coal,Moderate,Fixed O&M,2047,73.3
+coal,Moderate,Fixed O&M,2048,72.6
+coal,Moderate,Fixed O&M,2049,72.0
+coal,Moderate,Fixed O&M,2050,71.3
+coal,Moderate,Heat Rate,2022,8.49
+coal,Moderate,Heat Rate,2023,8.466
+coal,Moderate,Heat Rate,2024,8.442
+coal,Moderate,Heat Rate,2025,8.419
+coal,Moderate,Heat Rate,2026,8.395
+coal,Moderate,Heat Rate,2027,8.371
+coal,Moderate,Heat Rate,2028,8.347
+coal,Moderate,Heat Rate,2029,8.324
+coal,Moderate,Heat Rate,2030,8.3
+coal,Moderate,Heat Rate,2031,8.276
+coal,Moderate,Heat Rate,2032,8.253
+coal,Moderate,Heat Rate,2033,8.23
+coal,Moderate,Heat Rate,2034,8.21
+coal,Moderate,Heat Rate,2035,8.182
+coal,Moderate,Heat Rate,2036,8.182
+coal,Moderate,Heat Rate,2037,8.182
+coal,Moderate,Heat Rate,2038,8.182
+coal,Moderate,Heat Rate,2039,8.182
+coal,Moderate,Heat Rate,2040,8.182
+coal,Moderate,Heat Rate,2041,8.182
+coal,Moderate,Heat Rate,2042,8.182
+coal,Moderate,Heat Rate,2043,8.182
+coal,Moderate,Heat Rate,2044,8.182
+coal,Moderate,Heat Rate,2045,8.182
+coal,Moderate,Heat Rate,2046,8.182
+coal,Moderate,Heat Rate,2047,8.182
+coal,Moderate,Heat Rate,2048,8.182
+coal,Moderate,Heat Rate,2049,8.182
+coal,Moderate,Heat Rate,2050,8.182
+coal,Moderate,Variable O&M,2022,9.3
+coal,Moderate,Variable O&M,2023,9.26
+coal,Moderate,Variable O&M,2024,9.22
+coal,Moderate,Variable O&M,2025,9.18
+coal,Moderate,Variable O&M,2026,9.14
+coal,Moderate,Variable O&M,2027,9.1
+coal,Moderate,Variable O&M,2028,9.06
+coal,Moderate,Variable O&M,2029,9.03
+coal,Moderate,Variable O&M,2030,8.99
+coal,Moderate,Variable O&M,2031,8.95
+coal,Moderate,Variable O&M,2032,8.91
+coal,Moderate,Variable O&M,2033,8.87
+coal,Moderate,Variable O&M,2034,8.83
+coal,Moderate,Variable O&M,2035,8.79
+coal,Moderate,Variable O&M,2036,8.76
+coal,Moderate,Variable O&M,2037,8.73
+coal,Moderate,Variable O&M,2038,8.7
+coal,Moderate,Variable O&M,2039,8.67
+coal,Moderate,Variable O&M,2040,8.64
+coal,Moderate,Variable O&M,2041,8.61
+coal,Moderate,Variable O&M,2042,8.58
+coal,Moderate,Variable O&M,2043,8.55
+coal,Moderate,Variable O&M,2044,8.52
+coal,Moderate,Variable O&M,2045,8.49
+coal,Moderate,Variable O&M,2046,8.46
+coal,Moderate,Variable O&M,2047,8.43
+coal,Moderate,Variable O&M,2048,8.4
+coal,Moderate,Variable O&M,2049,8.37
+coal,Moderate,Variable O&M,2050,8.34
+wind,Advanced,CAPEX,2022,1665.7865833821902
+wind,Advanced,CAPEX,2023,1777.1999298005069
+wind,Advanced,CAPEX,2024,1658.6961184438392
+wind,Advanced,CAPEX,2025,1544.2437353547416
+wind,Advanced,CAPEX,2026,1503.729452678925
+wind,Advanced,CAPEX,2027,1463.2151700031093
+wind,Advanced,CAPEX,2028,1422.700887327293
+wind,Advanced,CAPEX,2029,1382.186604651477
+wind,Advanced,CAPEX,2030,1341.672321975661
+wind,Advanced,CAPEX,2031,1325.097708202696
+wind,Advanced,CAPEX,2032,1308.5230944297311
+wind,Advanced,CAPEX,2033,1291.9484806567768
+wind,Advanced,CAPEX,2034,1275.3738668838123
+wind,Advanced,CAPEX,2035,1258.7992531108473
+wind,Advanced,CAPEX,2036,1242.2246393378828
+wind,Advanced,CAPEX,2037,1225.6500255649178
+wind,Advanced,CAPEX,2038,1209.075411791953
+wind,Advanced,CAPEX,2039,1192.5007980189882
+wind,Advanced,CAPEX,2040,1175.9261842460237
+wind,Advanced,CAPEX,2041,1159.3515704730685
+wind,Advanced,CAPEX,2042,1142.7769567001046
+wind,Advanced,CAPEX,2043,1126.202342927142
+wind,Advanced,CAPEX,2044,1109.627729154178
+wind,Advanced,CAPEX,2045,1093.0531153812144
+wind,Advanced,CAPEX,2046,1076.4785016082508
+wind,Advanced,CAPEX,2047,1059.903887835287
+wind,Advanced,CAPEX,2048,1043.3292740623242
+wind,Advanced,CAPEX,2049,1026.7546602893606
+wind,Advanced,CAPEX,2050,1010.1800465163968
+wind,Advanced,Fixed O&M,2022,32.4430472671293
+wind,Advanced,Fixed O&M,2023,31.6769731018607
+wind,Advanced,Fixed O&M,2024,30.9108989365921
+wind,Advanced,Fixed O&M,2025,30.1448247713235
+wind,Advanced,Fixed O&M,2026,29.3787506060549
+wind,Advanced,Fixed O&M,2027,28.6126764407864
+wind,Advanced,Fixed O&M,2028,27.8466022755178
+wind,Advanced,Fixed O&M,2029,27.0805281102492
+wind,Advanced,Fixed O&M,2030,26.3144539449806
+wind,Advanced,Fixed O&M,2031,25.8184394526984
+wind,Advanced,Fixed O&M,2032,25.3224249604161
+wind,Advanced,Fixed O&M,2033,24.8264104681339
+wind,Advanced,Fixed O&M,2034,24.3303959758516
+wind,Advanced,Fixed O&M,2035,23.8343814835694
+wind,Advanced,Fixed O&M,2036,23.3383669912871
+wind,Advanced,Fixed O&M,2037,22.8423524990049
+wind,Advanced,Fixed O&M,2038,22.3463380067226
+wind,Advanced,Fixed O&M,2039,21.8503235144404
+wind,Advanced,Fixed O&M,2040,21.3543090221581
+wind,Advanced,Fixed O&M,2041,20.8582945298759
+wind,Advanced,Fixed O&M,2042,20.3622800375936
+wind,Advanced,Fixed O&M,2043,19.8662655453114
+wind,Advanced,Fixed O&M,2044,19.3702510530291
+wind,Advanced,Fixed O&M,2045,18.8742365607469
+wind,Advanced,Fixed O&M,2046,18.3782220684646
+wind,Advanced,Fixed O&M,2047,17.8822075761824
+wind,Advanced,Fixed O&M,2048,17.3861930839001
+wind,Advanced,Fixed O&M,2049,16.8901785916178
+wind,Advanced,Fixed O&M,2050,16.3941640993356
+wind,Conservative,CAPEX,2022,1665.7865833821902
+wind,Conservative,CAPEX,2023,1809.6113559411615
+wind,Conservative,CAPEX,2024,1720.5724774396324
+wind,Conservative,CAPEX,2025,1632.638533920156
+wind,Conservative,CAPEX,2026,1621.5891840994775
+wind,Conservative,CAPEX,2027,1610.5398342788103
+wind,Conservative,CAPEX,2028,1599.490484458132
+wind,Conservative,CAPEX,2029,1588.441134637454
+wind,Conservative,CAPEX,2030,1577.391784816776
+wind,Conservative,CAPEX,2031,1566.343731428004
+wind,Conservative,CAPEX,2032,1555.2956780392428
+wind,Conservative,CAPEX,2033,1544.247624650471
+wind,Conservative,CAPEX,2034,1533.1995712617097
+wind,Conservative,CAPEX,2035,1522.1515178729378
+wind,Conservative,CAPEX,2036,1511.1034644841766
+wind,Conservative,CAPEX,2037,1500.055411095405
+wind,Conservative,CAPEX,2038,1489.0073577066437
+wind,Conservative,CAPEX,2039,1477.9593043178716
+wind,Conservative,CAPEX,2040,1466.9112509291103
+wind,Conservative,CAPEX,2041,1455.8631975403382
+wind,Conservative,CAPEX,2042,1444.815144151577
+wind,Conservative,CAPEX,2043,1433.767090762816
+wind,Conservative,CAPEX,2044,1422.719037374044
+wind,Conservative,CAPEX,2045,1411.6709839852829
+wind,Conservative,CAPEX,2046,1400.6229305965107
+wind,Conservative,CAPEX,2047,1389.5748772077495
+wind,Conservative,CAPEX,2048,1378.5268238189778
+wind,Conservative,CAPEX,2049,1367.4787704302166
+wind,Conservative,CAPEX,2050,1356.4307170414445
+wind,Conservative,Fixed O&M,2022,32.4430472671293
+wind,Conservative,Fixed O&M,2023,32.2515287258121
+wind,Conservative,Fixed O&M,2024,32.060010184495
+wind,Conservative,Fixed O&M,2025,31.8684916431778
+wind,Conservative,Fixed O&M,2026,31.6769731018607
+wind,Conservative,Fixed O&M,2027,31.4854545605435
+wind,Conservative,Fixed O&M,2028,31.2939360192264
+wind,Conservative,Fixed O&M,2029,31.1024174779092
+wind,Conservative,Fixed O&M,2030,30.9108989365921
+wind,Conservative,Fixed O&M,2031,30.7868953135215
+wind,Conservative,Fixed O&M,2032,30.662891690451
+wind,Conservative,Fixed O&M,2033,30.5388880673804
+wind,Conservative,Fixed O&M,2034,30.4148844443098
+wind,Conservative,Fixed O&M,2035,30.2908808212393
+wind,Conservative,Fixed O&M,2036,30.1668771981687
+wind,Conservative,Fixed O&M,2037,30.0428735750982
+wind,Conservative,Fixed O&M,2038,29.9188699520276
+wind,Conservative,Fixed O&M,2039,29.794866328957
+wind,Conservative,Fixed O&M,2040,29.6708627058865
+wind,Conservative,Fixed O&M,2041,29.5468590828159
+wind,Conservative,Fixed O&M,2042,29.4228554597453
+wind,Conservative,Fixed O&M,2043,29.2988518366748
+wind,Conservative,Fixed O&M,2044,29.1748482136042
+wind,Conservative,Fixed O&M,2045,29.0508445905337
+wind,Conservative,Fixed O&M,2046,28.9268409674631
+wind,Conservative,Fixed O&M,2047,28.8028373443925
+wind,Conservative,Fixed O&M,2048,28.678833721322
+wind,Conservative,Fixed O&M,2049,28.5548300982514
+wind,Conservative,Fixed O&M,2050,28.4308264751808
+wind,Moderate,CAPEX,2022,1665.7865833821902
+wind,Moderate,CAPEX,2023,1786.3135537720393
+wind,Moderate,CAPEX,2024,1676.0948551167523
+wind,Moderate,CAPEX,2025,1569.0990734589152
+wind,Moderate,CAPEX,2026,1536.86990348449
+wind,Moderate,CAPEX,2027,1504.6407335100548
+wind,Moderate,CAPEX,2028,1472.4115635356295
+wind,Moderate,CAPEX,2029,1440.182393561205
+wind,Moderate,CAPEX,2030,1407.9532235867798
+wind,Moderate,CAPEX,2031,1393.300972420019
+wind,Moderate,CAPEX,2032,1378.648721253258
+wind,Moderate,CAPEX,2033,1363.9964700864864
+wind,Moderate,CAPEX,2034,1349.3442189197256
+wind,Moderate,CAPEX,2035,1334.6919677529645
+wind,Moderate,CAPEX,2036,1320.0397165862037
+wind,Moderate,CAPEX,2037,1305.3874654194426
+wind,Moderate,CAPEX,2038,1290.7352142526818
+wind,Moderate,CAPEX,2039,1276.0829630859207
+wind,Moderate,CAPEX,2040,1261.4307119191492
+wind,Moderate,CAPEX,2041,1246.7784607523884
+wind,Moderate,CAPEX,2042,1232.1262095856273
+wind,Moderate,CAPEX,2043,1217.4739584188665
+wind,Moderate,CAPEX,2044,1202.8217072521054
+wind,Moderate,CAPEX,2045,1188.1694560853446
+wind,Moderate,CAPEX,2046,1173.5172049185733
+wind,Moderate,CAPEX,2047,1158.8649537518197
+wind,Moderate,CAPEX,2048,1144.2127025850566
+wind,Moderate,CAPEX,2049,1129.5604514182946
+wind,Moderate,CAPEX,2050,1114.9082002515315
+wind,Moderate,Fixed O&M,2022,32.4430472671293
+wind,Moderate,Fixed O&M,2023,32.0456380021644
+wind,Moderate,Fixed O&M,2024,31.6482287371996
+wind,Moderate,Fixed O&M,2025,31.2508194722348
+wind,Moderate,Fixed O&M,2026,30.8534102072699
+wind,Moderate,Fixed O&M,2027,30.4560009423051
+wind,Moderate,Fixed O&M,2028,30.0585916773403
+wind,Moderate,Fixed O&M,2029,29.6611824123754
+wind,Moderate,Fixed O&M,2030,29.2637731474106
+wind,Moderate,Fixed O&M,2031,29.0632621091783
+wind,Moderate,Fixed O&M,2032,28.8627510709461
+wind,Moderate,Fixed O&M,2033,28.6622400327138
+wind,Moderate,Fixed O&M,2034,28.4617289944816
+wind,Moderate,Fixed O&M,2035,28.2612179562493
+wind,Moderate,Fixed O&M,2036,28.0607069180171
+wind,Moderate,Fixed O&M,2037,27.8601958797848
+wind,Moderate,Fixed O&M,2038,27.6596848415525
+wind,Moderate,Fixed O&M,2039,27.4591738033203
+wind,Moderate,Fixed O&M,2040,27.258662765088
+wind,Moderate,Fixed O&M,2041,27.0581517268558
+wind,Moderate,Fixed O&M,2042,26.8576406886235
+wind,Moderate,Fixed O&M,2043,26.6571296503912
+wind,Moderate,Fixed O&M,2044,26.456618612159
+wind,Moderate,Fixed O&M,2045,26.2561075739267
+wind,Moderate,Fixed O&M,2046,26.0555965356945
+wind,Moderate,Fixed O&M,2047,25.8550854974622
+wind,Moderate,Fixed O&M,2048,25.65457445923
+wind,Moderate,Fixed O&M,2049,25.4540634209977
+wind,Moderate,Fixed O&M,2050,25.2535523827654
+gas,Advanced,CAPEX,2022,1499.2530441159731
+gas,Advanced,CAPEX,2023,1484.5435598121744
+gas,Advanced,CAPEX,2024,1469.7226400212255
+gas,Advanced,CAPEX,2025,1455.0131557174268
+gas,Advanced,CAPEX,2026,1440.192235926478
+gas,Advanced,CAPEX,2027,1425.3713161355292
+gas,Advanced,CAPEX,2028,1410.6618318317308
+gas,Advanced,CAPEX,2029,1395.8409120407816
+gas,Advanced,CAPEX,2030,1381.1314277369831
+gas,Advanced,CAPEX,2031,1366.3105079460342
+gas,Advanced,CAPEX,2032,1351.6010236422358
+gas,Advanced,CAPEX,2033,1336.7801038512866
+gas,Advanced,CAPEX,2034,1321.959184060338
+gas,Advanced,CAPEX,2035,1307.2496997565393
+gas,Advanced,CAPEX,2036,1296.2175865286904
+gas,Advanced,CAPEX,2037,1285.0740378136911
+gas,Advanced,CAPEX,2038,1274.041924585842
+gas,Advanced,CAPEX,2039,1263.0098113579932
+gas,Advanced,CAPEX,2040,1251.977698130144
+gas,Advanced,CAPEX,2041,1240.834149415145
+gas,Advanced,CAPEX,2042,1229.8020361872957
+gas,Advanced,CAPEX,2043,1218.7699229594468
+gas,Advanced,CAPEX,2044,1207.7378097315975
+gas,Advanced,CAPEX,2045,1196.5942610165987
+gas,Advanced,CAPEX,2046,1185.5621477887498
+gas,Advanced,CAPEX,2047,1174.5300345609005
+gas,Advanced,CAPEX,2048,1163.4979213330514
+gas,Advanced,CAPEX,2049,1152.3543726180524
+gas,Advanced,CAPEX,2050,1141.3222593902035
+gas,Advanced,Fixed O&M,2022,34.5
+gas,Advanced,Fixed O&M,2023,34.0
+gas,Advanced,Fixed O&M,2024,33.5
+gas,Advanced,Fixed O&M,2025,33.0
+gas,Advanced,Fixed O&M,2026,32.6
+gas,Advanced,Fixed O&M,2027,32.1
+gas,Advanced,Fixed O&M,2028,31.6
+gas,Advanced,Fixed O&M,2029,31.1
+gas,Advanced,Fixed O&M,2030,30.7
+gas,Advanced,Fixed O&M,2031,30.2
+gas,Advanced,Fixed O&M,2032,29.7
+gas,Advanced,Fixed O&M,2033,29.2
+gas,Advanced,Fixed O&M,2034,28.8
+gas,Advanced,Fixed O&M,2035,28.3
+gas,Advanced,Fixed O&M,2036,28.0
+gas,Advanced,Fixed O&M,2037,27.8
+gas,Advanced,Fixed O&M,2038,27.6
+gas,Advanced,Fixed O&M,2039,27.3
+gas,Advanced,Fixed O&M,2040,27.1
+gas,Advanced,Fixed O&M,2041,26.8
+gas,Advanced,Fixed O&M,2042,26.6
+gas,Advanced,Fixed O&M,2043,26.4
+gas,Advanced,Fixed O&M,2044,26.1
+gas,Advanced,Fixed O&M,2045,25.9
+gas,Advanced,Fixed O&M,2046,25.6
+gas,Advanced,Fixed O&M,2047,25.4
+gas,Advanced,Fixed O&M,2048,25.1
+gas,Advanced,Fixed O&M,2049,24.9
+gas,Advanced,Fixed O&M,2050,24.7
+gas,Advanced,Heat Rate,2022,6.363
+gas,Advanced,Heat Rate,2023,6.332
+gas,Advanced,Heat Rate,2024,6.3
+gas,Advanced,Heat Rate,2025,6.269
+gas,Advanced,Heat Rate,2026,6.238
+gas,Advanced,Heat Rate,2027,6.206
+gas,Advanced,Heat Rate,2028,6.175
+gas,Advanced,Heat Rate,2029,6.143
+gas,Advanced,Heat Rate,2030,6.112
+gas,Advanced,Heat Rate,2031,6.081
+gas,Advanced,Heat Rate,2032,6.049
+gas,Advanced,Heat Rate,2033,6.018
+gas,Advanced,Heat Rate,2034,5.986
+gas,Advanced,Heat Rate,2035,5.955
+gas,Advanced,Heat Rate,2036,5.955
+gas,Advanced,Heat Rate,2037,5.955
+gas,Advanced,Heat Rate,2038,5.955
+gas,Advanced,Heat Rate,2039,5.955
+gas,Advanced,Heat Rate,2040,5.955
+gas,Advanced,Heat Rate,2041,5.955
+gas,Advanced,Heat Rate,2042,5.955
+gas,Advanced,Heat Rate,2043,5.955
+gas,Advanced,Heat Rate,2044,5.955
+gas,Advanced,Heat Rate,2045,5.955
+gas,Advanced,Heat Rate,2046,5.955
+gas,Advanced,Heat Rate,2047,5.955
+gas,Advanced,Heat Rate,2048,5.955
+gas,Advanced,Heat Rate,2049,5.955
+gas,Advanced,Heat Rate,2050,5.955
+gas,Advanced,Variable O&M,2022,2.17
+gas,Advanced,Variable O&M,2023,2.15
+gas,Advanced,Variable O&M,2024,2.13
+gas,Advanced,Variable O&M,2025,2.1
+gas,Advanced,Variable O&M,2026,2.08
+gas,Advanced,Variable O&M,2027,2.06
+gas,Advanced,Variable O&M,2028,2.04
+gas,Advanced,Variable O&M,2029,2.02
+gas,Advanced,Variable O&M,2030,2.0
+gas,Advanced,Variable O&M,2031,1.98
+gas,Advanced,Variable O&M,2032,1.95
+gas,Advanced,Variable O&M,2033,1.93
+gas,Advanced,Variable O&M,2034,1.91
+gas,Advanced,Variable O&M,2035,1.89
+gas,Advanced,Variable O&M,2036,1.88
+gas,Advanced,Variable O&M,2037,1.87
+gas,Advanced,Variable O&M,2038,1.85
+gas,Advanced,Variable O&M,2039,1.84
+gas,Advanced,Variable O&M,2040,1.83
+gas,Advanced,Variable O&M,2041,1.82
+gas,Advanced,Variable O&M,2042,1.8
+gas,Advanced,Variable O&M,2043,1.79
+gas,Advanced,Variable O&M,2044,1.78
+gas,Advanced,Variable O&M,2045,1.76
+gas,Advanced,Variable O&M,2046,1.75
+gas,Advanced,Variable O&M,2047,1.74
+gas,Advanced,Variable O&M,2048,1.73
+gas,Advanced,Variable O&M,2049,1.71
+gas,Advanced,Variable O&M,2050,1.7
+gas,Conservative,CAPEX,2022,1499.2530441159731
+gas,Conservative,CAPEX,2023,1490.1153341696738
+gas,Conservative,CAPEX,2024,1480.8661887362248
+gas,Conservative,CAPEX,2025,1471.6170433027753
+gas,Conservative,CAPEX,2026,1462.367897869326
+gas,Conservative,CAPEX,2027,1453.118752435877
+gas,Conservative,CAPEX,2028,1443.9810424895777
+gas,Conservative,CAPEX,2029,1434.7318970561284
+gas,Conservative,CAPEX,2030,1425.4827516226794
+gas,Conservative,CAPEX,2031,1416.2336061892302
+gas,Conservative,CAPEX,2032,1407.0958962429308
+gas,Conservative,CAPEX,2033,1397.8467508094818
+gas,Conservative,CAPEX,2034,1388.5976053760323
+gas,Conservative,CAPEX,2035,1379.348459942583
+gas,Conservative,CAPEX,2036,1370.099314509134
+gas,Conservative,CAPEX,2037,1360.9616045628347
+gas,Conservative,CAPEX,2038,1351.7124591293857
+gas,Conservative,CAPEX,2039,1342.4633136959364
+gas,Conservative,CAPEX,2040,1333.2141682624872
+gas,Conservative,CAPEX,2041,1324.076458316188
+gas,Conservative,CAPEX,2042,1314.8273128827389
+gas,Conservative,CAPEX,2043,1305.5781674492894
+gas,Conservative,CAPEX,2044,1296.32902201584
+gas,Conservative,CAPEX,2045,1287.079876582391
+gas,Conservative,CAPEX,2046,1277.9421666360918
+gas,Conservative,CAPEX,2047,1268.6930212026425
+gas,Conservative,CAPEX,2048,1259.4438757691937
+gas,Conservative,CAPEX,2049,1250.1947303357442
+gas,Conservative,CAPEX,2050,1241.057020389445
+gas,Conservative,Fixed O&M,2022,34.5
+gas,Conservative,Fixed O&M,2023,34.3
+gas,Conservative,Fixed O&M,2024,34.1
+gas,Conservative,Fixed O&M,2025,33.9
+gas,Conservative,Fixed O&M,2026,33.7
+gas,Conservative,Fixed O&M,2027,33.5
+gas,Conservative,Fixed O&M,2028,33.3
+gas,Conservative,Fixed O&M,2029,33.1
+gas,Conservative,Fixed O&M,2030,32.8
+gas,Conservative,Fixed O&M,2031,32.6
+gas,Conservative,Fixed O&M,2032,32.4
+gas,Conservative,Fixed O&M,2033,32.2
+gas,Conservative,Fixed O&M,2034,32.0
+gas,Conservative,Fixed O&M,2035,31.8
+gas,Conservative,Fixed O&M,2036,31.6
+gas,Conservative,Fixed O&M,2037,31.4
+gas,Conservative,Fixed O&M,2038,31.2
+gas,Conservative,Fixed O&M,2039,31.0
+gas,Conservative,Fixed O&M,2040,30.8
+gas,Conservative,Fixed O&M,2041,30.6
+gas,Conservative,Fixed O&M,2042,30.4
+gas,Conservative,Fixed O&M,2043,30.2
+gas,Conservative,Fixed O&M,2044,30.0
+gas,Conservative,Fixed O&M,2045,29.8
+gas,Conservative,Fixed O&M,2046,29.6
+gas,Conservative,Fixed O&M,2047,29.4
+gas,Conservative,Fixed O&M,2048,29.2
+gas,Conservative,Fixed O&M,2049,29.0
+gas,Conservative,Fixed O&M,2050,28.8
+gas,Conservative,Heat Rate,2022,6.363
+gas,Conservative,Heat Rate,2023,6.363
+gas,Conservative,Heat Rate,2024,6.363
+gas,Conservative,Heat Rate,2025,6.363
+gas,Conservative,Heat Rate,2026,6.363
+gas,Conservative,Heat Rate,2027,6.363
+gas,Conservative,Heat Rate,2028,6.363
+gas,Conservative,Heat Rate,2029,6.363
+gas,Conservative,Heat Rate,2030,6.363
+gas,Conservative,Heat Rate,2031,6.363
+gas,Conservative,Heat Rate,2032,6.363
+gas,Conservative,Heat Rate,2033,6.363
+gas,Conservative,Heat Rate,2034,6.363
+gas,Conservative,Heat Rate,2035,6.363
+gas,Conservative,Heat Rate,2036,6.363
+gas,Conservative,Heat Rate,2037,6.363
+gas,Conservative,Heat Rate,2038,6.363
+gas,Conservative,Heat Rate,2039,6.363
+gas,Conservative,Heat Rate,2040,6.363
+gas,Conservative,Heat Rate,2041,6.363
+gas,Conservative,Heat Rate,2042,6.363
+gas,Conservative,Heat Rate,2043,6.363
+gas,Conservative,Heat Rate,2044,6.363
+gas,Conservative,Heat Rate,2045,6.363
+gas,Conservative,Heat Rate,2046,6.363
+gas,Conservative,Heat Rate,2047,6.363
+gas,Conservative,Heat Rate,2048,6.363
+gas,Conservative,Heat Rate,2049,6.363
+gas,Conservative,Heat Rate,2050,6.363
+gas,Conservative,Variable O&M,2022,2.17
+gas,Conservative,Variable O&M,2023,2.16
+gas,Conservative,Variable O&M,2024,2.15
+gas,Conservative,Variable O&M,2025,2.14
+gas,Conservative,Variable O&M,2026,2.13
+gas,Conservative,Variable O&M,2027,2.12
+gas,Conservative,Variable O&M,2028,2.11
+gas,Conservative,Variable O&M,2029,2.09
+gas,Conservative,Variable O&M,2030,2.08
+gas,Conservative,Variable O&M,2031,2.07
+gas,Conservative,Variable O&M,2032,2.06
+gas,Conservative,Variable O&M,2033,2.05
+gas,Conservative,Variable O&M,2034,2.04
+gas,Conservative,Variable O&M,2035,2.03
+gas,Conservative,Variable O&M,2036,2.02
+gas,Conservative,Variable O&M,2037,2.01
+gas,Conservative,Variable O&M,2038,2.0
+gas,Conservative,Variable O&M,2039,1.99
+gas,Conservative,Variable O&M,2040,1.98
+gas,Conservative,Variable O&M,2041,1.97
+gas,Conservative,Variable O&M,2042,1.96
+gas,Conservative,Variable O&M,2043,1.95
+gas,Conservative,Variable O&M,2044,1.94
+gas,Conservative,Variable O&M,2045,1.93
+gas,Conservative,Variable O&M,2046,1.92
+gas,Conservative,Variable O&M,2047,1.91
+gas,Conservative,Variable O&M,2048,1.9
+gas,Conservative,Variable O&M,2049,1.88
+gas,Conservative,Variable O&M,2050,1.87
+gas,Moderate,CAPEX,2022,1499.2530441159731
+gas,Moderate,CAPEX,2023,1487.329446990924
+gas,Moderate,CAPEX,2024,1475.2944143787252
+gas,Moderate,CAPEX,2025,1463.259381766526
+gas,Moderate,CAPEX,2026,1451.3357846414772
+gas,Moderate,CAPEX,2027,1439.300752029278
+gas,Moderate,CAPEX,2028,1427.265719417079
+gas,Moderate,CAPEX,2029,1415.34212229203
+gas,Moderate,CAPEX,2030,1403.307089679831
+gas,Moderate,CAPEX,2031,1391.2720570676322
+gas,Moderate,CAPEX,2032,1379.348459942583
+gas,Moderate,CAPEX,2033,1367.3134273303842
+gas,Moderate,CAPEX,2034,1355.2783947181854
+gas,Moderate,CAPEX,2035,1343.3547975931365
+gas,Moderate,CAPEX,2036,1333.2141682624872
+gas,Moderate,CAPEX,2037,1323.073538931838
+gas,Moderate,CAPEX,2038,1312.9329096011888
+gas,Moderate,CAPEX,2039,1302.6808447833896
+gas,Moderate,CAPEX,2040,1292.5402154527408
+gas,Moderate,CAPEX,2041,1282.3995861220913
+gas,Moderate,CAPEX,2042,1272.2589567914424
+gas,Moderate,CAPEX,2043,1262.1183274607931
+gas,Moderate,CAPEX,2044,1251.977698130144
+gas,Moderate,CAPEX,2045,1241.837068799495
+gas,Moderate,CAPEX,2046,1231.6964394688457
+gas,Moderate,CAPEX,2047,1221.5558101381966
+gas,Moderate,CAPEX,2048,1211.4151808075474
+gas,Moderate,CAPEX,2049,1201.2745514768983
+gas,Moderate,CAPEX,2050,1191.1339221462492
+gas,Moderate,Fixed O&M,2022,34.5
+gas,Moderate,Fixed O&M,2023,34.1
+gas,Moderate,Fixed O&M,2024,33.8
+gas,Moderate,Fixed O&M,2025,33.5
+gas,Moderate,Fixed O&M,2026,33.1
+gas,Moderate,Fixed O&M,2027,32.8
+gas,Moderate,Fixed O&M,2028,32.4
+gas,Moderate,Fixed O&M,2029,32.1
+gas,Moderate,Fixed O&M,2030,31.8
+gas,Moderate,Fixed O&M,2031,31.4
+gas,Moderate,Fixed O&M,2032,31.1
+gas,Moderate,Fixed O&M,2033,30.7
+gas,Moderate,Fixed O&M,2034,30.4
+gas,Moderate,Fixed O&M,2035,30.1
+gas,Moderate,Fixed O&M,2036,29.8
+gas,Moderate,Fixed O&M,2037,29.6
+gas,Moderate,Fixed O&M,2038,29.4
+gas,Moderate,Fixed O&M,2039,29.2
+gas,Moderate,Fixed O&M,2040,29.0
+gas,Moderate,Fixed O&M,2041,28.7
+gas,Moderate,Fixed O&M,2042,28.5
+gas,Moderate,Fixed O&M,2043,28.3
+gas,Moderate,Fixed O&M,2044,28.1
+gas,Moderate,Fixed O&M,2045,27.8
+gas,Moderate,Fixed O&M,2046,27.6
+gas,Moderate,Fixed O&M,2047,27.4
+gas,Moderate,Fixed O&M,2048,27.2
+gas,Moderate,Fixed O&M,2049,27.0
+gas,Moderate,Fixed O&M,2050,26.7
+gas,Moderate,Heat Rate,2022,6.363
+gas,Moderate,Heat Rate,2023,6.348
+gas,Moderate,Heat Rate,2024,6.332
+gas,Moderate,Heat Rate,2025,6.316
+gas,Moderate,Heat Rate,2026,6.3
+gas,Moderate,Heat Rate,2027,6.285
+gas,Moderate,Heat Rate,2028,6.269
+gas,Moderate,Heat Rate,2029,6.253
+gas,Moderate,Heat Rate,2030,6.238
+gas,Moderate,Heat Rate,2031,6.222
+gas,Moderate,Heat Rate,2032,6.206
+gas,Moderate,Heat Rate,2033,6.19
+gas,Moderate,Heat Rate,2034,6.175
+gas,Moderate,Heat Rate,2035,6.159
+gas,Moderate,Heat Rate,2036,6.159
+gas,Moderate,Heat Rate,2037,6.159
+gas,Moderate,Heat Rate,2038,6.159
+gas,Moderate,Heat Rate,2039,6.159
+gas,Moderate,Heat Rate,2040,6.159
+gas,Moderate,Heat Rate,2041,6.159
+gas,Moderate,Heat Rate,2042,6.159
+gas,Moderate,Heat Rate,2043,6.159
+gas,Moderate,Heat Rate,2044,6.159
+gas,Moderate,Heat Rate,2045,6.159
+gas,Moderate,Heat Rate,2046,6.159
+gas,Moderate,Heat Rate,2047,6.159
+gas,Moderate,Heat Rate,2048,6.159
+gas,Moderate,Heat Rate,2049,6.159
+gas,Moderate,Heat Rate,2050,6.159
+gas,Moderate,Variable O&M,2022,2.17
+gas,Moderate,Variable O&M,2023,2.15
+gas,Moderate,Variable O&M,2024,2.14
+gas,Moderate,Variable O&M,2025,2.12
+gas,Moderate,Variable O&M,2026,2.1
+gas,Moderate,Variable O&M,2027,2.09
+gas,Moderate,Variable O&M,2028,2.07
+gas,Moderate,Variable O&M,2029,2.06
+gas,Moderate,Variable O&M,2030,2.04
+gas,Moderate,Variable O&M,2031,2.02
+gas,Moderate,Variable O&M,2032,2.01
+gas,Moderate,Variable O&M,2033,1.99
+gas,Moderate,Variable O&M,2034,1.98
+gas,Moderate,Variable O&M,2035,1.96
+gas,Moderate,Variable O&M,2036,1.95
+gas,Moderate,Variable O&M,2037,1.94
+gas,Moderate,Variable O&M,2038,1.93
+gas,Moderate,Variable O&M,2039,1.91
+gas,Moderate,Variable O&M,2040,1.9
+gas,Moderate,Variable O&M,2041,1.89
+gas,Moderate,Variable O&M,2042,1.88
+gas,Moderate,Variable O&M,2043,1.87
+gas,Moderate,Variable O&M,2044,1.86
+gas,Moderate,Variable O&M,2045,1.85
+gas,Moderate,Variable O&M,2046,1.83
+gas,Moderate,Variable O&M,2047,1.82
+gas,Moderate,Variable O&M,2048,1.81
+gas,Moderate,Variable O&M,2049,1.8
+gas,Moderate,Variable O&M,2050,1.79
+nuclear,Advanced,CAPEX,2030,6471.3372806070765
+nuclear,Advanced,CAPEX,2031,6168.938342260952
+nuclear,Advanced,CAPEX,2032,5866.539403914827
+nuclear,Advanced,CAPEX,2033,5564.140465568701
+nuclear,Advanced,CAPEX,2034,5261.741527222576
+nuclear,Advanced,CAPEX,2035,4959.342588876451
+nuclear,Advanced,CAPEX,2036,4717.423438199551
+nuclear,Advanced,CAPEX,2037,4475.504287522651
+nuclear,Advanced,CAPEX,2038,4233.585136845752
+nuclear,Advanced,CAPEX,2039,3991.665986168851
+nuclear,Advanced,CAPEX,2040,3749.746835491951
+nuclear,Advanced,CAPEX,2041,3628.787260153501
+nuclear,Advanced,CAPEX,2042,3507.827684815051
+nuclear,Advanced,CAPEX,2043,3386.8681094766007
+nuclear,Advanced,CAPEX,2044,3265.908534138151
+nuclear,Advanced,CAPEX,2045,3144.948958799701
+nuclear,Advanced,CAPEX,2046,3084.469171130476
+nuclear,Advanced,CAPEX,2047,3023.989383461251
+nuclear,Advanced,CAPEX,2048,2963.5095957920257
+nuclear,Advanced,CAPEX,2049,2903.0298081228007
+nuclear,Advanced,CAPEX,2050,2842.5500204535756
+nuclear,Advanced,Fixed O&M,2030,126.0
+nuclear,Advanced,Fixed O&M,2031,126.0
+nuclear,Advanced,Fixed O&M,2032,126.0
+nuclear,Advanced,Fixed O&M,2033,126.0
+nuclear,Advanced,Fixed O&M,2034,126.0
+nuclear,Advanced,Fixed O&M,2035,126.0
+nuclear,Advanced,Fixed O&M,2036,126.0
+nuclear,Advanced,Fixed O&M,2037,126.0
+nuclear,Advanced,Fixed O&M,2038,126.0
+nuclear,Advanced,Fixed O&M,2039,126.0
+nuclear,Advanced,Fixed O&M,2040,126.0
+nuclear,Advanced,Fixed O&M,2041,126.0
+nuclear,Advanced,Fixed O&M,2042,126.0
+nuclear,Advanced,Fixed O&M,2043,126.0
+nuclear,Advanced,Fixed O&M,2044,126.0
+nuclear,Advanced,Fixed O&M,2045,126.0
+nuclear,Advanced,Fixed O&M,2046,126.0
+nuclear,Advanced,Fixed O&M,2047,126.0
+nuclear,Advanced,Fixed O&M,2048,126.0
+nuclear,Advanced,Fixed O&M,2049,126.0
+nuclear,Advanced,Fixed O&M,2050,126.0
+nuclear,Advanced,Fuel,2030,9.13239
+nuclear,Advanced,Fuel,2031,9.13239
+nuclear,Advanced,Fuel,2032,9.13239
+nuclear,Advanced,Fuel,2033,9.13239
+nuclear,Advanced,Fuel,2034,9.13239
+nuclear,Advanced,Fuel,2035,9.13239
+nuclear,Advanced,Fuel,2036,9.13239
+nuclear,Advanced,Fuel,2037,9.13239
+nuclear,Advanced,Fuel,2038,9.13239
+nuclear,Advanced,Fuel,2039,9.13239
+nuclear,Advanced,Fuel,2040,9.13239
+nuclear,Advanced,Fuel,2041,9.13239
+nuclear,Advanced,Fuel,2042,9.13239
+nuclear,Advanced,Fuel,2043,9.13239
+nuclear,Advanced,Fuel,2044,9.13239
+nuclear,Advanced,Fuel,2045,9.13239
+nuclear,Advanced,Fuel,2046,9.13239
+nuclear,Advanced,Fuel,2047,9.13239
+nuclear,Advanced,Fuel,2048,9.13239
+nuclear,Advanced,Fuel,2049,9.13239
+nuclear,Advanced,Fuel,2050,9.13239
+nuclear,Advanced,Heat Rate,2030,10.497
+nuclear,Advanced,Heat Rate,2031,10.497
+nuclear,Advanced,Heat Rate,2032,10.497
+nuclear,Advanced,Heat Rate,2033,10.497
+nuclear,Advanced,Heat Rate,2034,10.497
+nuclear,Advanced,Heat Rate,2035,10.497
+nuclear,Advanced,Heat Rate,2036,10.497
+nuclear,Advanced,Heat Rate,2037,10.497
+nuclear,Advanced,Heat Rate,2038,10.497
+nuclear,Advanced,Heat Rate,2039,10.497
+nuclear,Advanced,Heat Rate,2040,10.497
+nuclear,Advanced,Heat Rate,2041,10.497
+nuclear,Advanced,Heat Rate,2042,10.497
+nuclear,Advanced,Heat Rate,2043,10.497
+nuclear,Advanced,Heat Rate,2044,10.497
+nuclear,Advanced,Heat Rate,2045,10.497
+nuclear,Advanced,Heat Rate,2046,10.497
+nuclear,Advanced,Heat Rate,2047,10.497
+nuclear,Advanced,Heat Rate,2048,10.497
+nuclear,Advanced,Heat Rate,2049,10.497
+nuclear,Advanced,Heat Rate,2050,10.497
+nuclear,Advanced,Variable O&M,2030,1.9
+nuclear,Advanced,Variable O&M,2031,1.9
+nuclear,Advanced,Variable O&M,2032,1.9
+nuclear,Advanced,Variable O&M,2033,1.9
+nuclear,Advanced,Variable O&M,2034,1.9
+nuclear,Advanced,Variable O&M,2035,1.9
+nuclear,Advanced,Variable O&M,2036,1.9
+nuclear,Advanced,Variable O&M,2037,1.9
+nuclear,Advanced,Variable O&M,2038,1.9
+nuclear,Advanced,Variable O&M,2039,1.9
+nuclear,Advanced,Variable O&M,2040,1.9
+nuclear,Advanced,Variable O&M,2041,1.9
+nuclear,Advanced,Variable O&M,2042,1.9
+nuclear,Advanced,Variable O&M,2043,1.9
+nuclear,Advanced,Variable O&M,2044,1.9
+nuclear,Advanced,Variable O&M,2045,1.9
+nuclear,Advanced,Variable O&M,2046,1.9
+nuclear,Advanced,Variable O&M,2047,1.9
+nuclear,Advanced,Variable O&M,2048,1.9
+nuclear,Advanced,Variable O&M,2049,1.9
+nuclear,Advanced,Variable O&M,2050,1.9
+nuclear,Conservative,CAPEX,2030,11836.117690043657
+nuclear,Conservative,CAPEX,2031,11836.117690043657
+nuclear,Conservative,CAPEX,2032,11836.117690043657
+nuclear,Conservative,CAPEX,2033,11836.117690043657
+nuclear,Conservative,CAPEX,2034,11836.117690043657
+nuclear,Conservative,CAPEX,2035,11836.117690043657
+nuclear,Conservative,CAPEX,2036,11760.728405393696
+nuclear,Conservative,CAPEX,2037,11685.339120743736
+nuclear,Conservative,CAPEX,2038,11609.949836093776
+nuclear,Conservative,CAPEX,2039,11534.560551443818
+nuclear,Conservative,CAPEX,2040,11459.171266793855
+nuclear,Conservative,CAPEX,2041,11233.003412843978
+nuclear,Conservative,CAPEX,2042,11006.8355588941
+nuclear,Conservative,CAPEX,2043,10780.66770494422
+nuclear,Conservative,CAPEX,2044,10554.499850994342
+nuclear,Conservative,CAPEX,2045,10328.331997044465
+nuclear,Conservative,CAPEX,2046,10102.164143094584
+nuclear,Conservative,CAPEX,2047,9875.996289144708
+nuclear,Conservative,CAPEX,2048,9649.828435194828
+nuclear,Conservative,CAPEX,2049,9423.660581244949
+nuclear,Conservative,CAPEX,2050,9197.49272729507
+nuclear,Conservative,Fixed O&M,2030,204.0
+nuclear,Conservative,Fixed O&M,2031,204.0
+nuclear,Conservative,Fixed O&M,2032,204.0
+nuclear,Conservative,Fixed O&M,2033,204.0
+nuclear,Conservative,Fixed O&M,2034,204.0
+nuclear,Conservative,Fixed O&M,2035,204.0
+nuclear,Conservative,Fixed O&M,2036,204.0
+nuclear,Conservative,Fixed O&M,2037,204.0
+nuclear,Conservative,Fixed O&M,2038,204.0
+nuclear,Conservative,Fixed O&M,2039,204.0
+nuclear,Conservative,Fixed O&M,2040,204.0
+nuclear,Conservative,Fixed O&M,2041,204.0
+nuclear,Conservative,Fixed O&M,2042,204.0
+nuclear,Conservative,Fixed O&M,2043,204.0
+nuclear,Conservative,Fixed O&M,2044,204.0
+nuclear,Conservative,Fixed O&M,2045,204.0
+nuclear,Conservative,Fixed O&M,2046,204.0
+nuclear,Conservative,Fixed O&M,2047,204.0
+nuclear,Conservative,Fixed O&M,2048,204.0
+nuclear,Conservative,Fixed O&M,2049,204.0
+nuclear,Conservative,Fixed O&M,2050,204.0
+nuclear,Conservative,Fuel,2030,11.33676
+nuclear,Conservative,Fuel,2031,11.33676
+nuclear,Conservative,Fuel,2032,11.33676
+nuclear,Conservative,Fuel,2033,11.33676
+nuclear,Conservative,Fuel,2034,11.33676
+nuclear,Conservative,Fuel,2035,11.33676
+nuclear,Conservative,Fuel,2036,11.33676
+nuclear,Conservative,Fuel,2037,11.33676
+nuclear,Conservative,Fuel,2038,11.33676
+nuclear,Conservative,Fuel,2039,11.33676
+nuclear,Conservative,Fuel,2040,11.33676
+nuclear,Conservative,Fuel,2041,11.33676
+nuclear,Conservative,Fuel,2042,11.33676
+nuclear,Conservative,Fuel,2043,11.33676
+nuclear,Conservative,Fuel,2044,11.33676
+nuclear,Conservative,Fuel,2045,11.33676
+nuclear,Conservative,Fuel,2046,11.33676
+nuclear,Conservative,Fuel,2047,11.33676
+nuclear,Conservative,Fuel,2048,11.33676
+nuclear,Conservative,Fuel,2049,11.33676
+nuclear,Conservative,Fuel,2050,11.33676
+nuclear,Conservative,Heat Rate,2030,10.497
+nuclear,Conservative,Heat Rate,2031,10.497
+nuclear,Conservative,Heat Rate,2032,10.497
+nuclear,Conservative,Heat Rate,2033,10.497
+nuclear,Conservative,Heat Rate,2034,10.497
+nuclear,Conservative,Heat Rate,2035,10.497
+nuclear,Conservative,Heat Rate,2036,10.497
+nuclear,Conservative,Heat Rate,2037,10.497
+nuclear,Conservative,Heat Rate,2038,10.497
+nuclear,Conservative,Heat Rate,2039,10.497
+nuclear,Conservative,Heat Rate,2040,10.497
+nuclear,Conservative,Heat Rate,2041,10.497
+nuclear,Conservative,Heat Rate,2042,10.497
+nuclear,Conservative,Heat Rate,2043,10.497
+nuclear,Conservative,Heat Rate,2044,10.497
+nuclear,Conservative,Heat Rate,2045,10.497
+nuclear,Conservative,Heat Rate,2046,10.497
+nuclear,Conservative,Heat Rate,2047,10.497
+nuclear,Conservative,Heat Rate,2048,10.497
+nuclear,Conservative,Heat Rate,2049,10.497
+nuclear,Conservative,Heat Rate,2050,10.497
+nuclear,Conservative,Variable O&M,2030,3.4
+nuclear,Conservative,Variable O&M,2031,3.4
+nuclear,Conservative,Variable O&M,2032,3.4
+nuclear,Conservative,Variable O&M,2033,3.4
+nuclear,Conservative,Variable O&M,2034,3.4
+nuclear,Conservative,Variable O&M,2035,3.4
+nuclear,Conservative,Variable O&M,2036,3.4
+nuclear,Conservative,Variable O&M,2037,3.4
+nuclear,Conservative,Variable O&M,2038,3.4
+nuclear,Conservative,Variable O&M,2039,3.4
+nuclear,Conservative,Variable O&M,2040,3.4
+nuclear,Conservative,Variable O&M,2041,3.4
+nuclear,Conservative,Variable O&M,2042,3.4
+nuclear,Conservative,Variable O&M,2043,3.4
+nuclear,Conservative,Variable O&M,2044,3.4
+nuclear,Conservative,Variable O&M,2045,3.4
+nuclear,Conservative,Variable O&M,2046,3.4
+nuclear,Conservative,Variable O&M,2047,3.4
+nuclear,Conservative,Variable O&M,2048,3.4
+nuclear,Conservative,Variable O&M,2049,3.4
+nuclear,Conservative,Variable O&M,2050,3.4
+nuclear,Moderate,CAPEX,2030,7616.358969954001
+nuclear,Moderate,CAPEX,2031,7551.261884740718
+nuclear,Moderate,CAPEX,2032,7486.164799527437
+nuclear,Moderate,CAPEX,2033,7421.067714314155
+nuclear,Moderate,CAPEX,2034,7355.970629100872
+nuclear,Moderate,CAPEX,2035,7290.87354388759
+nuclear,Moderate,CAPEX,2036,7095.582288247744
+nuclear,Moderate,CAPEX,2037,6900.291032607898
+nuclear,Moderate,CAPEX,2038,6704.999776968052
+nuclear,Moderate,CAPEX,2039,6509.708521328206
+nuclear,Moderate,CAPEX,2040,6314.417265688359
+nuclear,Moderate,CAPEX,2041,6184.223095261796
+nuclear,Moderate,CAPEX,2042,6054.028924835231
+nuclear,Moderate,CAPEX,2043,5923.834754408667
+nuclear,Moderate,CAPEX,2044,5793.640583982103
+nuclear,Moderate,CAPEX,2045,5663.446413555539
+nuclear,Moderate,CAPEX,2046,5533.252243128975
+nuclear,Moderate,CAPEX,2047,5403.058072702411
+nuclear,Moderate,CAPEX,2048,5272.863902275847
+nuclear,Moderate,CAPEX,2049,5142.6697318492825
+nuclear,Moderate,CAPEX,2050,5012.475561422719
+nuclear,Moderate,Fixed O&M,2030,175.0
+nuclear,Moderate,Fixed O&M,2031,175.0
+nuclear,Moderate,Fixed O&M,2032,175.0
+nuclear,Moderate,Fixed O&M,2033,175.0
+nuclear,Moderate,Fixed O&M,2034,175.0
+nuclear,Moderate,Fixed O&M,2035,175.0
+nuclear,Moderate,Fixed O&M,2036,175.0
+nuclear,Moderate,Fixed O&M,2037,175.0
+nuclear,Moderate,Fixed O&M,2038,175.0
+nuclear,Moderate,Fixed O&M,2039,175.0
+nuclear,Moderate,Fixed O&M,2040,175.0
+nuclear,Moderate,Fixed O&M,2041,175.0
+nuclear,Moderate,Fixed O&M,2042,175.0
+nuclear,Moderate,Fixed O&M,2043,175.0
+nuclear,Moderate,Fixed O&M,2044,175.0
+nuclear,Moderate,Fixed O&M,2045,175.0
+nuclear,Moderate,Fixed O&M,2046,175.0
+nuclear,Moderate,Fixed O&M,2047,175.0
+nuclear,Moderate,Fixed O&M,2048,175.0
+nuclear,Moderate,Fixed O&M,2049,175.0
+nuclear,Moderate,Fixed O&M,2050,175.0
+nuclear,Moderate,Fuel,2030,10.18209
+nuclear,Moderate,Fuel,2031,10.18209
+nuclear,Moderate,Fuel,2032,10.18209
+nuclear,Moderate,Fuel,2033,10.18209
+nuclear,Moderate,Fuel,2034,10.18209
+nuclear,Moderate,Fuel,2035,10.18209
+nuclear,Moderate,Fuel,2036,10.18209
+nuclear,Moderate,Fuel,2037,10.18209
+nuclear,Moderate,Fuel,2038,10.18209
+nuclear,Moderate,Fuel,2039,10.18209
+nuclear,Moderate,Fuel,2040,10.18209
+nuclear,Moderate,Fuel,2041,10.18209
+nuclear,Moderate,Fuel,2042,10.18209
+nuclear,Moderate,Fuel,2043,10.18209
+nuclear,Moderate,Fuel,2044,10.18209
+nuclear,Moderate,Fuel,2045,10.18209
+nuclear,Moderate,Fuel,2046,10.18209
+nuclear,Moderate,Fuel,2047,10.18209
+nuclear,Moderate,Fuel,2048,10.18209
+nuclear,Moderate,Fuel,2049,10.18209
+nuclear,Moderate,Fuel,2050,10.18209
+nuclear,Moderate,Heat Rate,2030,10.497
+nuclear,Moderate,Heat Rate,2031,10.497
+nuclear,Moderate,Heat Rate,2032,10.497
+nuclear,Moderate,Heat Rate,2033,10.497
+nuclear,Moderate,Heat Rate,2034,10.497
+nuclear,Moderate,Heat Rate,2035,10.497
+nuclear,Moderate,Heat Rate,2036,10.497
+nuclear,Moderate,Heat Rate,2037,10.497
+nuclear,Moderate,Heat Rate,2038,10.497
+nuclear,Moderate,Heat Rate,2039,10.497
+nuclear,Moderate,Heat Rate,2040,10.497
+nuclear,Moderate,Heat Rate,2041,10.497
+nuclear,Moderate,Heat Rate,2042,10.497
+nuclear,Moderate,Heat Rate,2043,10.497
+nuclear,Moderate,Heat Rate,2044,10.497
+nuclear,Moderate,Heat Rate,2045,10.497
+nuclear,Moderate,Heat Rate,2046,10.497
+nuclear,Moderate,Heat Rate,2047,10.497
+nuclear,Moderate,Heat Rate,2048,10.497
+nuclear,Moderate,Heat Rate,2049,10.497
+nuclear,Moderate,Heat Rate,2050,10.497
+nuclear,Moderate,Variable O&M,2030,2.8
+nuclear,Moderate,Variable O&M,2031,2.8
+nuclear,Moderate,Variable O&M,2032,2.8
+nuclear,Moderate,Variable O&M,2033,2.8
+nuclear,Moderate,Variable O&M,2034,2.8
+nuclear,Moderate,Variable O&M,2035,2.8
+nuclear,Moderate,Variable O&M,2036,2.8
+nuclear,Moderate,Variable O&M,2037,2.8
+nuclear,Moderate,Variable O&M,2038,2.8
+nuclear,Moderate,Variable O&M,2039,2.8
+nuclear,Moderate,Variable O&M,2040,2.8
+nuclear,Moderate,Variable O&M,2041,2.8
+nuclear,Moderate,Variable O&M,2042,2.8
+nuclear,Moderate,Variable O&M,2043,2.8
+nuclear,Moderate,Variable O&M,2044,2.8
+nuclear,Moderate,Variable O&M,2045,2.8
+nuclear,Moderate,Variable O&M,2046,2.8
+nuclear,Moderate,Variable O&M,2047,2.8
+nuclear,Moderate,Variable O&M,2048,2.8
+nuclear,Moderate,Variable O&M,2049,2.8
+nuclear,Moderate,Variable O&M,2050,2.8
+solar,Advanced,CAPEX,2022,1482.6832803021205
+solar,Advanced,CAPEX,2023,1610.9046644782684
+solar,Advanced,CAPEX,2024,1533.570638746058
+solar,Advanced,CAPEX,2025,1456.236613013845
+solar,Advanced,CAPEX,2026,1378.902587281632
+solar,Advanced,CAPEX,2027,1301.5685615494183
+solar,Advanced,CAPEX,2028,1224.2345358172054
+solar,Advanced,CAPEX,2029,1146.9005100849922
+solar,Advanced,CAPEX,2030,1069.5664843527793
+solar,Advanced,CAPEX,2031,992.232458620566
+solar,Advanced,CAPEX,2032,914.8984328883528
+solar,Advanced,CAPEX,2033,837.5644071561397
+solar,Advanced,CAPEX,2034,760.2303814239264
+solar,Advanced,CAPEX,2035,682.8963556917138
+solar,Advanced,CAPEX,2036,674.8745152900256
+solar,Advanced,CAPEX,2037,666.8526748883373
+solar,Advanced,CAPEX,2038,658.8308344866492
+solar,Advanced,CAPEX,2039,650.8089940849611
+solar,Advanced,CAPEX,2040,642.7871536832729
+solar,Advanced,CAPEX,2041,634.7653132815848
+solar,Advanced,CAPEX,2042,626.7434728798966
+solar,Advanced,CAPEX,2043,618.7216324782083
+solar,Advanced,CAPEX,2044,610.6997920765202
+solar,Advanced,CAPEX,2045,602.6779516748321
+solar,Advanced,CAPEX,2046,594.6561112731439
+solar,Advanced,CAPEX,2047,586.6342708714557
+solar,Advanced,CAPEX,2048,578.6124304697676
+solar,Advanced,CAPEX,2049,570.5905900680793
+solar,Advanced,CAPEX,2050,562.568749666391
+solar,Advanced,Fixed O&M,2022,23.76560345636052
+solar,Advanced,Fixed O&M,2023,22.21880245374066
+solar,Advanced,Fixed O&M,2024,21.407927793054256
+solar,Advanced,Fixed O&M,2025,20.602120918978414
+solar,Advanced,Fixed O&M,2026,19.80106328492619
+solar,Advanced,Fixed O&M,2027,19.00446249365733
+solar,Advanced,Fixed O&M,2028,18.21204966800207
+solar,Advanced,Fixed O&M,2029,17.423577132574675
+solar,Advanced,Fixed O&M,2030,16.638816364391797
+solar,Advanced,Fixed O&M,2031,15.85755617669643
+solar,Advanced,Fixed O&M,2032,15.079601105603478
+solar,Advanced,Fixed O&M,2033,14.304769973624769
+solar,Advanced,Fixed O&M,2034,13.5328946078553
+solar,Advanced,Fixed O&M,2035,12.763818693735924
+solar,Advanced,Fixed O&M,2036,12.670208627372556
+solar,Advanced,Fixed O&M,2037,12.576819678078229
+solar,Advanced,Fixed O&M,2038,12.483648495594316
+solar,Advanced,Fixed O&M,2039,12.390691797004074
+solar,Advanced,Fixed O&M,2040,12.297946365049109
+solar,Advanced,Fixed O&M,2041,12.205409046496044
+solar,Advanced,Fixed O&M,2042,12.113076750551793
+solar,Advanced,Fixed O&M,2043,12.02094644732558
+solar,Advanced,Fixed O&M,2044,11.929015166336262
+solar,Advanced,Fixed O&M,2045,11.837279995063293
+solar,Advanced,Fixed O&M,2046,11.745738077539931
+solar,Advanced,Fixed O&M,2047,11.654386612987205
+solar,Advanced,Fixed O&M,2048,11.563222854487256
+solar,Advanced,Fixed O&M,2049,11.47224410769484
+solar,Advanced,Fixed O&M,2050,11.381447729585558
+solar,Conservative,CAPEX,2022,1482.6832803021205
+solar,Conservative,CAPEX,2023,1610.904664478271
+solar,Conservative,CAPEX,2024,1575.7665332950637
+solar,Conservative,CAPEX,2025,1540.6284021118563
+solar,Conservative,CAPEX,2026,1505.4902709286494
+solar,Conservative,CAPEX,2027,1470.3521397454424
+solar,Conservative,CAPEX,2028,1435.214008562235
+solar,Conservative,CAPEX,2029,1400.0758773790278
+solar,Conservative,CAPEX,2030,1364.9377461958204
+solar,Conservative,CAPEX,2031,1329.7996150126132
+solar,Conservative,CAPEX,2032,1294.6614838294058
+solar,Conservative,CAPEX,2033,1259.5233526461986
+solar,Conservative,CAPEX,2034,1224.385221462991
+solar,Conservative,CAPEX,2035,1189.2470902797832
+solar,Conservative,CAPEX,2036,1169.6520271690672
+solar,Conservative,CAPEX,2037,1150.0569640583512
+solar,Conservative,CAPEX,2038,1130.461900947635
+solar,Conservative,CAPEX,2039,1110.866837836919
+solar,Conservative,CAPEX,2040,1091.2717747262031
+solar,Conservative,CAPEX,2041,1071.6767116154872
+solar,Conservative,CAPEX,2042,1052.0816485047712
+solar,Conservative,CAPEX,2043,1032.486585394055
+solar,Conservative,CAPEX,2044,1012.891522283339
+solar,Conservative,CAPEX,2045,993.296459172623
+solar,Conservative,CAPEX,2046,973.7013960619072
+solar,Conservative,CAPEX,2047,954.106332951191
+solar,Conservative,CAPEX,2048,934.5112698404748
+solar,Conservative,CAPEX,2049,914.916206729759
+solar,Conservative,CAPEX,2050,895.3211436190419
+solar,Conservative,Fixed O&M,2022,23.76560345636052
+solar,Conservative,Fixed O&M,2023,22.21880245374066
+solar,Conservative,Fixed O&M,2024,21.86050190158937
+solar,Conservative,Fixed O&M,2025,21.50289995550892
+solar,Conservative,Fixed O&M,2026,21.145979982021444
+solar,Conservative,Fixed O&M,2027,20.789725871538124
+solar,Conservative,Fixed O&M,2028,20.434122017894797
+solar,Conservative,Fixed O&M,2029,20.079153298839376
+solar,Conservative,Fixed O&M,2030,19.72480505741983
+solar,Conservative,Fixed O&M,2031,19.371063084224648
+solar,Conservative,Fixed O&M,2032,19.017913600430557
+solar,Conservative,Fixed O&M,2033,18.665343241614966
+solar,Conservative,Fixed O&M,2034,18.313339042293293
+solar,Conservative,Fixed O&M,2035,17.96188842114344
+solar,Conservative,Fixed O&M,2036,17.76460103121754
+solar,Conservative,Fixed O&M,2037,17.567505950951663
+solar,Conservative,Fixed O&M,2038,17.370600649955545
+solar,Conservative,Fixed O&M,2039,17.173882642037867
+solar,Conservative,Fixed O&M,2040,16.977349484245448
+solar,Conservative,Fixed O&M,2041,16.780998775927294
+solar,Conservative,Fixed O&M,2042,16.584828157822976
+solar,Conservative,Fixed O&M,2043,16.388835311174372
+solar,Conservative,Fixed O&M,2044,16.19301795686025
+solar,Conservative,Fixed O&M,2045,15.997373854552936
+solar,Conservative,Fixed O&M,2046,15.80190080189642
+solar,Conservative,Fixed O&M,2047,15.606596633705244
+solar,Conservative,Fixed O&M,2048,15.41145922118362
+solar,Conservative,Fixed O&M,2049,15.216486471164158
+solar,Conservative,Fixed O&M,2050,15.021676325365569
+solar,Moderate,CAPEX,2022,1482.6832803021205
+solar,Moderate,CAPEX,2023,1610.904664478271
+solar,Moderate,CAPEX,2024,1551.2727044066685
+solar,Moderate,CAPEX,2025,1491.6407443350658
+solar,Moderate,CAPEX,2026,1432.0087842634634
+solar,Moderate,CAPEX,2027,1372.376824191861
+solar,Moderate,CAPEX,2028,1312.7448641202586
+solar,Moderate,CAPEX,2029,1253.112904048656
+solar,Moderate,CAPEX,2030,1193.4809439770536
+solar,Moderate,CAPEX,2031,1133.8489839054512
+solar,Moderate,CAPEX,2032,1074.217023833849
+solar,Moderate,CAPEX,2033,1014.5850637622466
+solar,Moderate,CAPEX,2034,954.9531036906442
+solar,Moderate,CAPEX,2035,895.3211436190419
+solar,Moderate,CAPEX,2036,881.1594910905533
+solar,Moderate,CAPEX,2037,866.9978385620647
+solar,Moderate,CAPEX,2038,852.8361860335762
+solar,Moderate,CAPEX,2039,838.6745335050875
+solar,Moderate,CAPEX,2040,824.5128809765989
+solar,Moderate,CAPEX,2041,810.3512284481103
+solar,Moderate,CAPEX,2042,796.1895759196219
+solar,Moderate,CAPEX,2043,782.0279233911332
+solar,Moderate,CAPEX,2044,767.8662708626447
+solar,Moderate,CAPEX,2045,753.7046183341562
+solar,Moderate,CAPEX,2046,739.5429658056674
+solar,Moderate,CAPEX,2047,725.381313277179
+solar,Moderate,CAPEX,2048,711.2196607486902
+solar,Moderate,CAPEX,2049,697.0580082202017
+solar,Moderate,CAPEX,2050,682.8963556917138
+solar,Moderate,Fixed O&M,2022,23.76560345636052
+solar,Moderate,Fixed O&M,2023,22.21880245374066
+solar,Moderate,Fixed O&M,2024,21.608888816618236
+solar,Moderate,Fixed O&M,2025,21.00107658115607
+solar,Moderate,Fixed O&M,2026,20.395279725063983
+solar,Moderate,Fixed O&M,2027,19.79141685802126
+solar,Moderate,Fixed O&M,2028,19.1894109140506
+solar,Moderate,Fixed O&M,2029,18.589188868087376
+solar,Moderate,Fixed O&M,2030,17.99068147455273
+solar,Moderate,Fixed O&M,2031,17.393823025963098
+solar,Moderate,Fixed O&M,2032,16.798551129807034
+solar,Moderate,Fixed O&M,2033,16.20480650209682
+solar,Moderate,Fixed O&M,2034,15.612532776158696
+solar,Moderate,Fixed O&M,2035,15.021676325365569
+solar,Moderate,Fixed O&M,2036,14.869318093880388
+solar,Moderate,Fixed O&M,2037,14.717240636279373
+solar,Moderate,Fixed O&M,2038,14.56543934971196
+solar,Moderate,Fixed O&M,2039,14.413909731389564
+solar,Moderate,Fixed O&M,2040,14.262647375881173
+solar,Moderate,Fixed O&M,2041,14.11164797249625
+solar,Moderate,Fixed O&M,2042,13.960907302751526
+solar,Moderate,Fixed O&M,2043,13.8104212379187
+solar,Moderate,Fixed O&M,2044,13.660185736649964
+solar,Moderate,Fixed O&M,2045,13.510196842678514
+solar,Moderate,Fixed O&M,2046,13.36045068259131
+solar,Moderate,Fixed O&M,2047,13.210943463671404
+solar,Moderate,Fixed O&M,2048,13.061671471807394
+solar,Moderate,Fixed O&M,2049,12.912631069467482
+solar,Moderate,Fixed O&M,2050,12.763818693735924
+battery,Advanced,CAPEX,2022,2100.778231053983
+battery,Advanced,CAPEX,2023,2080.2961823024893
+battery,Advanced,CAPEX,2024,1735.5143272888677
+battery,Advanced,CAPEX,2025,1390.744441423124
+battery,Advanced,CAPEX,2026,1336.112157856809
+battery,Advanced,CAPEX,2027,1281.4806366526177
+battery,Advanced,CAPEX,2028,1226.847793639335
+battery,Advanced,CAPEX,2029,1172.2145662443572
+battery,Advanced,CAPEX,2030,1117.5993655115392
+battery,Advanced,CAPEX,2031,1099.8215954688535
+battery,Advanced,CAPEX,2032,1082.0438250322643
+battery,Advanced,CAPEX,2033,1064.2485469415349
+battery,Advanced,CAPEX,2034,1046.4707927278064
+battery,Advanced,CAPEX,2035,1028.7117489429795
+battery,Advanced,CAPEX,2036,1010.9163837900946
+battery,Advanced,CAPEX,2037,993.1386524829928
+battery,Advanced,CAPEX,2038,975.360922326481
+battery,Advanced,CAPEX,2039,957.5831933933816
+battery,Advanced,CAPEX,2040,939.7876127057808
+battery,Advanced,CAPEX,2041,922.0098992549651
+battery,Advanced,CAPEX,2042,904.2512910110448
+battery,Advanced,CAPEX,2043,886.4735980051485
+battery,Advanced,CAPEX,2044,868.677908467543
+battery,Advanced,CAPEX,2045,850.9002329926248
+battery,Advanced,CAPEX,2046,833.1225617544983
+battery,Advanced,CAPEX,2047,815.3448950833046
+battery,Advanced,CAPEX,2048,797.548894273375
+battery,Advanced,CAPEX,2049,779.7712411276322
+battery,Advanced,CAPEX,2050,762.0132983232445
+battery,Advanced,Fixed O&M,2022,48.168000000000006
+battery,Advanced,Fixed O&M,2023,47.67400000000001
+battery,Advanced,Fixed O&M,2024,39.35831642541079
+battery,Advanced,Fixed O&M,2025,31.042921530881053
+battery,Advanced,Fixed O&M,2026,29.72526291141352
+battery,Advanced,Fixed O&M,2027,28.407622679114844
+battery,Advanced,Fixed O&M,2028,27.089950566524347
+battery,Advanced,Fixed O&M,2029,25.772269183154386
+battery,Advanced,Fixed O&M,2030,24.455022579098483
+battery,Advanced,Fixed O&M,2031,24.026246214602896
+battery,Advanced,Fixed O&M,2032,23.59746984060688
+battery,Advanced,Fixed O&M,2033,23.16827120508564
+battery,Advanced,Fixed O&M,2034,22.73949522236362
+battery,Advanced,Fixed O&M,2035,22.3111705105076
+battery,Advanced,Fixed O&M,2036,21.88196977516201
+battery,Advanced,Fixed O&M,2037,21.453194344917616
+battery,Advanced,Fixed O&M,2038,21.024418942423928
+battery,Advanced,Fixed O&M,2039,20.595643569437335
+battery,Advanced,Fixed O&M,2040,20.166437635678697
+battery,Advanced,Fixed O&M,2041,19.737662636104368
+battery,Advanced,Fixed O&M,2042,19.30934842892053
+battery,Advanced,Fixed O&M,2043,18.880573922450687
+battery,Advanced,Fixed O&M,2044,18.451365363373505
+battery,Advanced,Fixed O&M,2045,18.02259127972773
+battery,Advanced,Fixed O&M,2046,17.59381729826779
+battery,Advanced,Fixed O&M,2047,17.165043426956238
+battery,Advanced,Fixed O&M,2048,16.73582736040117
+battery,Advanced,Fixed O&M,2049,16.307053815305654
+battery,Advanced,Fixed O&M,2050,15.878755657645623
+battery,Conservative,CAPEX,2022,2100.778231053983
+battery,Conservative,CAPEX,2023,2080.2961823024893
+battery,Conservative,CAPEX,2024,2189.537982025697
+battery,Conservative,CAPEX,2025,2159.9427343892594
+battery,Conservative,CAPEX,2026,2082.9348918283094
+battery,Conservative,CAPEX,2027,2005.928062679324
+battery,Conservative,CAPEX,2028,1928.9223539526863
+battery,Conservative,CAPEX,2029,1851.9178882746564
+battery,Conservative,CAPEX,2030,1774.9148068437305
+battery,Conservative,CAPEX,2031,1763.472048133818
+battery,Conservative,CAPEX,2032,1752.029289423905
+battery,Conservative,CAPEX,2033,1740.5865307139925
+battery,Conservative,CAPEX,2034,1729.1437720040797
+battery,Conservative,CAPEX,2035,1717.701013294167
+battery,Conservative,CAPEX,2036,1706.258254584254
+battery,Conservative,CAPEX,2037,1694.8154958743417
+battery,Conservative,CAPEX,2038,1683.3727371644288
+battery,Conservative,CAPEX,2039,1671.929978454516
+battery,Conservative,CAPEX,2040,1660.4872197446034
+battery,Conservative,CAPEX,2041,1649.0444610346906
+battery,Conservative,CAPEX,2042,1637.6017023247775
+battery,Conservative,CAPEX,2043,1626.1589436148652
+battery,Conservative,CAPEX,2044,1614.7161849049526
+battery,Conservative,CAPEX,2045,1603.2734261950395
+battery,Conservative,CAPEX,2046,1591.8306674851272
+battery,Conservative,CAPEX,2047,1580.3879087752143
+battery,Conservative,CAPEX,2048,1568.9451500653013
+battery,Conservative,CAPEX,2049,1557.502391355389
+battery,Conservative,CAPEX,2050,1546.0596326454768
+battery,Conservative,Fixed O&M,2022,48.168000000000006
+battery,Conservative,Fixed O&M,2023,47.67400000000001
+battery,Conservative,Fixed O&M,2024,50.30876811905011
+battery,Conservative,Fixed O&M,2025,49.59496978228292
+battery,Conservative,Fixed O&M,2026,47.73764219329671
+battery,Conservative,Fixed O&M,2027,45.88033904647039
+battery,Conservative,Fixed O&M,2028,44.023062922753255
+battery,Conservative,Fixed O&M,2029,42.16581677972896
+battery,Conservative,Fixed O&M,2030,40.308604022918985
+battery,Conservative,Fixed O&M,2031,40.032619775870224
+battery,Conservative,Fixed O&M,2032,39.75663552882146
+battery,Conservative,Fixed O&M,2033,39.48065128177271
+battery,Conservative,Fixed O&M,2034,39.20466703472394
+battery,Conservative,Fixed O&M,2035,38.928682787675186
+battery,Conservative,Fixed O&M,2036,38.652698540626425
+battery,Conservative,Fixed O&M,2037,38.37671429357767
+battery,Conservative,Fixed O&M,2038,38.10073004652891
+battery,Conservative,Fixed O&M,2039,37.82474579948015
+battery,Conservative,Fixed O&M,2040,37.54876155243139
+battery,Conservative,Fixed O&M,2041,37.272777305382625
+battery,Conservative,Fixed O&M,2042,36.996793058333864
+battery,Conservative,Fixed O&M,2043,36.72080881128511
+battery,Conservative,Fixed O&M,2044,36.44482456423635
+battery,Conservative,Fixed O&M,2045,36.168840317187595
+battery,Conservative,Fixed O&M,2046,35.89285607013883
+battery,Conservative,Fixed O&M,2047,35.61687182309007
+battery,Conservative,Fixed O&M,2048,35.34088757604131
+battery,Conservative,Fixed O&M,2049,35.06490332899255
+battery,Conservative,Fixed O&M,2050,34.78891908194381
+battery,Moderate,CAPEX,2022,2100.778231053983
+battery,Moderate,CAPEX,2023,2080.2961823024893
+battery,Moderate,CAPEX,2024,1938.2036700623216
+battery,Moderate,CAPEX,2025,1711.4029768169346
+battery,Moderate,CAPEX,2026,1659.3941388521046
+battery,Moderate,CAPEX,2027,1607.38148590442
+battery,Moderate,CAPEX,2028,1555.364556802524
+battery,Moderate,CAPEX,2029,1503.3428129230058
+battery,Moderate,CAPEX,2030,1451.3156212180554
+battery,Moderate,CAPEX,2031,1430.530431076906
+battery,Moderate,CAPEX,2032,1409.7458883903391
+battery,Moderate,CAPEX,2033,1388.962018382445
+battery,Moderate,CAPEX,2034,1368.178847604822
+battery,Moderate,CAPEX,2035,1347.3964040250733
+battery,Moderate,CAPEX,2036,1326.614717122475
+battery,Moderate,CAPEX,2037,1305.8338179915115
+battery,Moderate,CAPEX,2038,1285.0537394540352
+battery,Moderate,CAPEX,2039,1264.2745161809034
+battery,Moderate,CAPEX,2040,1243.496184824045
+battery,Moderate,CAPEX,2041,1222.718784160004
+battery,Moderate,CAPEX,2042,1201.9423552461542
+battery,Moderate,CAPEX,2043,1181.1669415908968
+battery,Moderate,CAPEX,2044,1160.3925893393343
+battery,Moderate,CAPEX,2045,1139.6193474760794
+battery,Moderate,CAPEX,2046,1118.8472680470768
+battery,Moderate,CAPEX,2047,1098.076406402549
+battery,Moderate,CAPEX,2048,1077.306821463453
+battery,Moderate,CAPEX,2049,1056.5385760141407
+battery,Moderate,CAPEX,2050,1035.7717370242874
+battery,Moderate,Fixed O&M,2022,48.168000000000006
+battery,Moderate,Fixed O&M,2023,47.67400000000001
+battery,Moderate,Fixed O&M,2024,44.24691602523284
+battery,Moderate,Fixed O&M,2025,38.77678245497405
+battery,Moderate,Fixed O&M,2026,37.52239788308142
+battery,Moderate,Fixed O&M,2027,36.26792129883431
+battery,Moderate,Fixed O&M,2028,35.01334157938788
+battery,Moderate,Fixed O&M,2029,33.758645733855914
+battery,Moderate,Fixed O&M,2030,32.50381849396022
+battery,Moderate,Fixed O&M,2031,32.002507123486154
+battery,Moderate,Fixed O&M,2032,31.501211368762625
+battery,Moderate,Fixed O&M,2033,30.999931838161412
+battery,Moderate,Fixed O&M,2034,30.498669172072056
+battery,Moderate,Fixed O&M,2035,29.997424045036247
+battery,Moderate,Fixed O&M,2036,29.49619716805525
+battery,Moderate,Fixed O&M,2037,28.994989291087013
+battery,Moderate,Fixed O&M,2038,28.493801205751325
+battery,Moderate,Fixed O&M,2039,27.992633748263525
+battery,Moderate,Fixed O&M,2040,27.4914878026198
+battery,Moderate,Fixed O&M,2041,26.990364304059245
+battery,Moderate,Fixed O&M,2042,26.489264242831553
+battery,Moderate,Fixed O&M,2043,25.988188668301987
+battery,Moderate,Fixed O&M,2044,25.487138693429547
+battery,Moderate,Fixed O&M,2045,24.98611549965848
+battery,Moderate,Fixed O&M,2046,24.485120342268324
+battery,Moderate,Fixed O&M,2047,23.98415455623344
+battery,Moderate,Fixed O&M,2048,23.483219562649584
+battery,Moderate,Fixed O&M,2049,22.98231687579253
+battery,Moderate,Fixed O&M,2050,22.4814481108825

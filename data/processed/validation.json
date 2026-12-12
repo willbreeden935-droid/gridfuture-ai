@@ -1,0 +1,95 @@
+{
+ "run_at": "2026-12-12T15:25:43+00:00",
+ "consistency": {
+  "max_abs_gap_sum_of_fuels_vs_total_twh": 3.637978807091713e-12,
+  "lp_max_relative_gap_generation_vs_requirement": 0.08813629260560447,
+  "negative_generation_rows": 0,
+  "lp_infeasible": 0,
+  "lp_solved": 6600
+ },
+ "shap_additivity_max_gap": 1.0408340855860843e-15,
+ "realization": {
+  "n_train": 4283,
+  "n_test": 2650,
+  "train_vintages": "Dec 2016-2019",
+  "test_vintages": "Dec 2020-2021",
+  "outcome_checked": "Oct 2026",
+  "base_rate_train": 0.6138220873219706,
+  "base_rate_test": 0.5954716981132075,
+  "brier_model": 0.14384887158230839,
+  "brier_status_only": 0.18319838870846314,
+  "brier_base_rate": 0.24122189164349364,
+  "auc_model": 0.8717448286135862,
+  "auc_status_only": 0.773445628322267,
+  "mw_predicted_gw": 149.72721958479033,
+  "mw_actual_gw": 141.2615,
+  "mw_announced_gw": 249.4435,
+  "reliability": [
+   {
+    "bin": "(-0.001, 0.1]",
+    "n": 238,
+    "predicted": 0.058,
+    "observed": 0.029
+   },
+   {
+    "bin": "(0.1, 0.2]",
+    "n": 114,
+    "predicted": 0.14,
+    "observed": 0.044
+   },
+   {
+    "bin": "(0.2, 0.3]",
+    "n": 90,
+    "predicted": 0.246,
+    "observed": 0.2
+   },
+   {
+    "bin": "(0.3, 0.4]",
+    "n": 125,
+    "predicted": 0.352,
+    "observed": 0.28
+   },
+   {
+    "bin": "(0.4, 0.5]",
+    "n": 156,
+    "predicted": 0.455,
+    "observed": 0.359
+   },
+   {
+    "bin": "(0.5, 0.6]",
+    "n": 254,
+    "predicted": 0.542,
+    "observed": 0.453
+   },
+   {
+    "bin": "(0.6, 0.7]",
+    "n": 343,
+    "predicted": 0.651,
+    "observed": 0.534
+   },
+   {
+    "bin": "(0.7, 0.8]",
+    "n": 288,
+    "predicted": 0.75,
+    "observed": 0.698
+   },
+   {
+    "bin": "(0.8, 0.9]",
+    "n": 353,
+    "predicted": 0.86,
+    "observed": 0.864
+   },
+   {
+    "bin": "(0.9, 1.0]",
+    "n": 689,
+    "predicted": 0.952,
+    "observed": 0.948
+   }
+  ]
+ },
+ "coverage": {
+  "countries_in_ember": 209,
+  "countries_forecast": 200,
+  "countries_with_gdp_projection": 189
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "checked_at": "2026-12-12T18:01:15+00:00",
+ "sources": [
+  {
+   "key": "ember_yearly",
+   "publishes": "Yearly (main release each spring, revisions through the year)",
+   "downloaded_at": "2026-12-12T15:00:14+00:00",
+   "our_bytes": 16149413,
+   "remote_last_modified": "Tue, 01 Dec 2026 19:21:39 GMT",
+   "update_available": false
+  },
+  {
+   "key": "ember_monthly",
+   "publishes": "Monthly",
+   "downloaded_at": "2026-12-12T15:00:16+00:00",
+   "our_bytes": 30148288,
+   "remote_last_modified": "Tue, 01 Dec 2026 19:21:58 GMT",
+   "update_available": false
+  },
+  {
+   "key": "owid_energy",
+   "publishes": "Irregular",
+   "downloaded_at": "2026-12-12T15:00:16+00:00",
+   "our_bytes": 15926881,
+   "remote_last_modified": "Mon, 27 Apr 2026 14:38:33 GMT",
+   "update_available": false
+  },
+  {
+   "key": "eia860m_latest",
+   "publishes": "Monthly",
+   "downloaded_at": "2026-12-12T15:00:19+00:00",
+   "our_bytes": 14033583,
+   "remote_last_modified": "Tue, 24 Nov 2026 16:26:10 GMT",
+   "update_available": false
+  }
+ ]
+}

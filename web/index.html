@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridFuture AI - Global electricity market intelligence</title>
+<link rel="stylesheet" href="app.css">
+<script src="vendor/echarts.min.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/home"><span class="logo" aria-hidden="true"></span><span>GridFuture<b>AI</b></span></a>
+    <div class="navgroup">Explore</div>
+    <a href="#/home" data-r="home">Start here</a>
+    <a href="#/overview" data-r="overview">1 &middot; Global overview</a>
+    <a href="#/country" data-r="country">2 &middot; Country intelligence</a>
+    <a href="#/technology" data-r="technology">3 &middot; Energy technologies</a>
+    <div class="navgroup">Ask &ldquo;what if&rdquo; and &ldquo;why&rdquo;</div>
+    <a href="#/simulator" data-r="simulator">4 &middot; Future simulator</a>
+    <a href="#/explain" data-r="explain">5 &middot; Prediction explorer</a>
+    <a href="#/assistant" data-r="assistant">6 &middot; Research assistant</a>
+    <div class="navgroup">Act</div>
+    <a href="#/feed" data-r="feed">7 &middot; Intelligence feed</a>
+    <a href="#/opportunities" data-r="opportunities">8 &middot; Market opportunities</a>
+    <a href="#/value" data-r="value">9 &middot; Value calculator</a>
+    <div class="navgroup">Trust</div>
+    <a href="#/methodology" data-r="methodology">10 &middot; Methods &amp; validation</a>
+    <div class="sidefoot" id="runinfo"></div>
+  </nav>
+  <div class="mainwrap">
+    <header class="top">
+      <button class="menu" id="menuBtn" aria-label="Open menu">&#9776;</button>
+      <label class="scn">Scenario
+        <select id="scenario" aria-label="Scenario"></select>
+      </label>
+      <span class="scnplain" id="scnplain"></span>
+      <span class="legendkinds" aria-label="Data labels">
+        <span class="k k-OBSERVED" title="Reported by the data source for a past year">&#9679; Observed</span>
+        <span class="k k-MODEL" title="Calculated by GridFuture's models">&#9650; Modelled</span>
+        <span class="k k-ASSUMPTION" title="A value we chose and state openly">&#9632; Assumption</span>
+        <span class="k k-SCENARIO" title="A what-if result, not a prediction">&#9670; Scenario</span>
+      </span>
+    </header>
+    <main id="main" tabindex="-1"><div class="loading">Loading&hellip;</div></main>
+    <footer class="foot">GridFuture AI &middot; research prototype &middot; Forecasts are model estimates with uncertainty, not guarantees, and not investment advice. Data: Ember, World Bank, IMF (via OWID), NREL, US EIA &mdash; see Methods.</footer>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
