@@ -191,6 +191,15 @@ def _warm():
 @app.get("/geo/world.geojson")
 def geo(): return FileResponse(RAW / "world.geojson", media_type="application/json")
 
+import mimetypes
+mimetypes.add_type("application/manifest+json", ".webmanifest")
+
+
+@app.get("/sw.js")
+def sw():  # served with no-cache so app updates reach installed copies quickly
+    return FileResponse(WEB / "sw.js", media_type="text/javascript", headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"})
+
+
 app.mount("/", StaticFiles(directory=str(WEB), html=True), name="web")
 
 if __name__ == "__main__":
