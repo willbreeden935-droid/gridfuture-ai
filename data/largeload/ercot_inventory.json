@@ -1,0 +1,538 @@
+{
+  "meta": {
+    "pilot_region": "ERCOT (Texas)",
+    "version": "2026-12-13.1",
+    "compiled": "2026-12-13",
+    "compiled_by": "GridFuture AI research build (manual evidence review, see METHODOLOGY in RESEARCH_METHODOLOGY.md)",
+    "scope": "Large loads of roughly 75 MW or more inside ERCOT that are named in public sources. This is NOT the full ERCOT queue: ERCOT does not publish project-level queue data. Aggregate queue figures are kept separately in ercot_aggregates.",
+    "rules": [
+      "Every MW figure is copied from the cited source with its definition (IT load, facility power, grid connection, approved load). No MW figure is derived from investment dollars.",
+      "Where no source states MW, announced_mw is null and the project contributes 0 MW to totals; it is still listed.",
+      "Third-party trackers (Epoch AI, Cleanview, Kardashev Labs) are labelled as secondary; company releases, regulator filings and ERCOT documents are primary.",
+      "Loads already operating before 2026 are flagged in_base_year_demand so they are not added on top of today's demand."
+    ]
+  },
+  "projects": [
+    {
+      "project_id": "ERCOT-LL-0001",
+      "name": "Stargate Abilene (Crusoe / Oracle / OpenAI)",
+      "developer": "Crusoe",
+      "parent": "Crusoe Energy Systems",
+      "tenant": "Oracle (chip owner) for OpenAI",
+      "city": "Abilene", "county": "Taylor County", "lat": 32.45, "lon": -99.73,
+      "iso": "ERCOT", "iso_verified": true, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 1200, "mw_definition": "total facility power (Epoch AI estimate of the planned campus)",
+      "it_mw": 824, "it_mw_definition": "IT power across 8 buildings (Epoch AI directory)",
+      "behind_the_meter": "partial (on-site gas plus grid)",
+      "announcement_date": "2024-05-31",
+      "expected_energization": "2025-09-26", "expected_full_operation": "2026-11-01",
+      "stage": 7, "stage_date": "2026-11-01",
+      "operational_mw": 824, "operational_mw_definition": "IT MW estimated operational by Epoch AI (8 of 8 buildings, last two estimated)",
+      "in_base_year_demand": false,
+      "financing": "Crusoe secured $11.6bn of debt and equity for the campus (reported May 2025)",
+      "utility_agreement": "Not verified in this review",
+      "confidence": "high",
+      "evidence": [
+        {"claim": "Building 1 operational 2025-09-26; buildings 5-6 operational 2026-09-10; 824 MW IT projected; licence CC BY", "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene", "publisher": "Epoch AI", "published": "2026-11-01", "source_type": "secondary"},
+        {"claim": "0.3 GW operating, 1.2 GW projected facility power, completion Q4 2026 (as of April 2026)", "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand", "publisher": "Epoch AI", "published": "2026-04-17", "source_type": "secondary"},
+        {"claim": "$11.6bn financing for the Abilene campus", "url": "https://rcrwireless.com/20250522/data-center-2/crusoe-openai-stargate", "publisher": "RCR Wireless", "published": "2025-05-22", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0002",
+      "name": "Crusoe Abilene expansion (Microsoft)",
+      "developer": "Crusoe", "parent": "Crusoe Energy Systems", "tenant": "Microsoft",
+      "city": "Abilene", "county": "Taylor County", "lat": 32.43, "lon": -99.70,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 900, "mw_definition": "on-site power plant capacity serving the campus behind the meter",
+      "it_mw": 672, "it_mw_definition": "two data halls of 336 MW critical IT each",
+      "behind_the_meter": "yes (900 MW on-site plant)",
+      "announcement_date": "2026-03-27",
+      "expected_energization": "2027-06-30", "expected_full_operation": null,
+      "stage": 6, "stage_date": "2026-03-27",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Not disclosed", "utility_agreement": "Not disclosed",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "900 MW new capacity next to the Oracle/OpenAI site; two 336 MW IT halls; land clearing and site preparation; operational mid-2027", "url": "https://www.theregister.com/2026/03/27/microsoft_ai_crusoe/", "publisher": "The Register", "published": "2026-03-27", "source_type": "secondary"}
+      ],
+      "duplicate_review": "Same city and developer as ERCOT-LL-0001. Reviewed: separate adjacent campus with a different tenant, so kept as a distinct project."
+    },
+    {
+      "project_id": "ERCOT-LL-0003",
+      "name": "Stargate Frontier, Shackelford County (Vantage)",
+      "developer": "Vantage Data Centers", "parent": "Vantage Data Centers", "tenant": "OpenAI / Oracle (Stargate)",
+      "city": "Albany area", "county": "Shackelford County", "lat": 32.72, "lon": -99.30,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 1400, "mw_definition": "IT power reported by Vantage (Epoch estimates about 2 GW facility power; Cleanview lists 1,820 MW full build-out)",
+      "it_mw": 1400, "it_mw_definition": "IT power (Vantage)",
+      "behind_the_meter": "yes (on-site natural gas microgrid)",
+      "announcement_date": "2025-09-23",
+      "expected_energization": "2026-12-31", "expected_full_operation": "2028-12-31",
+      "stage": 6, "stage_date": "2026-04-17",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Not verified in this review", "utility_agreement": "Not verified",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Roofing on first of 10 buildings; construction began Q3 2025; first building late 2026; completion Q4 2028; on-site gas microgrid; Vantage reports 1.4 GW IT", "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand", "publisher": "Epoch AI", "published": "2026-04-17", "source_type": "secondary"},
+        {"claim": "Listed as 1,820 MW full build-out, under construction", "url": "https://www.cleanview.co/data-centers/ercot", "publisher": "Cleanview", "published": "2026-12-12", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0004",
+      "name": "Stargate Milam County (SB Energy)",
+      "developer": "SB Energy", "parent": "SoftBank Group", "tenant": "OpenAI (Stargate)",
+      "city": "Milam County (about 70 miles NE of Austin)", "county": "Milam County", "lat": 30.85, "lon": -96.98,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 1200, "mw_definition": "projected campus power (Epoch AI); definition not stated by developer",
+      "it_mw": null,
+      "behind_the_meter": "planned new generation and storage for most of the power",
+      "announcement_date": "2025-09-23",
+      "expected_energization": "2026-10-31", "expected_full_operation": "2028-12-31",
+      "stage": 6, "stage_date": "2026-03-31",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "SB Energy owns the hardware (per Epoch)", "utility_agreement": "Not verified",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Steel framing and roofing visible on first building (March 2026 imagery); construction began Q3 2025; first building delivery indicated by October; completion Q4 2028; 1.2 GW projected", "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand", "publisher": "Epoch AI", "published": "2026-04-17", "source_type": "secondary"},
+        {"claim": "SB Energy to build and operate OpenAI's 1.2 GW Stargate data center in Milam County", "url": "https://baxtel.com/news/sb-energy-to-build-and-operate-openai-s-1-2gw-stargate-data-center-in-milam-county-texas", "publisher": "Baxtel", "published": "2025-09-23", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0005",
+      "name": "Meta Temple data center",
+      "developer": "Meta", "parent": "Meta Platforms", "tenant": "Meta",
+      "city": "Temple", "county": "Bell County", "lat": 31.10, "lon": -97.34,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 178, "mw_definition": "IT power (Epoch AI estimate, buildings 1-3)",
+      "it_mw": 178,
+      "behind_the_meter": "no (not stated)",
+      "announcement_date": "2022-04-01",
+      "expected_energization": "2025-12-09", "expected_full_operation": "2026-09-30",
+      "stage": 8, "stage_date": "2026-09-30",
+      "operational_mw": 178,
+      "in_base_year_demand": false,
+      "financing": "Self-financed (corporate)", "utility_agreement": "Not verified",
+      "confidence": "high",
+      "evidence": [
+        {"claim": "Buildings 1-2 operational about 2025-12-09 (152 MW IT); building 3 operational 2026-09-30 (178 MW IT); sources include TDLR filings", "url": "https://epoch.ai/data/ai-data-centers/directory/meta-temple", "publisher": "Epoch AI", "published": "2026-09-30", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0006",
+      "name": "IREN Sweetwater 1",
+      "developer": "IREN", "parent": "IREN Ltd", "tenant": "Not disclosed",
+      "city": "Sweetwater", "county": "Nolan County", "lat": 32.47, "lon": -100.41,
+      "iso": "ERCOT", "iso_verified": true, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 1400, "mw_definition": "grid connection capacity of the Sweetwater 1 substation",
+      "it_mw": null,
+      "behind_the_meter": "no (ERCOT grid connection)",
+      "announcement_date": "2025-02-01",
+      "expected_energization": "2026-05-01", "expected_full_operation": null,
+      "stage": 7, "stage_date": "2026-05-01",
+      "operational_mw": null, "operational_mw_definition": "Substation energized; actual load ramps with data hall construction (not stated)",
+      "in_base_year_demand": false,
+      "financing": "Not verified", "utility_agreement": "High-voltage substation connected to ERCOT grid",
+      "confidence": "high",
+      "evidence": [
+        {"claim": "Substation connected to the ERCOT grid on 2026-05-01; Sweetwater 1 is 1.4 GW of a 2 GW campus; power delivery ramps with construction", "url": "https://www.globenewswire.com/news-release/2026/05/01/3286213/0/en/index.html", "publisher": "IREN (press release)", "published": "2026-05-01", "source_type": "primary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0007",
+      "name": "IREN Sweetwater 2",
+      "developer": "IREN", "parent": "IREN Ltd", "tenant": "Not disclosed",
+      "city": "Sweetwater", "county": "Nolan County", "lat": 32.49, "lon": -100.38,
+      "iso": "ERCOT", "iso_verified": true, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 600, "mw_definition": "remainder of the 2 GW Sweetwater campus after Sweetwater 1 (2,000 - 1,400 MW)",
+      "it_mw": null,
+      "behind_the_meter": "no",
+      "announcement_date": "2025-02-01",
+      "expected_energization": null, "expected_full_operation": null,
+      "stage": 3, "stage_date": "2026-09-15",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Not verified", "utility_agreement": "Conditional ERCOT Batch Zero status reported (not checked against ERCOT)",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Broader 2 GW Sweetwater campus", "url": "https://www.globenewswire.com/news-release/2026/05/01/3286213/0/en/index.html", "publisher": "IREN (press release)", "published": "2026-05-01", "source_type": "primary"},
+        {"claim": "2 GW Sweetwater hub gets conditional ERCOT status", "url": "https://stocktwits.com/news-articles/markets/equity/iren-is-building-out-its-ai-power-footprint-2-gw-sweetwater-hub-gets-conditional-ercot-status/cZt3DyKRJUS", "publisher": "Stocktwits News", "published": "2026-09-15", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0008",
+      "name": "Galaxy Helios (CoreWeave)",
+      "developer": "Galaxy Digital", "parent": "Galaxy Digital", "tenant": "CoreWeave",
+      "city": "Dickens County (West Texas)", "county": "Dickens County", "lat": 33.62, "lon": -100.84,
+      "iso": "ERCOT", "iso_verified": true, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 1630, "mw_definition": "total ERCOT-approved power capacity at the campus",
+      "contracted_mw": 800, "contracted_mw_definition": "gross power contracted to CoreWeave (526 MW critical IT, phases I-III)",
+      "it_mw": 526,
+      "behind_the_meter": "no",
+      "announcement_date": "2025-03-01",
+      "expected_energization": "2026-06-30", "expected_full_operation": null,
+      "stage": 7, "stage_date": "2026-07-07",
+      "operational_mw": 200, "operational_mw_definition": "approximately 200 MW gross power behind the 133 MW critical IT delivered in Phase I",
+      "in_base_year_demand": false,
+      "financing": "$1.4bn project financing for phase I (reported); 15-year CoreWeave lease", "utility_agreement": "ERCOT approval for 1.63 GW (830 MW added 2026-01-21)",
+      "confidence": "high",
+      "evidence": [
+        {"claim": "ERCOT approved an additional 830 MW, bringing total approved capacity to over 1.6 GW", "url": "https://www.galaxy.com/newsroom/secures-ercot-approval-at-helios-data-center", "publisher": "Galaxy (press release)", "published": "2026-01-21", "source_type": "primary"},
+        {"claim": "133 MW critical IT delivered to CoreWeave (about 200 MW gross); 526 MW IT = 800 MW gross contracted; phase II 260 MW IT from H1 2027; 1.63 GW approved", "url": "https://www.theblock.co/news/business/2026-07-07-galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub-407396", "publisher": "The Block", "published": "2026-07-07", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0009",
+      "name": "Riot Corsicana (Anthropic lease)",
+      "developer": "Riot Platforms", "parent": "Riot Platforms", "tenant": "Anthropic",
+      "city": "Corsicana", "county": "Navarro County", "lat": 32.10, "lon": -96.47,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 910, "mw_definition": "critical IT capacity leased",
+      "it_mw": 910,
+      "behind_the_meter": "not stated",
+      "announcement_date": "2026-11-04",
+      "expected_energization": "2027-09-30", "expected_full_operation": "2028-07-31",
+      "stage": 5, "stage_date": "2026-11-04",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Binding lease (signed 2026-10-28, binding 2026-11-04 per Riot 10-Q)", "utility_agreement": "Not verified in this review",
+      "phases": [{"date": "2027-09-30", "it_mw": 400}, {"date": "2028-01-31", "it_mw": 200}, {"date": "2028-07-31", "it_mw": 310}],
+      "confidence": "high",
+      "evidence": [
+        {"claim": "910 MW critical IT leased to Anthropic; 400 MW Sept 2027, 200 MW Jan 2028, 310 MW July 2028", "url": "https://baxtel.com/posts/riot-leases-910mw-corsicana-campus-to-anthropic-in-28b-deal", "publisher": "Baxtel (citing Riot 10-Q)", "published": "2026-11-10", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0010",
+      "name": "Cipher energized sites (Barber Lake, Black Pearl, Odessa)",
+      "developer": "Cipher Digital (formerly Cipher Mining)", "parent": "Cipher Digital", "tenant": "AWS, Fluidstack and self-mining",
+      "city": "West Texas (sites)", "county": null, "lat": null, "lon": null,
+      "iso": "ERCOT", "iso_verified": true, "utility": null,
+      "sector": "crypto_to_ai",
+      "announced_mw": 807, "mw_definition": "energized capacity across three sites",
+      "behind_the_meter": "no",
+      "announcement_date": "2025-11-03",
+      "expected_energization": null, "expected_full_operation": null,
+      "stage": 8, "stage_date": "2026-09-15",
+      "operational_mw": 807,
+      "in_base_year_demand": true,
+      "financing": "AWS 15-year $5.5bn lease (300 MW, delivered July-Q4 2026); Fluidstack leases", "utility_agreement": "Energized",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Barber Lake, Black Pearl and Odessa are energized (807 MW total)", "url": "https://cryptobriefing.com/cipher-digital-ercot-3gw-conditional-classification/", "publisher": "Crypto Briefing", "published": "2026-09-16", "source_type": "secondary"},
+        {"claim": "AWS 300 MW lease, two phases July to Q4 2026", "url": "https://www.theblock.co/post/377285/cipher-mining-shares-jump-5-5-billion-usd-aws-ai-deal-1gw-texas-site", "publisher": "The Block", "published": "2025-11-03", "source_type": "secondary"}
+      ],
+      "note": "Mostly converted bitcoin-mining load that was already drawing power, so it is flagged as part of base-year demand and not added as growth."
+    },
+    {
+      "project_id": "ERCOT-LL-0011",
+      "name": "Cipher Colchis",
+      "developer": "Cipher Digital", "parent": "Cipher Digital", "tenant": "Not disclosed",
+      "city": "West Texas", "county": null, "lat": null, "lon": null,
+      "iso": "ERCOT", "iso_verified": true, "utility": "American Electric Power (AEP Texas)",
+      "sector": "ai_data_center",
+      "announced_mw": 1000, "mw_definition": "conditional ERCOT Batch Zero base load",
+      "behind_the_meter": "no",
+      "announcement_date": "2025-11-03",
+      "expected_energization": "2028-06-30", "expected_full_operation": null,
+      "stage": 3, "stage_date": "2026-09-15",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Not disclosed", "utility_agreement": "AEP connection pending ERCOT final review; dual interconnections targeting 2028",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Colchis 1,000 MW conditional base load (2026-09-15)", "url": "https://cryptobriefing.com/cipher-digital-ercot-3gw-conditional-classification/", "publisher": "Crypto Briefing", "published": "2026-09-16", "source_type": "secondary"},
+        {"claim": "Colchis 620-acre West Texas site; AEP connection pending ERCOT review; 2028 energization target", "url": "https://www.theblock.co/post/377285/cipher-mining-shares-jump-5-5-billion-usd-aws-ai-deal-1gw-texas-site", "publisher": "The Block", "published": "2025-11-03", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0012",
+      "name": "Cipher Apollo",
+      "developer": "Cipher Digital", "parent": "Cipher Digital", "tenant": "Not disclosed",
+      "city": "Texas (not stated)", "county": null, "lat": null, "lon": null,
+      "iso": "ERCOT", "iso_verified": true, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 900, "mw_definition": "conditional ERCOT Batch Zero studied load",
+      "behind_the_meter": "not stated",
+      "announcement_date": "2026-09-15",
+      "expected_energization": null, "expected_full_operation": null,
+      "stage": 3, "stage_date": "2026-09-15",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Not disclosed", "utility_agreement": "Conditional studied load; PCLR qualification",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Apollo 900 MW conditional studied load", "url": "https://cryptobriefing.com/cipher-digital-ercot-3gw-conditional-classification/", "publisher": "Crypto Briefing", "published": "2026-09-16", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0013",
+      "name": "Microsoft Pecos datacenter",
+      "developer": "Microsoft", "parent": "Microsoft", "tenant": "Microsoft",
+      "city": "Pecos", "county": "Reeves County", "lat": 31.42, "lon": -103.49,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 2000, "mw_definition": "about 2 GW campus capacity (definition not stated)",
+      "behind_the_meter": "yes at launch (co-located gas plant); grid connection planned over time",
+      "announcement_date": "2026-06-22",
+      "expected_energization": null, "expected_full_operation": "2032-06-30",
+      "stage": 2, "stage_date": "2026-06-22",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Corporate (multibillion-dollar over 5-7 years)", "utility_agreement": "None stated",
+      "confidence": "high",
+      "evidence": [
+        {"claim": "About 2 GW in Pecos, Reeves County; co-located natural gas plant behind the meter at launch; grid connection over time; 5-7 year build", "url": "https://blogs.microsoft.com/blog/2026/06/22/powering-the-next-wave-of-ai-expanding-capacity-with-our-new-datacenter-in-pecos/", "publisher": "Microsoft (official blog)", "published": "2026-06-22", "source_type": "primary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0014",
+      "name": "Project Horizon (Poolside)",
+      "developer": "Poolside", "parent": "Poolside", "tenant": "Poolside (CoreWeave partnership ended)",
+      "city": "Fort Stockton area", "county": "Pecos County", "lat": 30.89, "lon": -102.88,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "ai_data_center",
+      "announced_mw": 2000, "mw_definition": "full project (first phase 250 MW, scaling to 500 MW; new talks target up to 400 MW)",
+      "behind_the_meter": "self-powered (announced)",
+      "announcement_date": "2025-10-15",
+      "expected_energization": null, "expected_full_operation": null,
+      "stage": 9, "stage_date": "2026-04-04",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "CoreWeave partnership ended; seeking new partners", "utility_agreement": "None stated",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Poolside and CoreWeave announce 2 GW Project Horizon in West Texas", "url": "https://poolside.ai/blog/announcing-project-horizon", "publisher": "Poolside (official blog)", "published": "2025-10-15", "source_type": "primary"},
+        {"claim": "Partnership unravelled; Poolside seeking new partners; 568-acre site", "url": "https://baxtel.com/news/poolside-pursues-new-partners-for-texas-data-center-following-coreweave-deal-breakdown", "publisher": "Baxtel (citing Financial Times)", "published": "2026-04-04", "source_type": "secondary"},
+        {"claim": "Location listed as Fort Stockton", "url": "https://www.datacentermap.com/usa/texas/fort-stockton/project-horizon/", "publisher": "Datacentermap", "published": null, "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0015",
+      "name": "Nexus Hubbard campus",
+      "developer": "Nexus Data Centers", "parent": "Nexus Data Centers", "tenant": "Not disclosed",
+      "city": "Hubbard", "county": "Hill County", "lat": 31.85, "lon": -96.80,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "data_center",
+      "announced_mw": null, "mw_definition": "Developer has not disclosed capacity. A third-party tracker (Cleanview) lists 6,400 MW full build-out, which is not used in totals.",
+      "third_party_mw": 6400,
+      "behind_the_meter": "yes (behind-the-meter generation campus)",
+      "announcement_date": "2026-01-01",
+      "expected_energization": null, "expected_full_operation": null,
+      "stage": 5, "stage_date": "2026-08-19",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Phase 1 reached final investment decision; HoldCo loan led by Eagle Point", "utility_agreement": "Not stated",
+      "confidence": "low",
+      "evidence": [
+        {"claim": "Phase 1 reached FID; construction continuing; behind-the-meter generation; capacity not disclosed", "url": "https://constructionreviewonline.com/nexus-data-center-project-in-hubbard-texas-reaches-fid-as-construction-advances/2/", "publisher": "Construction Review Online", "published": "2026-08-19", "source_type": "secondary"},
+        {"claim": "Nexus Hubbard listed at 6,400 MW full build-out, under construction", "url": "https://www.cleanview.co/data-centers/ercot", "publisher": "Cleanview", "published": "2026-12-12", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0016",
+      "name": "Samsung Taylor semiconductor fab",
+      "developer": "Samsung Electronics", "parent": "Samsung Electronics", "tenant": "Samsung (Tesla AI5/AI6 chips)",
+      "city": "Taylor", "county": "Williamson County", "lat": 30.57, "lon": -97.41,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "semiconductor",
+      "announced_mw": null, "mw_definition": "Not disclosed. Not converted from the $17bn investment.",
+      "behind_the_meter": "no",
+      "announcement_date": "2021-11-23",
+      "expected_energization": "2026-04-20", "expected_full_operation": null,
+      "original_expected_operation": "2024-10-31",
+      "stage": 7, "stage_date": "2026-04-20",
+      "operational_mw": null,
+      "in_base_year_demand": false,
+      "financing": "$17bn initial investment; $16.5bn Tesla order", "utility_agreement": "Not verified",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Operations to begin (equipment installation ceremony); originally scheduled October 2024, delayed", "url": "https://www.koreatimes.co.kr/business/tech-science/20260420/samsungs-taylor-plant-to-begin-operations-with-tesla-chips-ready-for-fabrication", "publisher": "The Korea Times", "published": "2026-04-20", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0017",
+      "name": "Texas Instruments Sherman SM1 fab",
+      "developer": "Texas Instruments", "parent": "Texas Instruments", "tenant": "Texas Instruments",
+      "city": "Sherman", "county": "Grayson County", "lat": 33.64, "lon": -96.61,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "semiconductor",
+      "announced_mw": null, "mw_definition": "Not disclosed.",
+      "behind_the_meter": "no",
+      "announcement_date": "2021-11-17",
+      "expected_energization": "2025-12-17", "expected_full_operation": null,
+      "stage": 8, "stage_date": "2025-12-17",
+      "operational_mw": null,
+      "in_base_year_demand": false,
+      "financing": "Part of TI's more than $60bn US fab plan", "utility_agreement": "Not verified",
+      "confidence": "high",
+      "evidence": [
+        {"claim": "SM1 in production, customers receiving chips (Dec 2025)", "url": "https://www.ti.com/about-ti/newsroom/company-blog/the-future-starts-with-the-first-our-newest-300mm-wafer-fab-is-in-production.html", "publisher": "Texas Instruments (official blog)", "published": "2025-12-17", "source_type": "primary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0018",
+      "name": "Tesla lithium refinery",
+      "developer": "Tesla", "parent": "Tesla", "tenant": "Tesla",
+      "city": "Robstown (near Corpus Christi)", "county": "Nueces County", "lat": 27.79, "lon": -97.67,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "battery_materials",
+      "announced_mw": null, "mw_definition": "Not disclosed.",
+      "behind_the_meter": "no",
+      "announcement_date": "2023-05-08",
+      "expected_energization": "2025-12-31", "expected_full_operation": null,
+      "stage": 8, "stage_date": "2026-01-15",
+      "operational_mw": null,
+      "in_base_year_demand": true,
+      "financing": "Corporate", "utility_agreement": "Not verified",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Tesla says the refinery has started production (video Jan 2026)", "url": "https://electrek.co/2026/01/15/tesla-rare-look-lithium-refinery-confirms-production-start/", "publisher": "Electrek", "published": "2026-01-15", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0019",
+      "name": "ExxonMobil Baytown low-carbon hydrogen",
+      "developer": "ExxonMobil", "parent": "Exxon Mobil Corp", "tenant": "ExxonMobil",
+      "city": "Baytown", "county": "Harris County", "lat": 29.74, "lon": -94.98,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "hydrogen",
+      "announced_mw": null, "mw_definition": "Not disclosed (gas-based blue hydrogen; 1 bcf/d hydrogen capacity)",
+      "behind_the_meter": "n/a",
+      "announcement_date": "2022-03-01",
+      "expected_energization": null, "expected_full_operation": null,
+      "stage": 9, "stage_date": "2025-11-24",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "About $500m spent before pause", "utility_agreement": "n/a",
+      "confidence": "high",
+      "evidence": [
+        {"claim": "Project paused with no restart timeline due to weak demand", "url": "https://www.h2-tech.com/news/2025/11-2025/exxonmobil-halts-1-bft3d-hydrogen-project-in-texas/", "publisher": "H2 Tech", "published": "2025-11-24", "source_type": "secondary"}
+      ]
+    },
+    {
+      "project_id": "ERCOT-LL-0020",
+      "name": "Wilbarger County green hydrogen (Air Products / AES)",
+      "developer": "AES (Air Products exited)", "parent": "AES Corp", "tenant": null,
+      "city": "Wilbarger County", "county": "Wilbarger County", "lat": 34.15, "lon": -99.27,
+      "iso": "ERCOT", "iso_verified": false, "utility": null,
+      "sector": "hydrogen",
+      "announced_mw": null, "mw_definition": "Not verified in this review",
+      "behind_the_meter": "planned co-located renewables",
+      "announcement_date": "2022-12-12",
+      "expected_energization": null, "expected_full_operation": null,
+      "stage": 10, "stage_date": "2025-02-01",
+      "operational_mw": 0,
+      "in_base_year_demand": false,
+      "financing": "Air Products exited and sold development rights to its JV partner", "utility_agreement": "n/a",
+      "confidence": "medium",
+      "evidence": [
+        {"claim": "Air Products and AES plan Wilbarger County green hydrogen plant", "url": "https://www.areadevelopment.com/newsitems/12-12-2022/air-products-the-aes-corporation-wilbarger-county-texas.shtml", "publisher": "Area Development", "published": "2022-12-12", "source_type": "secondary"},
+        {"claim": "Air Products abandoned the $4.5bn green hydrogen JV and sold rights to its partner", "url": "https://renewablesnow.com/news/air-products-pulls-out-of-green-hydrogen-jv-project-in-texas-874030/", "publisher": "Renewables Now", "published": null, "source_type": "secondary"}
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Fermi America Project Matador (HyperGrid)",
+      "city": "Amarillo", "announced_mw": 11000, "mw_definition": "planned private grid",
+      "reason": "Not in ERCOT. Grid service comes from Southwestern Public Service (an Xcel Energy subsidiary in the Southwest Power Pool); up to 200 MW grid service from January 2026, the rest behind the meter.",
+      "evidence": [{"claim": "SPS electric service agreement for up to 200 MW (86 MW from Jan 2026)", "url": "https://convergedigest.com/fermi-america-secures-up-to-200mw-for-11gw-project-matador/", "publisher": "Converge Digest", "published": "2025-12-06", "source_type": "secondary"}]
+    }
+  ],
+  "announcements": [
+    {"id": "A01", "name": "OpenAI Stargate Abilene", "developer": "Crusoe", "city": "Abilene", "lat": 32.45, "lon": -99.73, "mw": 1200, "date": "2026-04-17", "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand", "truth_project": "ERCOT-LL-0001"},
+    {"id": "A02", "name": "Crusoe Abilene campus for Oracle and OpenAI", "developer": "Crusoe Energy", "city": "Abilene", "lat": 32.45, "lon": -99.74, "mw": 824, "date": "2026-11-01", "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-abilene", "truth_project": "ERCOT-LL-0001"},
+    {"id": "A03", "name": "Crusoe Abilene expansion for Microsoft", "developer": "Crusoe", "city": "Abilene", "lat": 32.43, "lon": -99.70, "mw": 900, "date": "2026-03-27", "url": "https://www.theregister.com/2026/03/27/microsoft_ai_crusoe/", "truth_project": "ERCOT-LL-0002"},
+    {"id": "A04", "name": "Stargate Frontier Shackelford County", "developer": "Vantage Data Centers", "city": "Albany", "lat": 32.72, "lon": -99.30, "mw": 1400, "date": "2026-04-17", "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand", "truth_project": "ERCOT-LL-0003"},
+    {"id": "A05", "name": "Stargate Frontier", "developer": "Vantage", "city": "Shackelford County", "lat": 32.73, "lon": -99.31, "mw": 1820, "date": "2026-12-12", "url": "https://www.cleanview.co/data-centers/ercot", "truth_project": "ERCOT-LL-0003"},
+    {"id": "A06", "name": "Stargate Milam County", "developer": "SB Energy", "city": "Milam County", "lat": 30.85, "lon": -96.98, "mw": 1200, "date": "2025-09-23", "url": "https://baxtel.com/news/sb-energy-to-build-and-operate-openai-s-1-2gw-stargate-data-center-in-milam-county-texas", "truth_project": "ERCOT-LL-0004"},
+    {"id": "A07", "name": "Meta Temple data center", "developer": "Meta", "city": "Temple", "lat": 31.10, "lon": -97.34, "mw": 178, "date": "2026-09-30", "url": "https://epoch.ai/data/ai-data-centers/directory/meta-temple", "truth_project": "ERCOT-LL-0005"},
+    {"id": "A08", "name": "IREN Sweetwater 1 energization", "developer": "IREN", "city": "Sweetwater", "lat": 32.47, "lon": -100.41, "mw": 1400, "date": "2026-05-01", "url": "https://www.globenewswire.com/news-release/2026/05/01/3286213/0/en/index.html", "truth_project": "ERCOT-LL-0006"},
+    {"id": "A09", "name": "IREN Sweetwater 2 GW hub", "developer": "IREN Ltd", "city": "Sweetwater", "lat": 32.49, "lon": -100.38, "mw": 2000, "date": "2026-09-15", "url": "https://stocktwits.com/news-articles/markets/equity/iren-is-building-out-its-ai-power-footprint-2-gw-sweetwater-hub-gets-conditional-ercot-status/cZt3DyKRJUS", "truth_project": "CAMPUS:IREN-SWEETWATER"},
+    {"id": "A10", "name": "Galaxy Helios ERCOT approval", "developer": "Galaxy Digital", "city": "Dickens County", "lat": 33.62, "lon": -100.84, "mw": 1630, "date": "2026-01-21", "url": "https://www.galaxy.com/newsroom/secures-ercot-approval-at-helios-data-center", "truth_project": "ERCOT-LL-0008"},
+    {"id": "A11", "name": "CoreWeave 800 MW at Galaxy Helios", "developer": "Galaxy", "city": "Dickens County", "lat": 33.62, "lon": -100.84, "mw": 800, "date": "2026-07-07", "url": "https://www.theblock.co/news/business/2026-07-07-galaxy-delivers-133-mw-of-critical-it-load-to-coreweave-as-helios-bitcoin-mine-turns-ai-hub-407396", "truth_project": "ERCOT-LL-0008"},
+    {"id": "A12", "name": "Riot Corsicana Anthropic lease", "developer": "Riot Platforms", "city": "Corsicana", "lat": 32.10, "lon": -96.47, "mw": 910, "date": "2026-11-10", "url": "https://baxtel.com/posts/riot-leases-910mw-corsicana-campus-to-anthropic-in-28b-deal", "truth_project": "ERCOT-LL-0009"},
+    {"id": "A13", "name": "Microsoft Pecos datacenter", "developer": "Microsoft", "city": "Pecos", "lat": 31.42, "lon": -103.49, "mw": 2000, "date": "2026-06-22", "url": "https://blogs.microsoft.com/blog/2026/06/22/powering-the-next-wave-of-ai-expanding-capacity-with-our-new-datacenter-in-pecos/", "truth_project": "ERCOT-LL-0013"},
+    {"id": "A14", "name": "Project Horizon", "developer": "Poolside", "city": "Fort Stockton", "lat": 30.89, "lon": -102.88, "mw": 2000, "date": "2025-10-15", "url": "https://poolside.ai/blog/announcing-project-horizon", "truth_project": "ERCOT-LL-0014"},
+    {"id": "A15", "name": "Poolside Project Horizon CoreWeave 2GW West Texas", "developer": "Poolside AI", "city": "West Texas", "lat": null, "lon": null, "mw": 2000, "date": "2026-04-04", "url": "https://baxtel.com/news/poolside-pursues-new-partners-for-texas-data-center-following-coreweave-deal-breakdown", "truth_project": "ERCOT-LL-0014"},
+    {"id": "A16", "name": "Cipher Colchis", "developer": "Cipher Digital", "city": "West Texas", "lat": null, "lon": null, "mw": 1000, "date": "2026-09-16", "url": "https://cryptobriefing.com/cipher-digital-ercot-3gw-conditional-classification/", "truth_project": "ERCOT-LL-0011"},
+    {"id": "A17", "name": "Cipher Mining new 1 GW Colchis site", "developer": "Cipher Mining", "city": "West Texas", "lat": null, "lon": null, "mw": 1000, "date": "2025-11-03", "url": "https://www.theblock.co/post/377285/cipher-mining-shares-jump-5-5-billion-usd-aws-ai-deal-1gw-texas-site", "truth_project": "ERCOT-LL-0011"},
+    {"id": "A18", "name": "Cipher Apollo", "developer": "Cipher Digital", "city": "Texas", "lat": null, "lon": null, "mw": 900, "date": "2026-09-16", "url": "https://cryptobriefing.com/cipher-digital-ercot-3gw-conditional-classification/", "truth_project": "ERCOT-LL-0012"},
+    {"id": "A19", "name": "Samsung Taylor fab", "developer": "Samsung Electronics", "city": "Taylor", "lat": 30.57, "lon": -97.41, "mw": null, "date": "2026-04-20", "url": "https://www.koreatimes.co.kr/business/tech-science/20260420/samsungs-taylor-plant-to-begin-operations-with-tesla-chips-ready-for-fabrication", "truth_project": "ERCOT-LL-0016"},
+    {"id": "A20", "name": "Nexus Hubbard", "developer": "Nexus Data Centers", "city": "Hubbard", "lat": 31.85, "lon": -96.80, "mw": 6400, "date": "2026-12-12", "url": "https://www.cleanview.co/data-centers/ercot", "truth_project": "ERCOT-LL-0015"},
+    {"id": "A21", "name": "Nexus data center Hubbard reaches FID", "developer": "Nexus", "city": "Hubbard", "lat": 31.85, "lon": -96.80, "mw": null, "date": "2026-08-19", "url": "https://constructionreviewonline.com/nexus-data-center-project-in-hubbard-texas-reaches-fid-as-construction-advances/2/", "truth_project": "ERCOT-LL-0015"}
+  ],
+  "ercot_aggregates": {
+    "record_peak": {"mw": 91100, "date": "2026-07-22", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "publisher": "ERCOT"},
+    "energy_2025_twh": {"value": 488, "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf", "publisher": "ERCOT"},
+    "queue_by_status_2026_06_01": {
+      "as_of": "2026-06-01",
+      "unit": "MW",
+      "rows": [
+        {"status": "observed_energized", "label": "Observed energized", "mw": 5700},
+        {"status": "approved_not_operational", "label": "Approved to energize, not yet operating", "mw": 3200},
+        {"status": "planning_studies_approved", "label": "Planning studies approved", "mw": 37085},
+        {"status": "under_ercot_review", "label": "Under ERCOT review", "mw": 151100},
+        {"status": "no_studies_submitted", "label": "No studies submitted", "mw": 257600}
+      ],
+      "total_mw": 466500,
+      "data_center_share": 0.902,
+      "url": "https://large-load-tracker.kardashevlabs.org/",
+      "publisher": "Kardashev Labs, transcribed from ERCOT LLWG/LFLTF committee decks",
+      "note": "Secondary transcription of ERCOT slides. ERCOT does not publish project-level queue data."
+    },
+    "queue_by_status_2026_03_26": {
+      "as_of": "2026-03-26",
+      "rows": [
+        {"status": "observed_energized", "mw": 5778},
+        {"status": "approved_not_operational", "mw": 3241},
+        {"status": "planning_studies_approved", "mw": 21343},
+        {"status": "under_ercot_review", "mw": 86605},
+        {"status": "no_studies_submitted", "mw": 293651}
+      ],
+      "total_mw": 410618,
+      "url": "https://www.corleyenergy.com/ercot-large-load-queue.html",
+      "publisher": "Corley Energy, citing ERCOT Senate testimony 2026-04-01"
+    },
+    "approved_vs_observed": {
+      "unit": "MW",
+      "definition": "Observed = sum of each approved load's monthly maximum (non-simultaneous). Approved = cumulative approved to energize.",
+      "rows": [
+        ["2025-07", 7150, 3820], ["2025-08", 7502, 3694], ["2025-09", 7502, 4126], ["2025-10", 7502, 3960],
+        ["2025-11", 7502, 3827], ["2025-12", 8787, 3349], ["2026-01", 8787, 4049], ["2026-02", 9043, 4037],
+        ["2026-03", 9042, 4008], ["2026-04", 9012, 4006], ["2026-05", 9062, 4145], ["2026-06", 8926, 3966],
+        ["2026-07", 9456, 4370], ["2026-08", 9456, 4316], ["2026-09", 9456, 4132], ["2026-10", 9456, 5115]
+      ],
+      "url": "https://gridtochip.site/grid-power",
+      "publisher": "gridtochip.site, transcribed from ERCOT monthly large-load decks"
+    },
+    "simultaneous_vs_noncoincident_2025_03": {"simultaneous_mw": 3801, "noncoincident_mw": 3883, "url": "https://www.ercot.com/files/docs/2026/03/12/March-TAC-Report.pdf", "publisher": "ERCOT"},
+    "audit_2026_12_10": {
+      "large_loads_qualified_mw": 180072, "large_loads_qualified_n": 344,
+      "disqualified_mw": 11237, "disqualified_n": 18,
+      "base_load_qualified_mw": 72800, "studied_load_qualified_mw": 107300,
+      "url": "https://sanangelolive.com/news/business/2026-12-10/ercot-clears-vast-majority-large-load-projects-names-no-advancing-projects",
+      "publisher": "San Angelo LIVE!, reporting PUCT Project 59142 Item 100",
+      "note": "Qualification does not authorize energization or guarantee transmission capacity."
+    },
+    "forecasts": [
+      {"id": "ercot_prelim_ltlf_2026", "label": "ERCOT 2026 preliminary long-term load forecast (TSP-submitted loads)", "kind": "utility_reported", "unit": "MW peak", "points": {"2029": 278003, "2032": 367790}, "published": "2026-05-18", "url": "https://www.ercot.com/services/comm/mkt_notices/M-B051826-01", "note": "ERCOT itself warned this is likely inflated and proposed adjustments."},
+      {"id": "ercot_rfi_2026", "label": "ERCOT Large Load RFI: respondents' gross peak demand", "kind": "announced", "unit": "MW peak (new Medium and Large Loads only)", "points": {"2027": 25800, "2032": 184300}, "published": "2026-12-10", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf"},
+      {"id": "ercot_base_2032", "label": "ERCOT preliminary base demand excluding new Medium and Large Loads", "kind": "baseline", "unit": "MW peak", "points": {"2032": 111000}, "published": "2026-12-10", "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf"}
+    ],
+    "rfi_zones_2032": {"rows": [{"zone": "West", "gw": 73, "share": 0.41}, {"zone": "South", "gw": 49, "share": 0.28}, {"zone": "North", "gw": 45, "share": 0.25}, {"zone": "Houston", "gw": 10, "share": 0.06}], "url": "https://www.ercot.com/files/docs/2026/12/10/ERCOT-Data-Center-State-and-Community-Impact-Report-2026-.pdf"}
+  }
+}

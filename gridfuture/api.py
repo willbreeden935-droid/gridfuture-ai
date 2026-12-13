@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from . import assistant, monitor
 from . import service as S
 from .config import RAW, ROOT, WEB
+from . import largeload as LL
 
 app = FastAPI(title="GridFuture AI", docs_url="/api/docs")
 _rebuild = dict(running=False, last=None, reason=None)
@@ -187,8 +188,54 @@ def _warm():
         _safe(S.meta)
         _safe(S.overview, "current_policies", "WORLD")
         _safe(S.simulate, "WORLD", {})
+        LL.summary()
     except Exception:
         pass
+
+
+# --- v1: US large-load demand intelligence (ERCOT pilot) ---------------------------------------------
+@app.get("/api/v1/health")
+def v1_health(): return dict(status="ok", service="gridfuture", api_version="1", inventory_version=LL.load_inventory()["meta"]["version"])
+
+@app.get("/api/v1/large-load/summary")
+def v1_summary(): return _safe(LL.summary)
+
+@app.get("/api/v1/large-load/projects")
+def v1_projects(sector: str | None = None, stage: int | None = None):
+    rows = LL.project_rows()
+    return [r for r in rows if (sector is None or r["sector"] == sector) and (stage is None or r["stage"] == stage)]
+
+@app.get("/api/v1/projects/evidence")
+def v1_evidence(project_id: str):
+    for r in LL.project_rows():
+        if r["project_id"] == project_id:
+            return dict(project_id=project_id, evidence=r["evidence"], duplicate_review=r.get("duplicate_review"))
+    return JSONResponse(dict(error="Unknown project_id"), status_code=404)
+
+@app.get("/api/v1/demand/forecast")
+def v1_forecast(): return _safe(lambda: dict(projects=LL.project_forecast(), regional=LL.regional_forecast()))
+
+@app.get("/api/v1/forecasts/revisions")
+def v1_revisions(): return _safe(LL.revisions)
+
+@app.get("/api/v1/infrastructure/opportunities")
+def v1_opps(): return _safe(LL.opportunities)
+
+@app.get("/api/v1/models/validation")
+def v1_validation(): return _safe(lambda: dict(validation=LL.validation(), sensitivity=LL.sensitivity()))
+
+@app.get("/api/v1/sources")
+def v1_sources():
+    inv = LL.load_inventory()
+    urls = {}
+    for p in inv["projects"]:
+        for e in p["evidence"]:
+            urls.setdefault(e["url"], dict(url=e["url"], publisher=e["publisher"], source_type=e["source_type"], used_by=[]))["used_by"].append(p["project_id"])
+    return dict(project_sources=list(urls.values()), aggregate_sources=[v for v in inv["ercot_aggregates"].values() if isinstance(v, dict) and "url" in v])
+
+
+@app.get("/geo/texas_region.geojson")
+def geo_tx(): return FileResponse(ROOT / "data" / "largeload" / "texas_region.geojson", media_type="application/json")
 
 
 @app.get("/geo/world.geojson")
