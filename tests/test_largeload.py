@@ -1,4 +1,4 @@
-"""Tests for the ERCOT large-load module. Run: python -m pytest -q tests"""
+"""Tests for the US large-load module (all regions; ERCOT in depth). Run: python -m pytest -q tests"""
 
 import numpy as np
 import pytest
@@ -93,3 +93,60 @@ def test_api_v1_endpoints():
     assert rows and all(r["sector"] == "semiconductor" for r in rows)
     assert c.get("/api/v1/projects/evidence", params={"project_id": "NOPE"}).status_code == 404
     assert "counties" in c.get("/api/v1/infrastructure/opportunities").json()
+
+
+# ------------------------------------------------------------------ nationwide
+def test_us_inventory_covers_every_region_with_sources():
+    us = L.load_us()
+    assert set(us["regions"]) == set(L.REGIONS) and len(L.REGIONS) == 11
+    for name, r in us["regions"].items():
+        assert r["evidence_level"] in L.EVIDENCE_LEVELS
+        assert r["official"], name
+        assert all(o["source"]["url"].startswith("https://") for o in r["official"])
+        assert all(p["source"]["url"].startswith("https://") for p in r["pipelines"])
+        assert sum(h["hours"] >= 8700 for h in r["eia930"]) >= 9, name
+    assert all(p.evidence and p.iso != "ERCOT" for p in us["_projects"])
+    assert len(L.us_projects()) == len(L.projects()) + len(us["_projects"])
+
+
+def test_us_projects_without_mw_add_nothing():
+    for p in L.us_projects():
+        if p.announced_mw is None:
+            assert L.capacity_basis(p)[0] == 0
+            assert not L.project_profile(p, full=True).any()
+
+
+def test_regional_history_has_no_implausible_peak_jumps():
+    for r in L.load_us()["regions"].values():
+        full = [h for h in r["eia930"] if h["hours"] >= 8700 and h["peak_gw"]]
+        for a, b in zip(full, full[1:]):
+            assert b["peak_gw"] / a["peak_gw"] < 1.25, (r["label"], a, b)
+
+
+def test_national_duplicate_check_merges_nothing_silently():
+    d = L.national_duplicate_check()
+    assert d["merged"] == []
+    assert {tuple(sorted((m["a"], m["b"]))) for m in d["known_phases"]} == {("ERCOT-LL-0006", "ERCOT-LL-0007"), ("SW-LL-0002", "SW-LL-0003")}
+    assert all(r["km"] is None or r["km"] <= 100 for r in d["review"])
+
+
+def test_national_bands_ordered_and_below_announced():
+    n = L.national()
+    t = n["total_named_grid_mw"]
+    assert all(a <= b <= c for a, b, c in zip(t["p10"], t["p50"], t["p90"]))
+    assert all(p <= a + 1 for p, a in zip(t["p50"], n["total_announced_grid_mw"]))
+    by = {r["id"]: r for r in n["regions"]}
+    assert by["Florida"]["named"]["grid_mw"] is None and by["ISO-NE"]["named"]["grid_mw"] is None
+    assert "queue_model" in by["ERCOT"] and "queue_model" not in by["PJM"]
+
+
+def test_api_national_endpoints():
+    from fastapi.testclient import TestClient
+    from gridfuture.api import app
+    c = TestClient(app)
+    s = c.get("/api/v1/national/summary").json()
+    assert len(s["regions"]) == 11
+    rows = c.get("/api/v1/national/projects", params={"region": "MISO"}).json()
+    assert rows and all(r["iso"] == "MISO" for r in rows)
+    assert c.get("/api/v1/national/projects", params={"region": "Atlantis"}).status_code == 404
+    assert c.get("/geo/us_states.geojson").status_code == 200

@@ -1,4 +1,4 @@
-"""US large-load demand intelligence (ERCOT pilot).
+"""US large-load demand intelligence (all US regions; ERCOT covered in depth).
 
 Answers one question: how much of the announced large-load electricity demand in ERCOT is likely to
 materialise, where, and when?
@@ -17,7 +17,7 @@ from functools import lru_cache
 from typing import Literal, Optional
 
 import numpy as np
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 from rapidfuzz import fuzz
 from scipy.stats import norm
 
@@ -27,6 +27,9 @@ LL_DIR = ROOT / "data" / "largeload"
 INVENTORY = LL_DIR / "ercot_inventory.json"
 REVISIONS = LL_DIR / "revisions.json"
 REGIONAL = LL_DIR / "regional_demand_eia930.json"
+US_INVENTORY = LL_DIR / "us_inventory.json"
+REGIONS = ["ERCOT", "PJM", "MISO", "SPP", "Southeast", "Florida", "NYISO", "ISO-NE", "California", "Northwest & Mountain West", "Southwest"]
+EVIDENCE_LEVELS = ["deep", "moderate", "thin", "very thin"]
 YEARS = list(range(2026, 2033))
 AS_OF = date(2026, 12, 13)
 
@@ -88,7 +91,7 @@ class Evidence(BaseModel):
 
 
 class Project(BaseModel):
-    project_id: str = Field(pattern=r"^ERCOT-LL-\d{4}$")
+    project_id: str = Field(pattern=r"^[A-Z]+-LL-\d{4}$")
     name: str
     developer: str
     parent: Optional[str] = None
@@ -97,7 +100,8 @@ class Project(BaseModel):
     county: Optional[str] = None
     lat: Optional[float] = None
     lon: Optional[float] = None
-    iso: Literal["ERCOT"]
+    iso: str
+    state: Optional[str] = None
     iso_verified: bool
     utility: Optional[str] = None
     sector: str
@@ -120,19 +124,23 @@ class Project(BaseModel):
 
     model_config = dict(extra="allow")
 
-    @field_validator("lat")
+    @field_validator("iso")
     @classmethod
-    def _lat(cls, v):
-        if v is not None and not (25.5 <= v <= 36.6):
-            raise ValueError("latitude outside Texas")
+    def _iso(cls, v):
+        if v not in REGIONS:
+            raise ValueError(f"unknown region {v}")
         return v
 
-    @field_validator("lon")
-    @classmethod
-    def _lon(cls, v):
-        if v is not None and not (-106.7 <= v <= -93.5):
-            raise ValueError("longitude outside Texas")
-        return v
+    @model_validator(mode="after")
+    def _where(self):
+        box = (25.5, 36.6, -106.7, -93.5) if self.iso == "ERCOT" else (24.0, 49.5, -125.0, -66.5)   # Texas / lower 48
+        if self.lat is not None and not (box[0] <= self.lat <= box[1]):
+            raise ValueError(f"latitude outside {self.iso}")
+        if self.lon is not None and not (box[2] <= self.lon <= box[3]):
+            raise ValueError(f"longitude outside {self.iso}")
+        if self.project_id.startswith("ERCOT-") != (self.iso == "ERCOT"):
+            raise ValueError("ERCOT- ids are only for ERCOT projects")
+        return self
 
 
 def _yr(s: Optional[str]) -> Optional[float]:
@@ -202,6 +210,8 @@ def pair_score(a: dict, b: dict) -> dict:
     s = sum(w[k] * v for k, v in parts.items() if v is not None) / tot
     ta, tb = _distinct_tokens(a), _distinct_tokens(b)
     conflict = bool(ta and tb and not (ta & tb))
+    if km is not None and km > 100:   # same company, different city: a different project, never a duplicate
+        s = min(s, 0.40)
     if conflict:   # e.g. same developer and town but different tenant or site name: never auto-merge
         s = min(s, 0.70)
     return dict(score=round(s, 3), parts={k: (None if v is None else round(v, 3)) for k, v in parts.items()},
@@ -324,14 +334,15 @@ def _p_stage(stage, scale):
     return s["low"] + (s["high"] - s["low"]) * scale
 
 
-def simulate_projects(n=2000, seed=7, rho=None, extra_delay=0.0, scale_mode="random", only=None) -> dict:
+def simulate_projects(n=2000, seed=7, rho=None, extra_delay=0.0, scale_mode="random", only=None, pool=None, by_region=False) -> dict:
     """Monte Carlo over projects. Returns arrays of grid and facility peak MW and grid TWh by year."""
     rho = ASSUMPTIONS["correlation"]["value"] if rho is None else rho
-    ps = [p for p in projects() if not p.in_base_year_demand and (only is None or p.project_id in only)]
+    ps = [p for p in (projects() if pool is None else pool) if not p.in_base_year_demand and (only is None or p.project_id in only)]
     rng = np.random.default_rng(seed)
     grid = np.zeros((n, len(YEARS)))
     fac = np.zeros((n, len(YEARS)))
     twh = np.zeros((n, len(YEARS)))
+    reg = {r: np.zeros((n, len(YEARS))) for r in {p.iso for p in ps}} if by_region else None
     a = ASSUMPTIONS
     for d in range(n):
         dr = Draw(p_scale=(rng.uniform() if scale_mode == "random" else {"low": 0.0, "high": 1.0, "central": None}[scale_mode]),
@@ -349,8 +360,10 @@ def simulate_projects(n=2000, seed=7, rho=None, extra_delay=0.0, scale_mode="ran
             prof = project_profile(p, dr.delay if p.stage < 7 else 0.0, dr.util, dr.pue)
             fac[d] += prof
             grid[d] += prof * grid_share(p)
+            if reg is not None:
+                reg[p.iso][d] += prof * grid_share(p)
             twh[d] += prof * grid_share(p) * 8760 * a["load_factor"]["value"].get(p.sector, 0.8) / 1e6
-    return dict(grid=grid, facility=fac, twh=twh)
+    return dict(grid=grid, facility=fac, twh=twh, by_region=reg)
 
 
 def _bands(arr):
@@ -582,8 +595,12 @@ def opportunities() -> dict:
 # ------------------------------------------------------------------ public payloads
 @lru_cache(maxsize=1)
 def project_rows() -> list[dict]:
+    return _rows(projects())
+
+
+def _rows(pool) -> list[dict]:
     out = []
-    for p in projects():
+    for p in pool:
         cap, how = capacity_basis(p)
         e = expected_mw(p)
         d = p.model_dump()
@@ -618,3 +635,79 @@ def summary() -> dict:
             new_large_load_2030_p90_gw=rf["new_large_load_gw"]["p90"][i30],
             rfi_2032_gw=184.3, model_2032_p50_gw=rf["new_large_load_gw"]["p50"][-1]),
         regional_history=json.loads(REGIONAL.read_text()))
+
+
+# ------------------------------------------------------------------ nationwide layer (all US regions)
+@lru_cache(maxsize=1)
+def load_us() -> dict:
+    raw = json.loads(US_INVENTORY.read_text())
+    ps = [Project(**p) for p in raw["projects"]]
+    ids = [p.project_id for p in ps] + [p.project_id for p in projects()]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate project_id")
+    if any(p.iso == "ERCOT" for p in ps):
+        raise ValueError("ERCOT projects belong in ercot_inventory.json")
+    if set(raw["regions"]) != set(REGIONS):
+        raise ValueError("regions in us_inventory.json must match REGIONS")
+    raw["_projects"] = ps
+    return raw
+
+
+def us_projects(region: Optional[str] = None) -> list[Project]:
+    allp = projects() + load_us()["_projects"]
+    return [p for p in allp if region is None or p.iso == region]
+
+
+def national_duplicate_check() -> dict:
+    """Run the same entity resolution over every tracked project in the country; nothing may auto-merge."""
+    anns = [dict(id=p.project_id, name=p.name, developer=p.developer, city=p.city, lat=p.lat, lon=p.lon, mw=p.announced_mw) for p in us_projects()]
+    res = resolve_duplicates(anns)
+    known = {tuple(sorted((p.project_id, p.related_project))) for p in us_projects() if getattr(p, "related_project", None)}
+    split = [m for m in res["merged"] if tuple(sorted((m["a"], m["b"]))) in known]
+    return dict(n=len(anns), merged=[m for m in res["merged"] if m not in split], known_phases=split, review=res["review"])
+
+
+@lru_cache(maxsize=2)
+def national(seed=21, n=1500) -> dict:
+    """Every US region: observed demand, the operators' own forecasts, reported pipelines, and named projects
+    run through the same stage-based model. Outside ERCOT the named-project total is a floor, not a forecast."""
+    us = load_us()
+    sim = simulate_projects(n=n, seed=seed, pool=us_projects(), by_region=True)
+    i30 = YEARS.index(2030)
+    rows, tot_ann = [], np.zeros(len(YEARS))
+    for r in REGIONS:
+        meta = us["regions"][r]
+        ps = us_projects(r)
+        ann = np.zeros(len(YEARS))
+        for p in ps:
+            if not p.in_base_year_demand:
+                ann += _announced_profile(p) * grid_share(p)
+        tot_ann += ann
+        full = [h for h in meta["eia930"] if h["hours"] >= 8700]
+        last = full[-1] if full else None
+        arr = sim["by_region"].get(r)
+        named = dict(n_projects=len(ps), n_mw_disclosed=sum(p.announced_mw is not None for p in ps),
+                     n_behind_meter=sum(grid_share(p) < 1 for p in ps),
+                     grid_mw=_bands(arr) if arr is not None else None, announced_grid_mw=ann.round(0).tolist())
+        row = dict(id=r, label=meta["label"], states=meta["states"], evidence_level=meta["evidence_level"], evidence_note=meta["evidence_note"],
+                   balancing_authorities=meta["balancing_authorities"], eia930=meta["eia930"], eia930_note=meta.get("eia930_note"),
+                   last_full_year=last, official=meta["official"], pipelines=meta["pipelines"], named=named,
+                   named_p50_2030_mw=named["grid_mw"]["p50"][i30] if arr is not None else 0)
+        if r == "ERCOT":
+            rf = regional_forecast()
+            row["queue_model"] = dict(note="ERCOT only: the whole large-load queue converted by status (see ERCOT deep dive).",
+                                      new_large_load_gw=rf["new_large_load_gw"], years=rf["years"])
+        rows.append(row)
+    total = _bands(sim["grid"])
+    return dict(as_of=AS_OF.isoformat(), version=us["meta"]["version"], years=YEARS, regions=rows, meta=us["meta"],
+                evidence_levels=EVIDENCE_LEVELS, total_named_grid_mw=total, total_announced_grid_mw=tot_ann.round(0).tolist(),
+                n_projects=len(us_projects()), duplicates=national_duplicate_check(),
+                caveats=["Named-project totals cover only projects with a public source. They are a floor for each region, not a regional forecast.",
+                         "Utility pipelines and queues are shown as reported and are not added together: the same project often applies to several utilities.",
+                         "Operator forecasts use different definitions (summer peak, coincident peak, added load). Each is labelled with its own metric and source.",
+                         "Stage probabilities are assumptions, the same in every region. They are not validated outside ERCOT."])
+
+
+@lru_cache(maxsize=1)
+def us_project_rows() -> list[dict]:
+    return _rows(us_projects())

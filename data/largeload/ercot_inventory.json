@@ -150,6 +150,7 @@
     {
       "project_id": "ERCOT-LL-0007",
       "name": "IREN Sweetwater 2",
+      "related_project": "ERCOT-LL-0006", "related_note": "Second phase of the IREN Sweetwater campus, tracked separately because it is at a different stage.",
       "developer": "IREN", "parent": "IREN Ltd", "tenant": "Not disclosed",
       "city": "Sweetwater", "county": "Nolan County", "lat": 32.49, "lon": -100.38,
       "iso": "ERCOT", "iso_verified": true, "utility": null,

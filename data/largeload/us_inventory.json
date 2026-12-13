@@ -1,0 +1,2571 @@
+{
+ "meta": {
+  "version": "2026-12-13.n1",
+  "compiled": "2026-12-13",
+  "scope": "All US lower-48 grid regions. Named large loads of roughly 75 MW or more with a public source; ERCOT is covered in depth separately (ercot_inventory.json).",
+  "rules": [
+   "Every MW figure is copied from its source with its definition. No MW is derived from investment dollars.",
+   "Epoch AI satellite estimates and press reports are labelled secondary; utility, regulator and company filings are primary.",
+   "Utility pipelines and queues are shown as reported. Outside ERCOT they are NOT converted into expected load, because no status breakdown is published.",
+   "Regions marked thin or very thin have few named projects; their named-project totals are a floor, not a forecast."
+  ],
+  "eia930": {
+   "source": "US EIA Form 930 hourly demand (EIA-adjusted), via PUDL nightly (Catalyst Cooperative, CC BY 4.0)",
+   "note": "Regional peak = highest hour of the summed balancing-authority demand. Hours where one balancing authority reports more than 1.25 x its own 99th-percentile demand for that year are treated as data errors and dropped (ba_hours_removed counts them). 2026 runs to Dec 7 (partial year)."
+  }
+ },
+ "regions": {
+  "ERCOT": {
+   "label": "ERCOT (most of Texas)",
+   "states": [
+    "TX"
+   ],
+   "evidence_level": "deep",
+   "evidence_note": "Pilot region: 20 named projects, ERCOT queue by status, audit results and ERCOT forecasts. See the ERCOT deep-dive pages.",
+   "official": [
+    {
+     "name": "ERCOT preliminary long-term load forecast (TSP-submitted loads)",
+     "kind": "UTILITY",
+     "metric": "summer peak",
+     "points": {
+      "2029": 278.0,
+      "2032": 367.8
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://www.ercot.com/services/comm/mkt_notices/M-B051826-01",
+      "publisher": "ERCOT market notice",
+      "published": "2026-05-18",
+      "source_type": "primary"
+     },
+     "note": "ERCOT itself warned this is likely inflated and proposed adjustments."
+    }
+   ],
+   "pipelines": [
+    {
+     "name": "ERCOT large-load interconnection queue",
+     "gw": 466.5,
+     "date": "2026-06-01",
+     "note": "All statuses; about 90% data centers. Converted by status in the ERCOT deep dive.",
+     "source": {
+      "url": "https://large-load-tracker.kardashevlabs.org/",
+      "publisher": "Kardashev Labs large-load tracker (transcribing ERCOT reports)",
+      "published": "2026-06-01",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "balancing_authorities": [
+    "ERCO"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 183.15,
+     "peak_gw": 69.78,
+     "hours": 4410,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2016,
+     "twh": 351.61,
+     "peak_gw": 71.19,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2017,
+     "twh": 357.54,
+     "peak_gw": 69.53,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2018,
+     "twh": 374.83,
+     "peak_gw": 73.26,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2019,
+     "twh": 383.66,
+     "peak_gw": 74.53,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2020,
+     "twh": 380.96,
+     "peak_gw": 74.17,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2021,
+     "twh": 392.55,
+     "peak_gw": 73.48,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2022,
+     "twh": 430.63,
+     "peak_gw": 79.83,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2023,
+     "twh": 446.79,
+     "peak_gw": 85.43,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2024,
+     "twh": 463.6,
+     "peak_gw": 85.54,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2025,
+     "twh": 486.73,
+     "peak_gw": 83.6,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2026,
+     "twh": 478.85,
+     "peak_gw": 91.08,
+     "hours": 8167,
+     "ba_hours_removed": 0
+    }
+   ]
+  },
+  "PJM": {
+   "label": "PJM (Mid-Atlantic, Ohio Valley, Virginia, Illinois part)",
+   "states": [
+    "PA",
+    "NJ",
+    "MD",
+    "DE",
+    "VA",
+    "WV",
+    "OH",
+    "DC",
+    "KY",
+    "IN",
+    "MI",
+    "IL",
+    "NC",
+    "TN"
+   ],
+   "evidence_level": "moderate",
+   "evidence_note": "Official PJM forecast includes derated large-load adjustments; 7 named projects tracked. Northern Virginia campuses are covered only through Dominion's pipeline total.",
+   "official": [
+    {
+     "name": "PJM 2026 long-term load forecast",
+     "kind": "UTILITY",
+     "metric": "summer peak",
+     "points": {
+      "2027": 160.451,
+      "2030": 183.008,
+      "2031": 191.017,
+      "2035": 216.872
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://insidelines.pjm.com/pjms-updated-20-year-forecast-continues-to-see-significant-long-term-load-growth/",
+      "publisher": "PJM Inside Lines",
+      "published": "2026-01-14",
+      "source_type": "primary"
+     }
+    }
+   ],
+   "pipelines": [
+    {
+     "name": "Dominion Energy data center capacity in contracting",
+     "gw": 54.9,
+     "date": "2026-11-03",
+     "note": "About 12 GW under signed electric service agreements.",
+     "source": {
+      "url": "https://datacenterdynamics.com/en/news/dominion-energy-reports-549gw-of-data-center-demand-in-various-stages-of-contracting",
+      "publisher": "DatacenterDynamics (Dominion Q3 2026)",
+      "published": "2026-11-03",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "balancing_authorities": [
+    "PJM"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 396.57,
+     "peak_gw": 144.3,
+     "hours": 4411,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2016,
+     "twh": 806.92,
+     "peak_gw": 152.89,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2017,
+     "twh": 787.82,
+     "peak_gw": 146.55,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2018,
+     "twh": 821.54,
+     "peak_gw": 151.48,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2019,
+     "twh": 800.3,
+     "peak_gw": 155.28,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2020,
+     "twh": 769.96,
+     "peak_gw": 145.43,
+     "hours": 8784,
+     "ba_hours_removed": 4
+    },
+    {
+     "year": 2021,
+     "twh": 796.23,
+     "peak_gw": 149.59,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2022,
+     "twh": 810.25,
+     "peak_gw": 148.53,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2023,
+     "twh": 784.81,
+     "peak_gw": 147.6,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2024,
+     "twh": 814.97,
+     "peak_gw": 153.12,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2025,
+     "twh": 843.0,
+     "peak_gw": 160.56,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2026,
+     "twh": 802.17,
+     "peak_gw": 162.65,
+     "hours": 8166,
+     "ba_hours_removed": 0
+    }
+   ]
+  },
+  "MISO": {
+   "label": "MISO (Midwest and Louisiana/Mississippi/Arkansas)",
+   "states": [
+    "MN",
+    "WI",
+    "MI",
+    "IA",
+    "IL",
+    "IN",
+    "MO",
+    "AR",
+    "LA",
+    "MS",
+    "ND",
+    "SD",
+    "MT",
+    "KY",
+    "TX"
+   ],
+   "evidence_level": "moderate",
+   "evidence_note": "MISO's own forecast plus 5 named campuses. MISO expects 8-14 GW of data centers online in 2026-27.",
+   "official": [
+    {
+     "name": "MISO long-term load forecast (mid case)",
+     "kind": "UTILITY",
+     "metric": "peak",
+     "points": {
+      "2025": 121.0,
+      "2035": 163.0
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://www.utilitydive.com/news/miso-long-range-forecast-data-center/817917/",
+      "publisher": "Utility Dive (MISO April 2026 workshop)",
+      "published": "2026-04-20",
+      "source_type": "secondary"
+     }
+    },
+    {
+     "name": "NERC 2025 LTRA, MISO total internal demand",
+     "kind": "UTILITY",
+     "metric": "summer peak",
+     "points": {
+      "2026": 127.0,
+      "2035": 143.7
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://prod.nerc.com/globalassets/our-work/assessments/nerc_ltra_2025.pdf",
+      "publisher": "NERC",
+      "published": "2026-01-29",
+      "source_type": "primary"
+     }
+    }
+   ],
+   "pipelines": [
+    {
+     "name": "Data centers MISO expects online in 2026-2027",
+     "gw": null,
+     "gw_range": [
+      8,
+      14
+     ],
+     "date": "2026-04-20",
+     "note": "MISO estimate, not a queue.",
+     "source": {
+      "url": "https://www.utilitydive.com/news/miso-long-range-forecast-data-center/817917/",
+      "publisher": "Utility Dive",
+      "published": "2026-04-20",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "balancing_authorities": [
+    "MISO"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 335.15,
+     "peak_gw": 119.6,
+     "hours": 4410,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2016,
+     "twh": 652.44,
+     "peak_gw": 117.21,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2017,
+     "twh": 646.09,
+     "peak_gw": 118.27,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2018,
+     "twh": 668.19,
+     "peak_gw": 119.73,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2019,
+     "twh": 649.51,
+     "peak_gw": 116.6,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2020,
+     "twh": 624.14,
+     "peak_gw": 112.94,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2021,
+     "twh": 642.3,
+     "peak_gw": 114.23,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2022,
+     "twh": 653.22,
+     "peak_gw": 116.39,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2023,
+     "twh": 640.97,
+     "peak_gw": 120.78,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2024,
+     "twh": 646.51,
+     "peak_gw": 118.64,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2025,
+     "twh": 663.8,
+     "peak_gw": 120.34,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2026,
+     "twh": 631.67,
+     "peak_gw": 121.51,
+     "hours": 8166,
+     "ba_hours_removed": 0
+    }
+   ]
+  },
+  "SPP": {
+   "label": "SPP (Great Plains)",
+   "states": [
+    "OK",
+    "KS",
+    "NE",
+    "ND",
+    "SD",
+    "NM",
+    "TX",
+    "AR",
+    "LA",
+    "MO",
+    "IA",
+    "MN",
+    "MT",
+    "WY"
+   ],
+   "evidence_level": "thin",
+   "evidence_note": "SPP's official peak path is available; only 1 named project with a published MW figure was found.",
+   "official": [
+    {
+     "name": "SPP 2026 Integrated Transmission Plan load outlook",
+     "kind": "UTILITY",
+     "metric": "peak",
+     "points": {
+      "2026": 58.0,
+      "2030": 72.0,
+      "2035": 103.0
+     },
+     "range_2035": [
+      96,
+      110
+     ],
+     "unit": "GW",
+     "source": {
+      "url": "https://www.tdworld.com/reliability-and-resiliency/news/55423629/spp-approves-2026-integrated-transmission-plan-to-address-growing-electricity-demand",
+      "publisher": "T&D World",
+      "published": "2026-12-08",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "pipelines": [],
+   "balancing_authorities": [
+    "SWPP",
+    "SPA"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 127.43,
+     "peak_gw": 45.85,
+     "hours": 4410,
+     "ba_hours_removed": 20
+    },
+    {
+     "year": 2016,
+     "twh": 259.34,
+     "peak_gw": 50.62,
+     "hours": 8784,
+     "ba_hours_removed": 7
+    },
+    {
+     "year": 2017,
+     "twh": 257.48,
+     "peak_gw": 50.53,
+     "hours": 8760,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2018,
+     "twh": 273.16,
+     "peak_gw": 51.08,
+     "hours": 8760,
+     "ba_hours_removed": 2
+    },
+    {
+     "year": 2019,
+     "twh": 270.16,
+     "peak_gw": 50.63,
+     "hours": 8760,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2020,
+     "twh": 262.66,
+     "peak_gw": 48.77,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2021,
+     "twh": 268.14,
+     "peak_gw": 50.95,
+     "hours": 8760,
+     "ba_hours_removed": 5
+    },
+    {
+     "year": 2022,
+     "twh": 283.07,
+     "peak_gw": 53.1,
+     "hours": 8760,
+     "ba_hours_removed": 3
+    },
+    {
+     "year": 2023,
+     "twh": 280.99,
+     "peak_gw": 56.05,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2024,
+     "twh": 290.23,
+     "peak_gw": 54.28,
+     "hours": 8784,
+     "ba_hours_removed": 15
+    },
+    {
+     "year": 2025,
+     "twh": 299.67,
+     "peak_gw": 54.45,
+     "hours": 8760,
+     "ba_hours_removed": 3
+    },
+    {
+     "year": 2026,
+     "twh": 290.33,
+     "peak_gw": 58.0,
+     "hours": 8167,
+     "ba_hours_removed": 8
+    }
+   ]
+  },
+  "California": {
+   "label": "California (CAISO and other California utilities)",
+   "states": [
+    "CA"
+   ],
+   "evidence_level": "thin",
+   "evidence_note": "State forecast and PG&E's pipeline are public; few individual projects publish MW.",
+   "official": [
+    {
+     "name": "CEC 2025 IEPR CAISO peak (low / high to 2045)",
+     "kind": "UTILITY",
+     "metric": "peak",
+     "points": {
+      "2025": 46.5,
+      "2045": 70.5
+     },
+     "range_2045": [
+      66.0,
+      74.9
+     ],
+     "unit": "GW",
+     "source": {
+      "url": "https://www.eenews.net/articles/evs-data-centers-to-drive-50-rise-in-california-electricity-demand-state-predicts",
+      "publisher": "E&E News (CEC forecast)",
+      "published": "2026",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "pipelines": [
+    {
+     "name": "PG&E data center pipeline",
+     "gw": 12.87,
+     "date": "2026-09-30",
+     "note": "8.35 GW application stage, 3.88 GW final engineering, 0.4 GW construction agreement, 0.24 GW under construction; PG&E plans for 1.8 GW by 2030.",
+     "source": {
+      "url": "https://baxtel.com/news/pg-e-data-center-pipeline-reaches-12-87gw-defers-load-beyond-1-8gw",
+      "publisher": "Baxtel (PG&E Q3 2026)",
+      "published": "2026-10-28",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "balancing_authorities": [
+    "CISO",
+    "BANC",
+    "IID",
+    "LDWP",
+    "TIDC"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 151.27,
+     "peak_gw": null,
+     "hours": 4408
+    },
+    {
+     "year": 2016,
+     "twh": 283.32,
+     "peak_gw": null,
+     "hours": 8784
+    },
+    {
+     "year": 2017,
+     "twh": 284.62,
+     "peak_gw": null,
+     "hours": 8760
+    },
+    {
+     "year": 2018,
+     "twh": 275.84,
+     "peak_gw": null,
+     "hours": 8760
+    },
+    {
+     "year": 2019,
+     "twh": 264.37,
+     "peak_gw": null,
+     "hours": 8760
+    },
+    {
+     "year": 2020,
+     "twh": 268.53,
+     "peak_gw": null,
+     "hours": 8784
+    },
+    {
+     "year": 2021,
+     "twh": 269.0,
+     "peak_gw": null,
+     "hours": 8760
+    },
+    {
+     "year": 2022,
+     "twh": 273.89,
+     "peak_gw": null,
+     "hours": 8760
+    },
+    {
+     "year": 2023,
+     "twh": 265.17,
+     "peak_gw": null,
+     "hours": 8760
+    },
+    {
+     "year": 2024,
+     "twh": 270.9,
+     "peak_gw": null,
+     "hours": 8784
+    },
+    {
+     "year": 2025,
+     "twh": 272.75,
+     "peak_gw": null,
+     "hours": 8760
+    },
+    {
+     "year": 2026,
+     "twh": 267.24,
+     "peak_gw": null,
+     "hours": 8169
+    }
+   ],
+   "eia930_note": "Peak not shown: CAISO and other California balancing authorities peak at different hours."
+  },
+  "NYISO": {
+   "label": "New York (NYISO)",
+   "states": [
+    "NY"
+   ],
+   "evidence_level": "thin",
+   "evidence_note": "NYISO publishes its large-load queue total; individual projects rarely publish MW.",
+   "official": [
+    {
+     "name": "NYISO 2025 actual peak",
+     "kind": "OBSERVED",
+     "metric": "summer peak",
+     "points": {
+      "2025": 31.405
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://www.nyiso.com/documents/d/guest/2026-power-trends",
+      "publisher": "NYISO Power Trends 2026",
+      "published": "2026",
+      "source_type": "primary"
+     }
+    }
+   ],
+   "pipelines": [
+    {
+     "name": "NYISO large-load queue",
+     "gw": 12.67,
+     "date": "2026-05-01",
+     "note": "51 projects; NYISO expects about 2.88 GW on the system by 2040.",
+     "source": {
+      "url": "https://www.nyiso.com/documents/d/guest/2026-power-trends",
+      "publisher": "NYISO Power Trends 2026",
+      "published": "2026",
+      "source_type": "primary"
+     }
+    }
+   ],
+   "balancing_authorities": [
+    "NYIS"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 82.35,
+     "peak_gw": 31.14,
+     "hours": 4411,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2016,
+     "twh": 160.8,
+     "peak_gw": 32.08,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2017,
+     "twh": 156.31,
+     "peak_gw": 29.7,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2018,
+     "twh": 161.14,
+     "peak_gw": 31.86,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2019,
+     "twh": 155.82,
+     "peak_gw": 30.4,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2020,
+     "twh": 150.2,
+     "peak_gw": 30.66,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2021,
+     "twh": 151.99,
+     "peak_gw": 30.92,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2022,
+     "twh": 152.68,
+     "peak_gw": 30.5,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2023,
+     "twh": 147.04,
+     "peak_gw": 30.21,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2024,
+     "twh": 150.88,
+     "peak_gw": 28.99,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2025,
+     "twh": 151.53,
+     "peak_gw": 31.86,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2026,
+     "twh": 138.87,
+     "peak_gw": 31.1,
+     "hours": 8166,
+     "ba_hours_removed": 0
+    }
+   ]
+  },
+  "ISO-NE": {
+   "label": "New England (ISO-NE)",
+   "states": [
+    "ME",
+    "NH",
+    "VT",
+    "MA",
+    "RI",
+    "CT"
+   ],
+   "evidence_level": "very thin",
+   "evidence_note": "No named large loads with MW found. ISO-NE's first large-load forecast has 2 projects in study.",
+   "official": [
+    {
+     "name": "ISO-NE 2026 CELT summer peak",
+     "kind": "UTILITY",
+     "metric": "summer peak",
+     "points": {
+      "2026": 25.2,
+      "2035": 26.5
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://www.utilitydive.com/news/iso-new-england-trims-10-year-forecast-on-electrification-policy/819169/",
+      "publisher": "Utility Dive (ISO-NE CELT 2026)",
+      "published": "2026-05-04",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "pipelines": [
+    {
+     "name": "ISO-NE large loads in formal study",
+     "gw": 0.285,
+     "date": "2026-05-01",
+     "note": "About 110 MW at peak in the 2030s.",
+     "source": {
+      "url": "https://isonewswire.com/2026/05/18/iso-ne-establishes-forecast-framework-for-data-centers-other-large-loads/",
+      "publisher": "ISO Newswire",
+      "published": "2026-05-18",
+      "source_type": "primary"
+     }
+    }
+   ],
+   "balancing_authorities": [
+    "ISNE"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 64.85,
+     "peak_gw": 24.33,
+     "hours": 4411,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2016,
+     "twh": 125.57,
+     "peak_gw": 25.46,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2017,
+     "twh": 121.74,
+     "peak_gw": 23.72,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2018,
+     "twh": 123.33,
+     "peak_gw": 25.76,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2019,
+     "twh": 118.28,
+     "peak_gw": 23.97,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2020,
+     "twh": 115.6,
+     "peak_gw": 24.7,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2021,
+     "twh": 117.12,
+     "peak_gw": 25.1,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2022,
+     "twh": 116.93,
+     "peak_gw": 24.23,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2023,
+     "twh": 111.99,
+     "peak_gw": 23.48,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2024,
+     "twh": 114.43,
+     "peak_gw": 24.25,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2025,
+     "twh": 115.27,
+     "peak_gw": 25.9,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2026,
+     "twh": 107.5,
+     "peak_gw": 25.13,
+     "hours": 8166,
+     "ba_hours_removed": 1
+    }
+   ]
+  },
+  "Southeast": {
+   "label": "Southeast (Southern Co., TVA, Duke, Santee Cooper, LG&E-KU, AECI)",
+   "states": [
+    "GA",
+    "AL",
+    "MS",
+    "TN",
+    "NC",
+    "SC",
+    "KY",
+    "MO"
+   ],
+   "evidence_level": "thin",
+   "evidence_note": "No regional market operator; utilities publish plans separately. 2 named campuses tracked.",
+   "official": [
+    {
+     "name": "Georgia Power 2025 IRP: load growth over six years",
+     "kind": "UTILITY",
+     "metric": "added load",
+     "points": {
+      "2031": 8.2
+     },
+     "unit": "GW added",
+     "source": {
+      "url": "https://www.renewableenergyworld.com/news/georgia-utility-projects-extraordinary-load-growth-in-newest-plan-to-satisfy-data-centers/",
+      "publisher": "Renewable Energy World",
+      "published": "2025-01-31",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "pipelines": [],
+   "balancing_authorities": [
+    "SOCO",
+    "TVA",
+    "DUK",
+    "CPLE",
+    "CPLW",
+    "SC",
+    "SCEG",
+    "AECI",
+    "LGEE"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 313.9,
+     "peak_gw": 124.62,
+     "hours": 4411,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2016,
+     "twh": 670.17,
+     "peak_gw": 125.62,
+     "hours": 8784,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2017,
+     "twh": 646.78,
+     "peak_gw": 124.82,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2018,
+     "twh": 672.59,
+     "peak_gw": 128.4,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2019,
+     "twh": 675.97,
+     "peak_gw": 125.52,
+     "hours": 8760,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2020,
+     "twh": 647.64,
+     "peak_gw": 124.92,
+     "hours": 8784,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2021,
+     "twh": 672.51,
+     "peak_gw": 128.41,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2022,
+     "twh": 695.24,
+     "peak_gw": 133.21,
+     "hours": 8760,
+     "ba_hours_removed": 30
+    },
+    {
+     "year": 2023,
+     "twh": 665.53,
+     "peak_gw": 131.2,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2024,
+     "twh": 689.9,
+     "peak_gw": 136.73,
+     "hours": 8784,
+     "ba_hours_removed": 8
+    },
+    {
+     "year": 2025,
+     "twh": 703.12,
+     "peak_gw": 137.68,
+     "hours": 8760,
+     "ba_hours_removed": 2
+    },
+    {
+     "year": 2026,
+     "twh": 667.07,
+     "peak_gw": 139.75,
+     "hours": 8167,
+     "ba_hours_removed": 1
+    }
+   ]
+  },
+  "Florida": {
+   "label": "Florida (FRCC)",
+   "states": [
+    "FL"
+   ],
+   "evidence_level": "very thin",
+   "evidence_note": "No named large loads with MW found in public sources.",
+   "official": [
+    {
+     "name": "FRCC 2026 Regional Load & Resource Plan, total summer peak",
+     "kind": "UTILITY",
+     "metric": "summer peak",
+     "points": {
+      "2026": 54.695,
+      "2035": 64.139
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://floridapsc.com/pscfiles/website-files/PDF/Utilities/Electricgas/TenYearSitePlans/2026/FRCC_RLRP.pdf",
+      "publisher": "FRCC via Florida PSC",
+      "published": "2026",
+      "source_type": "primary"
+     }
+    }
+   ],
+   "pipelines": [],
+   "balancing_authorities": [
+    "FMPP",
+    "FPC",
+    "FPL",
+    "GVL",
+    "HST",
+    "JEA",
+    "SEC",
+    "TAL",
+    "TEC"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 124.52,
+     "peak_gw": 44.77,
+     "hours": 4411,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2016,
+     "twh": 239.11,
+     "peak_gw": 48.12,
+     "hours": 8784,
+     "ba_hours_removed": 21
+    },
+    {
+     "year": 2017,
+     "twh": 238.41,
+     "peak_gw": 46.84,
+     "hours": 8760,
+     "ba_hours_removed": 25
+    },
+    {
+     "year": 2018,
+     "twh": 241.65,
+     "peak_gw": 46.54,
+     "hours": 8760,
+     "ba_hours_removed": 23
+    },
+    {
+     "year": 2019,
+     "twh": 241.11,
+     "peak_gw": 48.54,
+     "hours": 8760,
+     "ba_hours_removed": 44
+    },
+    {
+     "year": 2020,
+     "twh": 246.45,
+     "peak_gw": 48.83,
+     "hours": 8784,
+     "ba_hours_removed": 11
+    },
+    {
+     "year": 2021,
+     "twh": 243.59,
+     "peak_gw": 48.59,
+     "hours": 8760,
+     "ba_hours_removed": 37
+    },
+    {
+     "year": 2022,
+     "twh": 255.8,
+     "peak_gw": 51.08,
+     "hours": 8760,
+     "ba_hours_removed": 22
+    },
+    {
+     "year": 2023,
+     "twh": 262.29,
+     "peak_gw": 54.14,
+     "hours": 8760,
+     "ba_hours_removed": 18
+    },
+    {
+     "year": 2024,
+     "twh": 265.86,
+     "peak_gw": 52.43,
+     "hours": 8784,
+     "ba_hours_removed": 16
+    },
+    {
+     "year": 2025,
+     "twh": 267.78,
+     "peak_gw": 54.59,
+     "hours": 8760,
+     "ba_hours_removed": 18
+    },
+    {
+     "year": 2026,
+     "twh": 257.64,
+     "peak_gw": 54.68,
+     "hours": 8166,
+     "ba_hours_removed": 28
+    }
+   ]
+  },
+  "Northwest & Mountain West": {
+   "label": "Northwest and Mountain West (BPA, PacifiCorp, NV Energy, Idaho, Montana, Colorado, Wyoming)",
+   "states": [
+    "WA",
+    "OR",
+    "ID",
+    "MT",
+    "UT",
+    "NV",
+    "WY",
+    "CO"
+   ],
+   "evidence_level": "thin",
+   "evidence_note": "Regional council estimate plus 4 named projects, most with unknown stage.",
+   "official": [
+    {
+     "name": "NW Power and Conservation Council draft Ninth Plan: added data center load",
+     "kind": "UTILITY",
+     "metric": "added load",
+     "points": {
+      "2030": 4.0
+     },
+     "unit": "GW added",
+     "source": {
+      "url": "https://www.opb.org/article/2026/08/13/more-northwest-electricity-generation-data-centers-energy-use",
+      "publisher": "OPB (NWPCC draft plan)",
+      "published": "2026-08-13",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "pipelines": [],
+   "balancing_authorities": [
+    "AVA",
+    "BPAT",
+    "CHPD",
+    "DOPD",
+    "GCPD",
+    "IPCO",
+    "NEVP",
+    "NWMT",
+    "PACE",
+    "PACW",
+    "PGE",
+    "PSCO",
+    "PSEI",
+    "SCL",
+    "TPWR"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 157.91,
+     "peak_gw": 50.86,
+     "hours": 4409,
+     "ba_hours_removed": 4
+    },
+    {
+     "year": 2016,
+     "twh": 312.53,
+     "peak_gw": 52.58,
+     "hours": 8784,
+     "ba_hours_removed": 15
+    },
+    {
+     "year": 2017,
+     "twh": 320.96,
+     "peak_gw": 53.01,
+     "hours": 8760,
+     "ba_hours_removed": 4
+    },
+    {
+     "year": 2018,
+     "twh": 308.0,
+     "peak_gw": 50.67,
+     "hours": 8760,
+     "ba_hours_removed": 25
+    },
+    {
+     "year": 2019,
+     "twh": 325.01,
+     "peak_gw": 54.95,
+     "hours": 8760,
+     "ba_hours_removed": 2
+    },
+    {
+     "year": 2020,
+     "twh": 293.51,
+     "peak_gw": 52.63,
+     "hours": 8784,
+     "ba_hours_removed": 8
+    },
+    {
+     "year": 2021,
+     "twh": 325.82,
+     "peak_gw": 55.82,
+     "hours": 8760,
+     "ba_hours_removed": 21
+    },
+    {
+     "year": 2022,
+     "twh": 332.59,
+     "peak_gw": 57.16,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2023,
+     "twh": 325.78,
+     "peak_gw": 57.18,
+     "hours": 8760,
+     "ba_hours_removed": 3
+    },
+    {
+     "year": 2024,
+     "twh": 336.01,
+     "peak_gw": 59.3,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2025,
+     "twh": 337.92,
+     "peak_gw": 58.78,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2026,
+     "twh": 320.97,
+     "peak_gw": 60.32,
+     "hours": 8169,
+     "ba_hours_removed": 0
+    }
+   ]
+  },
+  "Southwest": {
+   "label": "Southwest (Arizona, New Mexico, El Paso)",
+   "states": [
+    "AZ",
+    "NM",
+    "TX"
+   ],
+   "evidence_level": "thin",
+   "evidence_note": "Utility plans and 4 named projects.",
+   "official": [
+    {
+     "name": "APS 2026 IRP peak",
+     "kind": "UTILITY",
+     "metric": "peak (APS only)",
+     "points": {
+      "2026": 9.2,
+      "2041": 14.5
+     },
+     "unit": "GW",
+     "source": {
+      "url": "https://utilitydive.com/news/aps-sales-double-by-2041-proposes-extending-coal-use-to-2038/873648",
+      "publisher": "Utility Dive",
+      "published": "2026-11-04",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "pipelines": [
+    {
+     "name": "APS requested capacity by 2031",
+     "gw": 8.0,
+     "date": "2026-10-26",
+     "note": "About 4.5 GW for data centers and 3.5 GW for other large industrial users.",
+     "source": {
+      "url": "https://www.kjzz.org/text/business/2026-10-26/arizona-utilities-scramble-to-keep-up-as-data-center-boom-drives-rapid-expansion-of-the-power-grid",
+      "publisher": "KJZZ",
+      "published": "2026-10-26",
+      "source_type": "secondary"
+     }
+    },
+    {
+     "name": "SRP data center customers being built for",
+     "gw": 2.0,
+     "date": "2026-10-26",
+     "note": "10 customers.",
+     "source": {
+      "url": "https://www.kjzz.org/text/business/2026-10-26/arizona-utilities-scramble-to-keep-up-as-data-center-boom-drives-rapid-expansion-of-the-power-grid",
+      "publisher": "KJZZ",
+      "published": "2026-10-26",
+      "source_type": "secondary"
+     }
+    }
+   ],
+   "balancing_authorities": [
+    "AZPS",
+    "EPE",
+    "PNM",
+    "SRP",
+    "TEPC",
+    "WALC"
+   ],
+   "eia930": [
+    {
+     "year": 2015,
+     "twh": 56.5,
+     "peak_gw": 22.52,
+     "hours": 4408,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2016,
+     "twh": 106.63,
+     "peak_gw": 23.07,
+     "hours": 8784,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2017,
+     "twh": 106.86,
+     "peak_gw": 24.06,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2018,
+     "twh": 102.27,
+     "peak_gw": 24.28,
+     "hours": 8760,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2019,
+     "twh": 104.48,
+     "peak_gw": 23.82,
+     "hours": 8760,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2020,
+     "twh": 109.27,
+     "peak_gw": 25.39,
+     "hours": 8784,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2021,
+     "twh": 107.24,
+     "peak_gw": 25.6,
+     "hours": 8760,
+     "ba_hours_removed": 2
+    },
+    {
+     "year": 2022,
+     "twh": 110.51,
+     "peak_gw": 24.21,
+     "hours": 8760,
+     "ba_hours_removed": 0
+    },
+    {
+     "year": 2023,
+     "twh": 113.73,
+     "peak_gw": 26.45,
+     "hours": 8760,
+     "ba_hours_removed": 2
+    },
+    {
+     "year": 2024,
+     "twh": 118.59,
+     "peak_gw": 25.47,
+     "hours": 8784,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2025,
+     "twh": 122.52,
+     "peak_gw": 27.33,
+     "hours": 8760,
+     "ba_hours_removed": 1
+    },
+    {
+     "year": 2026,
+     "twh": 117.75,
+     "peak_gw": 27.42,
+     "hours": 8168,
+     "ba_hours_removed": 0
+    }
+   ]
+  }
+ },
+ "projects": [
+  {
+   "project_id": "PJM-LL-0001",
+   "name": "Meta Prometheus",
+   "developer": "Meta",
+   "city": "New Albany, OH",
+   "county": "Licking County",
+   "state": "OH",
+   "lat": 40.08,
+   "lon": -82.78,
+   "iso": "PJM",
+   "utility": "AEP Ohio area; on-site gas plants (Socrates North/South)",
+   "sector": "ai_data_center",
+   "announced_mw": 1022,
+   "mw_definition": "IT power at projected build-out (Epoch AI estimate)",
+   "behind_the_meter": "partial (on-site gas plants; grid share not disclosed)",
+   "expected_energization": null,
+   "phase_dates_note": "first phase date = date the operating MW was observed, not its energization date",
+   "stage": 7,
+   "stage_date": "2026-11-30",
+   "operational_mw": 676,
+   "phases": [
+    {
+     "date": "2026-11-30",
+     "it_mw": 676
+    },
+    {
+     "date": "2027-01-15",
+     "it_mw": 64
+    },
+    {
+     "date": "2027-04-15",
+     "it_mw": 64
+    },
+    {
+     "date": "2027-07-14",
+     "it_mw": 64
+    },
+    {
+     "date": "2028-07-01",
+     "it_mw": 154
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "676 MW IT operational (Nov 30, 2026); 1,022 MW projected by Jul 2028; on-site gas plants Socrates South/North",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/meta-prometheus",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-11-30",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "PJM-LL-0002",
+   "name": "Google Columbus",
+   "developer": "Google",
+   "city": "Columbus, OH",
+   "county": "Franklin County",
+   "state": "OH",
+   "lat": 39.9,
+   "lon": -83.1,
+   "iso": "PJM",
+   "utility": "AEP",
+   "sector": "ai_data_center",
+   "announced_mw": 386,
+   "mw_definition": "IT power at projected build-out (Epoch AI estimate)",
+   "expected_energization": null,
+   "phase_dates_note": "first phase date = date the operating MW was observed, not its energization date",
+   "stage": 7,
+   "stage_date": "2026-08-05",
+   "operational_mw": 303,
+   "phases": [
+    {
+     "date": "2026-08-05",
+     "it_mw": 303
+    },
+    {
+     "date": "2027-07-01",
+     "it_mw": 83
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "303 MW IT (Aug 5, 2026); Building 5 to 386 MW by Jul 2027; AEP 138 kV line adds 100 MW",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/google-columbus",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-09-03",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "PJM-LL-0003",
+   "name": "Google New Albany",
+   "developer": "Google",
+   "city": "New Albany, OH",
+   "county": "Licking County",
+   "state": "OH",
+   "lat": 40.1,
+   "lon": -82.74,
+   "iso": "PJM",
+   "utility": null,
+   "sector": "ai_data_center",
+   "announced_mw": 333,
+   "mw_definition": "IT power (Epoch AI estimate)",
+   "expected_energization": "2025-10-14",
+   "stage": 8,
+   "stage_date": "2026-05-18",
+   "operational_mw": 333,
+   "in_base_year_demand": true,
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "333 MW IT operational since Oct 2025",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/google-new-albany",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-09-17",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no"
+  },
+  {
+   "project_id": "PJM-LL-0004",
+   "name": "Google Fort Wayne",
+   "developer": "Google",
+   "city": "Fort Wayne, IN",
+   "county": "Allen County",
+   "state": "IN",
+   "lat": 41.02,
+   "lon": -85.17,
+   "iso": "PJM",
+   "utility": "Indiana Michigan Power (AEP), PJM",
+   "sector": "ai_data_center",
+   "announced_mw": 863,
+   "mw_definition": "IT power at projected build-out (Epoch AI estimate; about 1 GW facility)",
+   "expected_energization": "2026-12-01",
+   "stage": 7,
+   "stage_date": "2026-12-01",
+   "operational_mw": 173,
+   "phases": [
+    {
+     "date": "2026-12-01",
+     "it_mw": 173
+    },
+    {
+     "date": "2027-03-31",
+     "it_mw": 172
+    },
+    {
+     "date": "2027-08-28",
+     "it_mw": 173
+    },
+    {
+     "date": "2028-01-25",
+     "it_mw": 172
+    },
+    {
+     "date": "2028-06-23",
+     "it_mw": 173
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "173 MW IT (Dec 2026), rising to 863 MW IT by Jun 2028 (about 1 GW facility)",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/google-fort-wayne",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-12-01",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "PJM-LL-0005",
+   "name": "Talen-Amazon Susquehanna supply",
+   "developer": "Talen Energy",
+   "tenant": "Amazon Web Services",
+   "city": "Salem Township, PA",
+   "county": "Luzerne County",
+   "state": "PA",
+   "lat": 41.09,
+   "lon": -76.15,
+   "iso": "PJM",
+   "utility": "PPL / PJM (front of the meter)",
+   "sector": "data_center",
+   "announced_mw": 1920,
+   "mw_definition": "power contracted under a PPA for AWS data centers in Pennsylvania (supply contract, not one site's metered load)",
+   "expected_energization": "2026-05-31",
+   "stage": 5,
+   "stage_date": "2025-06-11",
+   "operational_mw": 300,
+   "phase_dates_note": "300 MW co-location moves to front of the meter 'next spring' (spring 2026) per Talen; 2029 and 2032 are contract ramp years",
+   "phases": [
+    {
+     "date": "2026-06-30",
+     "it_mw": 300
+    },
+    {
+     "date": "2029-12-31",
+     "it_mw": 900
+    },
+    {
+     "date": "2032-12-31",
+     "it_mw": 720
+    }
+   ],
+   "utility_agreement": "1,920 MW PPA through 2042; 840-1,200 MW in 2029, 1,680-1,920 MW in 2032",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "1,920 MW PPA; 840-1,200 MW in 2029 rising to 1,680-1,920 MW in 2032; 300 MW co-location moves to front of the meter",
+     "url": "https://www.utilitydive.com/news/talen-amazon-aws-susquehanna-nuclear-data-center-t/750440/",
+     "publisher": "Utility Dive",
+     "published": "2025-06-11",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "PJM-LL-0006",
+   "name": "Homer City Energy Campus",
+   "developer": "Homer City Redevelopment",
+   "city": "Homer City, PA",
+   "county": "Indiana County",
+   "state": "PA",
+   "lat": 40.51,
+   "lon": -79.2,
+   "iso": "PJM",
+   "utility": "on-site 4.5 GW gas plant; 700-800 MW exported to PJM",
+   "sector": "ai_data_center",
+   "announced_mw": 3700,
+   "mw_definition": "data center load served by the on-site gas plant (facility power)",
+   "behind_the_meter": "yes (on-site gas plant)",
+   "expected_energization": "2028-03-31",
+   "expected_full_operation": "2029-12-31",
+   "stage": 6,
+   "stage_date": "2026-03-31",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "4.5 GW gas plant, about 3,700 MW for data centers; first power early 2028, construction finished by 2029; steel going up",
+     "url": "https://www.axios.com/local/pittsburgh/2026/03/31/homer-city-power-plant-grid-data-centers-pennsylvania",
+     "publisher": "Axios Pittsburgh",
+     "published": "2026-03-31",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "PJM-LL-0007",
+   "name": "Intel Ohio One fabs",
+   "developer": "Intel",
+   "city": "New Albany, OH",
+   "county": "Licking County",
+   "state": "OH",
+   "lat": 40.06,
+   "lon": -82.7,
+   "iso": "PJM",
+   "utility": "AEP Ohio",
+   "sector": "semiconductor",
+   "announced_mw": null,
+   "mw_definition": "not disclosed",
+   "expected_energization": "2030-12-31",
+   "stage": 9,
+   "stage_date": "2025-02-28",
+   "original_expected_operation": "2025-12-31",
+   "confidence": "high",
+   "evidence": [
+    {
+     "claim": "Fabs delayed to 2030 and 2031 (previously end of 2026)",
+     "url": "https://www.constructiondive.com/news/intel-delays-new-albany-ohio-chip-manufacturing-project-again-2030-2031/741384/",
+     "publisher": "Construction Dive",
+     "published": "2025-03-04",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "MISO-LL-0001",
+   "name": "Meta Hyperion",
+   "developer": "Meta",
+   "city": "Holly Ridge, LA",
+   "county": "Richland Parish",
+   "state": "LA",
+   "lat": 32.48,
+   "lon": -91.68,
+   "iso": "MISO",
+   "utility": "Entergy Louisiana (new gas plants approved by LPSC)",
+   "sector": "ai_data_center",
+   "announced_mw": 2064,
+   "mw_definition": "IT power projected for end of 2029 (Epoch AI estimate)",
+   "expected_energization": "2028-12-31",
+   "stage": 6,
+   "stage_date": "2026-11-27",
+   "phases": [
+    {
+     "date": "2028-12-31",
+     "it_mw": 1117
+    },
+    {
+     "date": "2029-12-31",
+     "it_mw": 947
+    }
+   ],
+   "utility_agreement": "LPSC approved Entergy generation for Meta (Aug 2025)",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "Under construction; 1,117 MW IT by end-2028, 2,064 MW by end-2029; Entergy gas plants 1,508 MW by 2028",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/meta-hyperion",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-11-27",
+     "source_type": "secondary"
+    },
+    {
+     "claim": "Louisiana regulators approved Entergy infrastructure for the Meta data center",
+     "url": "https://www.spglobal.com/energy/en/news-research/latest-news/natural-gas/082025-louisiana-regulators-approve-new-entergy-infrastructure-for-10-bil-meta-data-center",
+     "publisher": "S&P Global",
+     "published": "2025-08-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "MISO-LL-0002",
+   "name": "Amazon-Anthropic New Carlisle",
+   "developer": "Amazon",
+   "tenant": "Anthropic",
+   "city": "New Carlisle, IN",
+   "county": "St. Joseph County",
+   "state": "IN",
+   "lat": 41.7,
+   "lon": -86.51,
+   "iso": "MISO",
+   "utility": "NIPSCO (special contract via NIPSCO GenCo)",
+   "sector": "ai_data_center",
+   "announced_mw": 1925,
+   "mw_definition": "IT power projected by Mar 2028 (Epoch AI estimate from air permit)",
+   "expected_energization": "2025-06-23",
+   "stage": 7,
+   "stage_date": "2026-10-19",
+   "operational_mw": 1037,
+   "phases": [
+    {
+     "date": "2025-06-23",
+     "it_mw": 398
+    },
+    {
+     "date": "2025-12-23",
+     "it_mw": 228
+    },
+    {
+     "date": "2026-03-23",
+     "it_mw": 284
+    },
+    {
+     "date": "2026-10-19",
+     "it_mw": 127
+    },
+    {
+     "date": "2028-03-17",
+     "it_mw": 888
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "1,037 MW IT (Oct 19, 2026); 1,925 MW IT by Mar 2028",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-10-19",
+     "source_type": "secondary"
+    },
+    {
+     "claim": "NIPSCO special contract for Amazon data centers",
+     "url": "https://www.utilitydive.com/news/nisource-nipsco-amazon-data-centers-indiana/806396/",
+     "publisher": "Utility Dive",
+     "published": "2025-11-24",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "MISO-LL-0003",
+   "name": "Microsoft Fairwater Wisconsin",
+   "developer": "Microsoft",
+   "city": "Mount Pleasant, WI",
+   "county": "Racine County",
+   "state": "WI",
+   "lat": 42.7,
+   "lon": -87.93,
+   "iso": "MISO",
+   "utility": "We Energies",
+   "sector": "ai_data_center",
+   "announced_mw": 2347,
+   "mw_definition": "IT power projected by Mar 2030 (Epoch AI estimate)",
+   "expected_energization": "2026-04-30",
+   "stage": 7,
+   "stage_date": "2026-10-31",
+   "operational_mw": 369,
+   "phases": [
+    {
+     "date": "2026-04-30",
+     "it_mw": 369
+    },
+    {
+     "date": "2028-09-30",
+     "it_mw": 368
+    },
+    {
+     "date": "2029-02-28",
+     "it_mw": 920
+    },
+    {
+     "date": "2030-03-31",
+     "it_mw": 690
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "Building 1 operational Apr 2026 (369 MW IT); 737 MW by Sep 2028; 1,657 MW Feb 2029; 2,347 MW Mar 2030",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/microsoft-fairwater-wisconsin",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-07-25",
+     "source_type": "secondary"
+    },
+    {
+     "claim": "Microsoft completes construction of first Mount Pleasant datacenter",
+     "url": "https://news.microsoft.com/source/2026/06/23/microsoft-completes-construction-on-first-datacenter-facility-in-mount-pleasant-wisconsin/",
+     "publisher": "Microsoft",
+     "published": "2026-06-23",
+     "source_type": "primary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "MISO-LL-0004",
+   "name": "Stargate Port Washington (Lighthouse)",
+   "developer": "Vantage Data Centers",
+   "tenant": "OpenAI / Oracle",
+   "city": "Port Washington, WI",
+   "county": "Ozaukee County",
+   "state": "WI",
+   "lat": 43.39,
+   "lon": -87.88,
+   "iso": "MISO",
+   "utility": "We Energies (grid)",
+   "sector": "ai_data_center",
+   "announced_mw": 1300,
+   "mw_definition": "total facility power",
+   "expected_energization": "2028-12-31",
+   "stage": 6,
+   "stage_date": "2026-04-17",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "1.3 GW facility, grid-powered; broke ground, foundations visible; expected Q4 2028",
+     "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand",
+     "publisher": "Epoch AI",
+     "published": "2026-04-17",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "MISO-LL-0005",
+   "name": "Stargate Saline Township (The Barn)",
+   "developer": "Related Digital",
+   "tenant": "OpenAI / Oracle",
+   "city": "Saline Township, MI",
+   "county": "Washtenaw County",
+   "state": "MI",
+   "lat": 42.17,
+   "lon": -83.83,
+   "iso": "MISO",
+   "utility": "DTE Energy",
+   "sector": "ai_data_center",
+   "announced_mw": 1400,
+   "mw_definition": "total facility power under DTE contracts",
+   "expected_energization": "2028-12-31",
+   "stage": 6,
+   "stage_date": "2026-04-17",
+   "utility_agreement": "MPSC approved DTE contracts (Dec 18, 2025)",
+   "confidence": "high",
+   "evidence": [
+    {
+     "claim": "MPSC approves DTE Electric energy contracts for data center",
+     "url": "https://www.michigan.gov/mpsc/commission/news-releases/2025/12/18/mpsc-approves-dte-electric-energy-contracts-for-data-center",
+     "publisher": "Michigan PSC",
+     "published": "2025-12-18",
+     "source_type": "primary"
+    },
+    {
+     "claim": "1.4 GW, DTE grid; foundation work underway; expected Q4 2028",
+     "url": "https://epoch.ai/publications/openai-stargate-where-the-us-sites-stand",
+     "publisher": "Epoch AI",
+     "published": "2026-04-17",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "SPP-LL-0001",
+   "name": "Google Pryor",
+   "developer": "Google",
+   "city": "Pryor, OK",
+   "county": "Mayes County",
+   "state": "OK",
+   "lat": 36.25,
+   "lon": -95.3,
+   "iso": "SPP",
+   "utility": "GRDA (SPP)",
+   "iso_verified": false,
+   "sector": "ai_data_center",
+   "announced_mw": 368,
+   "mw_definition": "IT power (Epoch AI estimate)",
+   "expected_energization": "2024-07-19",
+   "stage": 8,
+   "stage_date": "2026-09-06",
+   "operational_mw": 368,
+   "phases": [
+    {
+     "date": "2024-07-19",
+     "it_mw": 53
+    },
+    {
+     "date": "2026-09-06",
+     "it_mw": 315
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "Building 2 operational Sep 2026: 368 MW IT",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/google-pryor-north",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-09-03",
+     "source_type": "secondary"
+    }
+   ],
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "SE-LL-0001",
+   "name": "Colossus 2",
+   "developer": "xAI / SpaceX",
+   "city": "Memphis, TN",
+   "county": "Shelby County",
+   "state": "TN",
+   "lat": 34.99,
+   "lon": -89.93,
+   "iso": "Southeast",
+   "utility": "TVA (500 kV connection) plus on-site gas turbines in Southaven, MS",
+   "sector": "ai_data_center",
+   "announced_mw": 1776,
+   "mw_definition": "IT power projected by Mar 2027 (Epoch AI estimate)",
+   "behind_the_meter": "partial (on-site gas turbines plus TVA grid)",
+   "expected_energization": "2025-10-19",
+   "stage": 7,
+   "stage_date": "2026-10-28",
+   "operational_mw": 1246,
+   "phases": [
+    {
+     "date": "2025-10-19",
+     "it_mw": 239
+    },
+    {
+     "date": "2026-04-06",
+     "it_mw": 251
+    },
+    {
+     "date": "2026-06-15",
+     "it_mw": 456
+    },
+    {
+     "date": "2026-09-16",
+     "it_mw": 173
+    },
+    {
+     "date": "2026-10-28",
+     "it_mw": 127
+    },
+    {
+     "date": "2027-02-05",
+     "it_mw": 265
+    },
+    {
+     "date": "2027-03-05",
+     "it_mw": 265
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "1,246 MW IT (Oct 28, 2026); 1,776 MW by Mar 2027; on-site turbines and TVA",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/colossus-2",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-11-27",
+     "source_type": "secondary"
+    },
+    {
+     "claim": "Colossus 2 connects to TVA grid",
+     "url": "https://www.wsmv.com/2026/11/30/elon-musks-mega-data-center-west-tennessee-connects-tva-power-grid/",
+     "publisher": "WSMV",
+     "published": "2026-11-30",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "SE-LL-0002",
+   "name": "Microsoft Fairwater Atlanta",
+   "developer": "Microsoft",
+   "city": "Fayetteville, GA",
+   "county": "Fayette County",
+   "state": "GA",
+   "lat": 33.45,
+   "lon": -84.47,
+   "iso": "Southeast",
+   "utility": "Georgia Power area (not stated)",
+   "sector": "ai_data_center",
+   "announced_mw": 636,
+   "mw_definition": "IT power (Epoch AI estimate)",
+   "expected_energization": "2025-10-14",
+   "stage": 8,
+   "stage_date": "2026-06-14",
+   "operational_mw": 636,
+   "phases": [
+    {
+     "date": "2025-10-14",
+     "it_mw": 321
+    },
+    {
+     "date": "2026-06-14",
+     "it_mw": 315
+    }
+   ],
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "Buildings 1-4 operational, 636 MW IT (Jun 2026)",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/microsoft-fairwater-atlanta",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-07-17",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "SW-LL-0001",
+   "name": "Stargate New Mexico (Project Jupiter)",
+   "developer": "STACK Infrastructure",
+   "tenant": "OpenAI / Oracle",
+   "city": "Santa Teresa, NM",
+   "county": "Dona Ana County",
+   "state": "NM",
+   "lat": 31.86,
+   "lon": -106.68,
+   "iso": "Southwest",
+   "utility": "on-site fuel cells / gas microgrids (no grid utility named)",
+   "sector": "ai_data_center",
+   "announced_mw": 1750,
+   "mw_definition": "IT power projected for Q4 2028 (Epoch AI estimate)",
+   "behind_the_meter": "yes (on-site generation)",
+   "expected_energization": "2028-12-31",
+   "stage": 6,
+   "stage_date": "2026-07-31",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "Under construction; 1,750 MW IT projected Q4 2028; up to 2.45 GW Bloom fuel cells on site",
+     "url": "https://epoch.ai/data/ai-data-centers/directory/openai-stargate-new-mexico",
+     "publisher": "Epoch AI Frontier Data Centers directory (CC BY 4.0; satellite-based estimates)",
+     "published": "2026-07-31",
+     "source_type": "secondary"
+    },
+    {
+     "claim": "Oracle overhauled Project Jupiter's power plan",
+     "url": "https://www.oracle.com/news/announcement/blog/weve-overhauled-project-jupiters-power-plan-2026-07-01/",
+     "publisher": "Oracle",
+     "published": "2026-07-01",
+     "source_type": "primary"
+    }
+   ],
+   "iso_verified": true,
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "SW-LL-0002",
+   "name": "TSMC Arizona (phase one)",
+   "developer": "TSMC",
+   "city": "Phoenix, AZ",
+   "county": "Maricopa County",
+   "state": "AZ",
+   "lat": 33.75,
+   "lon": -112.13,
+   "iso": "Southwest",
+   "utility": "APS",
+   "sector": "semiconductor",
+   "announced_mw": 200,
+   "mw_definition": "phase-one load",
+   "expected_energization": null,
+   "stage": 8,
+   "stage_date": "2026-11-20",
+   "operational_mw": 200,
+   "in_base_year_demand": true,
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "APS: TSMC ramps from 200 MW in phase one to about 1,000 MW at full expansion",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no"
+  },
+  {
+   "project_id": "SW-LL-0003",
+   "name": "TSMC Arizona (expansion)",
+   "developer": "TSMC",
+   "city": "Phoenix, AZ",
+   "county": "Maricopa County",
+   "state": "AZ",
+   "lat": 33.76,
+   "lon": -112.12,
+   "iso": "Southwest",
+   "utility": "APS (contract pending at Arizona Corporation Commission)",
+   "sector": "semiconductor",
+   "announced_mw": 1700,
+   "mw_definition": "full build-out demand in APS's ACC application (about 1.9 GW) minus 200 MW phase one; EEI lists about 1,000 MW total",
+   "stage": 3,
+   "stage_date": "2026-11-11",
+   "confidence": "low",
+   "evidence": [
+    {
+     "claim": "APS application to the ACC: TSMC could reach about 1.9 GW at full build-out",
+     "url": "https://www.kjzz.org/business/2026-11-11/document-shows-tsmc-could-use-as-much-energy-as-300-000-homes",
+     "publisher": "KJZZ",
+     "published": "2026-11-11",
+     "source_type": "secondary"
+    },
+    {
+     "claim": "EEI lists about 1,000 MW at full expansion (conflicting figure)",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false,
+   "related_project": "SW-LL-0002",
+   "related_note": "Same TSMC campus, split so the operating phase is not added to 2026 demand twice."
+  },
+  {
+   "project_id": "SW-LL-0004",
+   "name": "Beale Infrastructure Tucson",
+   "developer": "Beale Infrastructure",
+   "city": "Tucson, AZ",
+   "county": "Pima County",
+   "state": "AZ",
+   "lat": 32.2,
+   "lon": -110.95,
+   "iso": "Southwest",
+   "utility": "Tucson Electric Power",
+   "sector": "data_center",
+   "announced_mw": 300,
+   "mw_definition": "load growth under TEP's first data center agreement",
+   "stage": 5,
+   "stage_date": "2026-11-20",
+   "confidence": "low",
+   "evidence": [
+    {
+     "claim": "TEP: 300 MW of load growth under its first data center agreement",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "NW-LL-0001",
+   "name": "Crusoe / Tallgrass Cheyenne (Project Jade)",
+   "developer": "Crusoe and Tallgrass",
+   "city": "Cheyenne, WY",
+   "county": "Laramie County",
+   "state": "WY",
+   "lat": 41.1,
+   "lon": -104.8,
+   "iso": "Northwest & Mountain West",
+   "utility": "planned on-site gas generation",
+   "sector": "ai_data_center",
+   "announced_mw": 1800,
+   "mw_definition": "campus power (initial phase; later reports cite 2.7 GW)",
+   "behind_the_meter": "yes (planned on-site gas)",
+   "stage": 9,
+   "stage_date": "2026-06-10",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "claim": "Crusoe paused development of the 1.8 GW Cheyenne campus at its customer's request",
+     "url": "https://www.datacenterdynamics.com/en/news/crusoe-pauses-work-on-18gw-cheyenne-wyoming-data-center-at-the-request-of-our-customer/",
+     "publisher": "DatacenterDynamics",
+     "published": "2026-06-10",
+     "source_type": "secondary"
+    },
+    {
+     "claim": "Partner pulling out doesn't slow 2.7 GW Project Jade (developer claim)",
+     "url": "https://cowboystatedaily.com/2026/06/11/partner-pulling-out-doesnt-slow-huge-2-7gw-cheyenne-project-jade-data-center/",
+     "publisher": "Cowboy State Daily",
+     "published": "2026-06-11",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "NW-LL-0002",
+   "name": "Tract Storey County campus",
+   "developer": "Tract",
+   "city": "Storey County, NV",
+   "county": "Storey County",
+   "state": "NV",
+   "lat": 39.51,
+   "lon": -119.42,
+   "iso": "Northwest & Mountain West",
+   "utility": "NV Energy",
+   "sector": "data_center",
+   "announced_mw": 1200,
+   "mw_definition": "campus power as listed by EEI",
+   "stage": 2,
+   "stage_date": "2026-11-20",
+   "confidence": "low",
+   "stage_note": "stage not stated in source; conservative default",
+   "evidence": [
+    {
+     "claim": "NV Energy: Tract, Storey County, 1.2 GW",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "NW-LL-0003",
+   "name": "Vantage Storey County campus",
+   "developer": "Vantage Data Centers",
+   "city": "Storey County, NV",
+   "county": "Storey County",
+   "state": "NV",
+   "lat": 39.55,
+   "lon": -119.48,
+   "iso": "Northwest & Mountain West",
+   "utility": "NV Energy",
+   "sector": "data_center",
+   "announced_mw": 224,
+   "mw_definition": "campus power as listed by EEI",
+   "stage": 2,
+   "stage_date": "2026-11-20",
+   "confidence": "low",
+   "stage_note": "stage not stated in source; conservative default",
+   "evidence": [
+    {
+     "claim": "NV Energy: Vantage Data Centers, Storey County, 224 MW",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "NW-LL-0004",
+   "name": "Novva West Jordan expansion",
+   "developer": "Novva",
+   "city": "West Jordan, UT",
+   "county": "Salt Lake County",
+   "state": "UT",
+   "lat": 40.61,
+   "lon": -111.97,
+   "iso": "Northwest & Mountain West",
+   "utility": "Rocky Mountain Power",
+   "sector": "data_center",
+   "announced_mw": 175,
+   "mw_definition": "total campus power after expansion",
+   "stage": 2,
+   "stage_date": "2026-11-20",
+   "confidence": "low",
+   "stage_note": "stage not stated in source; conservative default",
+   "evidence": [
+    {
+     "claim": "Rocky Mountain Power: Novva expansion to 175 MW total",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "CA-LL-0001",
+   "name": "Prologis San Jose campus",
+   "developer": "Prologis",
+   "city": "San Jose, CA",
+   "county": "Santa Clara County",
+   "state": "CA",
+   "lat": 37.37,
+   "lon": -121.92,
+   "iso": "California",
+   "utility": "PG&E",
+   "sector": "data_center",
+   "announced_mw": 400,
+   "mw_definition": "planned campus power (plus 100 MW advanced manufacturing, not counted)",
+   "stage": 2,
+   "stage_date": "2026-11-20",
+   "confidence": "low",
+   "stage_note": "listed as planned",
+   "evidence": [
+    {
+     "claim": "PG&E: Prologis San Jose 400 MW campus plus 100 MW advanced manufacturing, planned",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "CA-LL-0002",
+   "name": "Microsoft San Jose",
+   "developer": "Microsoft",
+   "city": "San Jose, CA",
+   "county": "Santa Clara County",
+   "state": "CA",
+   "lat": 37.4,
+   "lon": -121.95,
+   "iso": "California",
+   "utility": "PG&E (with on-site gas generators)",
+   "sector": "data_center",
+   "announced_mw": 77,
+   "mw_definition": "load as listed by EEI",
+   "behind_the_meter": "partial (on-site gas generators)",
+   "stage": 2,
+   "stage_date": "2026-11-20",
+   "confidence": "low",
+   "stage_note": "stage not stated in source; conservative default",
+   "evidence": [
+    {
+     "claim": "PG&E: Microsoft San Jose 77 MW with on-site gas generators",
+     "url": "https://www.eei.org/-/media/Project/EEI/Documents/Issues%20and%20Policy/List%20of%20Large%20Customer%20Projects%20and%20Tariffs",
+     "publisher": "Edison Electric Institute",
+     "published": "2026-11-20",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "in_base_year_demand": false
+  },
+  {
+   "project_id": "NY-LL-0001",
+   "name": "Micron Clay megafab",
+   "developer": "Micron",
+   "city": "Clay, NY",
+   "county": "Onondaga County",
+   "state": "NY",
+   "lat": 43.19,
+   "lon": -76.17,
+   "iso": "NYISO",
+   "utility": "National Grid / 345 kV line (per EEI)",
+   "sector": "semiconductor",
+   "announced_mw": null,
+   "mw_definition": "not disclosed",
+   "stage": 6,
+   "stage_date": "2026-07-09",
+   "confidence": "high",
+   "evidence": [
+    {
+     "claim": "Foundation work began July 9, 2026 on the first fab",
+     "url": "https://www.enr.com/articles/63307-foundation-work-begins-on-microns-100b-new-york-semiconductor-megafab",
+     "publisher": "ENR",
+     "published": "2026-07-13",
+     "source_type": "secondary"
+    }
+   ],
+   "iso_verified": true,
+   "behind_the_meter": "no",
+   "in_base_year_demand": false
+  }
+ ]
+}

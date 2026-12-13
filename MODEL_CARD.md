@@ -38,6 +38,14 @@
 | Method | Weighted similarity of name (RapidFuzz token-set), developer, distance (haversine, 0 at 25 km) or city, and MW ratio. Pairs that share developer and town but carry different distinctive name tokens (tenant or site names) are capped below the merge threshold and sent to manual review. |
 | Evaluation | 21 hand-labelled announcements of 15 projects: pairwise precision 86%, recall 100%. **In-sample** (rules tuned on the same examples). Known error: a 2 GW campus announcement merged with its 1.4 GW first phase. |
 
+## 3b. Nationwide named-project model (all US regions)
+
+- **What it does:** runs every named project in the country (46) through the same stage model as ERCOT in one correlated Monte Carlo (1,500 draws), and reports grid MW bands per region and nationally.
+- **What it is not:** a regional forecast. Outside ERCOT it covers only projects with a public source, so it is a floor. Operator forecasts are shown next to it, never added to it.
+- **Assumptions:** identical stage probabilities, PUE, utilisation and correlation in every region. These come from ERCOT judgement and are **not validated** anywhere, least of all outside Texas.
+- **Inputs outside ERCOT** often come from Epoch AI satellite-based IT-power estimates (secondary). MW definitions are kept per project.
+- **Duplicate check:** the ERCOT entity-resolution rules run across the whole country; projects more than 100 km apart are never treated as duplicates. Two deliberate phase splits (IREN Sweetwater 1/2, TSMC Arizona phase one/expansion) are recorded with `related_project`.
+
 ## 4. Existing global models (unchanged)
 
 Global demand and mix forecasts and the EIA-860M generator realization model (Brier 0.144 vs 0.183 status-only, AUC 0.87 on 2020-2021 vintages) are documented on the in-app "Global methods & validation" page and in `data/processed/validation.json`.

@@ -554,14 +554,14 @@ P.methodology = async () => {
 
 /* ------------------------------------------------------------ router */
 async function route() {
-  const [name, qs] = (location.hash.replace(/^#\//, '') || 'll').split('?');
+  const [name, qs] = (location.hash.replace(/^#\//, '') || 'll_us').split('?');
   const q = Object.fromEntries(new URLSearchParams(qs || ''));
   charts.forEach(c => c.dispose()); charts = [];
   document.querySelectorAll('.side a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === name));
   $('.side').classList.remove('open');
   document.body.classList.toggle('llmode', name.startsWith('ll'));
   main.innerHTML = '<div class="loading">Loading…</div>';
-  try { await (P[name] || P.ll)(q); } catch (e) { main.innerHTML = `<h1>Something went wrong</h1><p class="err">${esc(e.message)}</p>${LIVE ? '' : '<p>Is the server running? Start it with <span class="mono">./run.sh</span></p>'}`; console.error(e); }
+  try { await (P[name] || P.ll_us)(q); } catch (e) { main.innerHTML = `<h1>Something went wrong</h1><p class="err">${esc(e.message)}</p>${LIVE ? '' : '<p>Is the server running? Start it with <span class="mono">./run.sh</span></p>'}`; console.error(e); }
   main.focus({ preventScroll: true }); scrollTo(0, 0);
 }
 (async function init() {

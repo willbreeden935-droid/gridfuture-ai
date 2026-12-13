@@ -6,7 +6,7 @@ import sys
 import threading
 import time
 
-from fastapi import Body, FastAPI, Request
+from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -189,11 +189,12 @@ def _warm():
         _safe(S.overview, "current_policies", "WORLD")
         _safe(S.simulate, "WORLD", {})
         LL.summary()
+        LL.national()
     except Exception:
         pass
 
 
-# --- v1: US large-load demand intelligence (ERCOT pilot) ---------------------------------------------
+# --- v1: US large-load demand intelligence (all US regions; ERCOT in depth) ---------------------------------------------
 @app.get("/api/v1/health")
 def v1_health(): return dict(status="ok", service="gridfuture", api_version="1", inventory_version=LL.load_inventory()["meta"]["version"])
 
@@ -228,10 +229,25 @@ def v1_validation(): return _safe(lambda: dict(validation=LL.validation(), sensi
 def v1_sources():
     inv = LL.load_inventory()
     urls = {}
-    for p in inv["projects"]:
+    for p in inv["projects"] + LL.load_us()["projects"]:
         for e in p["evidence"]:
             urls.setdefault(e["url"], dict(url=e["url"], publisher=e["publisher"], source_type=e["source_type"], used_by=[]))["used_by"].append(p["project_id"])
     return dict(project_sources=list(urls.values()), aggregate_sources=[v for v in inv["ercot_aggregates"].values() if isinstance(v, dict) and "url" in v])
+
+
+@app.get("/api/v1/national/summary")
+def v1_national(): return _safe(LL.national)
+
+@app.get("/api/v1/national/projects")
+def v1_national_projects(region: str | None = None, sector: str | None = None):
+    if region is not None and region not in LL.REGIONS:
+        raise HTTPException(404, "unknown region")
+    rows = LL.us_project_rows()
+    return [r for r in rows if (region is None or r["iso"] == region) and (sector is None or r["sector"] == sector)]
+
+
+@app.get("/geo/us_states.geojson")
+def geo_us(): return FileResponse(ROOT / "data" / "largeload" / "us_states.geojson", media_type="application/json")
 
 
 @app.get("/geo/texas_region.geojson")

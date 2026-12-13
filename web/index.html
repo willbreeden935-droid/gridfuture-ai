@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GridFuture AI - Large-load electricity demand intelligence</title>
-<meta name="description" content="See where electricity demand, prices and clean energy are heading in every country, with forecasts, what-if scenarios and openly stated methods.">
+<meta name="description" content="Track large new electricity users (data centers, chip fabs, industry) across every US grid region, with sources, utility forecasts and probability-weighted demand.">
 <meta name="theme-color" content="#14251f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="GridFuture">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="GridFuture AI">
-<meta property="og:description" content="Global electricity market intelligence: demand, prices and clean energy, country by country.">
+<meta property="og:description" content="US large-load electricity demand intelligence, region by region, with sources.">
 <meta property="og:image" content="https://gridfuture-ai.onrender.com/icon-512.png">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="app.css">
@@ -25,18 +25,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
   <nav class="side" aria-label="Main">
-    <a class="brand" href="#/ll"><img class="logo" src="icon.svg" alt="" width="30" height="30"><span>GridFuture<b>AI</b></span></a>
-    <div class="navgroup">US large-load intelligence &middot; ERCOT pilot</div>
-    <a href="#/ll" data-r="ll">1 &middot; Electricity intelligence dashboard</a>
+    <a class="brand" href="#/ll_us"><img class="logo" src="icon.svg" alt="" width="30" height="30"><span>GridFuture<b>AI</b></span></a>
+    <div class="navgroup">US large-load intelligence &middot; all regions</div>
+    <a href="#/ll_us" data-r="ll_us">1 &middot; Electricity intelligence dashboard</a>
     <a href="#/ll_map" data-r="ll_map">2 &middot; Large-load project map</a>
     <a href="#/ll_dc" data-r="ll_dc">3 &middot; Data center tracker</a>
     <a href="#/ll_ind" data-r="ll_ind">4 &middot; Industrial demand tracker</a>
-    <a href="#/ll_forecast" data-r="ll_forecast">5 &middot; Demand realization forecast</a>
-    <a href="#/ll_regional" data-r="ll_regional">6 &middot; Regional electricity demand</a>
-    <a href="#/ll_opps" data-r="ll_opps">7 &middot; Infrastructure opportunities</a>
-    <a href="#/ll_compare" data-r="ll_compare">8 &middot; Utility forecast comparison</a>
-    <a href="#/ll_alerts" data-r="ll_alerts">9 &middot; Intelligence alerts</a>
-    <a href="#/ll_methods" data-r="ll_methods">10 &middot; Research and methodology</a>
+    <a href="#/ll_region" data-r="ll_region">5 &middot; Regional electricity demand</a>
+    <a href="#/ll_methods" data-r="ll_methods">6 &middot; Research and methodology</a>
+    <div class="navgroup">ERCOT deep dive (Texas)</div>
+    <a href="#/ll" data-r="ll">ERCOT dashboard</a>
+    <a href="#/ll_forecast" data-r="ll_forecast">Demand realization forecast</a>
+    <a href="#/ll_compare" data-r="ll_compare">Utility forecast comparison</a>
+    <a href="#/ll_opps" data-r="ll_opps">Infrastructure opportunities</a>
+    <a href="#/ll_alerts" data-r="ll_alerts">Intelligence alerts</a>
+    <a href="#/ll_regional" data-r="ll_regional">ERCOT energy outlook</a>
     <div class="navgroup">Global research module</div>
     <a href="#/home" data-r="home">Global start page</a>
     <a href="#/overview" data-r="overview">Global overview</a>

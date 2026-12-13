@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-13 (later) — Nationwide coverage · branch `dev/nationwide`
+
+Added
+- All 11 lower-48 grid regions: ERCOT, PJM, MISO, SPP, Southeast, Florida, NYISO, ISO-NE, California, Northwest & Mountain West, Southwest.
+- `data/largeload/us_inventory.json`: per-region EIA-930 history, operator/utility forecasts, reported pipelines and evidence level; 26 sourced projects outside Texas (46 nationwide).
+- New pages: national dashboard (default page) and a region page with a selector. Project map, data-center and industrial trackers now cover the whole country with a Region filter.
+- API: `/api/v1/national/summary`, `/api/v1/national/projects?region=`, `/geo/us_states.geojson`.
+- Scripts: `scripts/eia930_regions.py`, `scripts/make_us.py`, `scripts/make_regions.py`.
+- 6 new tests (18 total).
+
+Changed
+- ERCOT pages grouped under "ERCOT deep dive (Texas)".
+- Duplicate detector: same company more than 100 km apart is never a duplicate.
+
+Fixed
+- EIA-930 regional history now drops single-hour data spikes; PJM's 2020 peak was shown as 224 GW and is now 145.4 GW.
+- Cache files were committed by mistake; removed and `.gitignore` added.
+
 ## 2026-12-13 — US large-load intelligence (ERCOT pilot) · branch `dev/large-load`
 
 Added

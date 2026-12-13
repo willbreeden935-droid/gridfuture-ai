@@ -1,4 +1,4 @@
-/* GridFuture AI - US large-load demand intelligence (ERCOT pilot).
+/* GridFuture AI - US large-load demand intelligence (all US regions; ERCOT in depth).
    Colour-blind-safe: Okabe-Ito palette, and every series also differs by line style, marker shape or pattern, with text labels. */
 const OI = { black: '#000000', orange: '#E69F00', sky: '#56B4E9', green: '#009E73', yellow: '#F0E442', blue: '#0072B2', verm: '#D55E00', purple: '#CC79A7', grey: '#7a7a7a' };
 const SECTOR = {
@@ -6,7 +6,7 @@ const SECTOR = {
   semiconductor: ['Semiconductor fab', 'triangle', OI.verm], battery_materials: ['Battery materials', 'pin', OI.orange], hydrogen: ['Hydrogen', 'roundRect', OI.green]
 };
 const INDUSTRIAL = ['semiconductor', 'battery_materials', 'hydrogen'];
-const LL = { s: null, rows: null };
+const LL = { s: null, rows: null, us: null, usRows: null };
 const llKind = k => badge(k);
 const src = (url, txt) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(txt || 'source')}</a>`;
 const mw = v => v === null || v === undefined ? '<span class="small">not disclosed</span>' : n(v, 0) + ' MW';
@@ -18,9 +18,113 @@ async function llData() {
   if (!LL.rows) LL.rows = await api('v1/large-load/projects');
   return LL;
 }
-function llHead(title, sub) {
-  return `<p class="eyebrow-dark">US large-load intelligence · ERCOT pilot · data as of ${esc(LL.s.as_of)}</p><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+async function usData() {
+  await llData();
+  if (!LL.us) LL.us = await api('v1/national/summary');
+  if (!LL.usRows) LL.usRows = await api('v1/national/projects');
+  return LL;
 }
+function llHead(title, sub, scope) {
+  const sc = scope || 'ERCOT deep dive (Texas)';
+  return `<p class="eyebrow-dark">US large-load intelligence · ${esc(sc)} · data as of ${esc(LL.s.as_of)}</p><h1>${title}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}`;
+}
+const EVID = { deep: ['●●●●', 'Deep'], moderate: ['●●●○', 'Moderate'], thin: ['●●○○', 'Thin'], 'very thin': ['●○○○', 'Very thin'] };
+const evidTag = lv => `<span class="evid ev-${lv.replace(' ', '')}" title="Evidence level: ${esc(lv)}"><span aria-hidden="true">${EVID[lv][0]}</span> ${EVID[lv][1]} evidence</span>`;
+async function usMap() {
+  if (!echarts.getMap('usa')) { const g = await (await fetch(LIVE ? 'sapi/us_states.geojson' : 'geo/us_states.geojson')).json(); echarts.registerMap('usa', g); }
+}
+const fmtPts = o => Object.entries(o.points).map(([y, v]) => `${y}: <b>${n(v, v < 20 ? 1 : 0)}</b>`).join(' · ') + ' ' + esc(o.unit);
+function fanChart(id, years, g, ann, unit) {
+  mk(id, {
+    legend: { top: 0, data: ['80% range', 'Probability-weighted (P50)', 'Announced (naive)'] }, grid: { left: 64, right: 150, top: 56, bottom: 40 }, tooltip: { trigger: 'axis', valueFormatter: v => n(v, 0) + ' ' + unit },
+    xAxis: ax(years.map(String)), yAxis: ay(unit + ' (grid peak)'),
+    series: [
+      { name: 'p10', type: 'line', stack: 'b', data: g.p10, symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false } },
+      { name: '80% range', type: 'line', stack: 'b', data: g.p90.map((v, i) => v - g.p10[i]), symbol: 'none', lineStyle: { opacity: 0 }, color: OI.sky, areaStyle: { color: OI.sky, opacity: .3 } },
+      lineSeries('Probability-weighted (P50)', g.p50, OI.blue, 'solid', 'circle'),
+      lineSeries('Announced (naive)', ann, OI.orange, 'dashed', 'triangle')]
+  });
+}
+
+/* ------------------------------------------------------------ 0. national dashboard */
+P.ll_us = async () => {
+  await usData();
+  const u = LL.us, yrs = u.years, i30 = yrs.indexOf(2030), t = u.total_named_grid_mw;
+  const withProj = u.regions.filter(r => r.named.n_projects > 0).length;
+  const pipes = u.regions.flatMap(r => r.pipelines.map(p => Object.assign({ region: r.id }, p)));
+  main.innerHTML = llHead('Electricity intelligence dashboard', 'Large new electricity users across the United States: what is announced, what utilities expect, and how much is likely to show up', 'All US regions') + `
+  ${what(`GridFuture covers all ${u.regions.length} US grid regions in the lower 48 states. For each one it shows observed demand (EIA), the grid operator's or utilities' own forecast, reported pipelines of large-load requests, and named projects with a public source. <b>How much evidence exists differs a lot by region</b>, so every region carries an evidence label. Texas (ERCOT) is covered in the most depth. <b>Probabilities are stated assumptions, not validated predictions.</b>`)}
+  <div class="grid g4">
+    <div class="card kpi"><div class="kl">Regions covered</div><div class="kv">${u.regions.length}</div><div class="small">${llKind('OBSERVED')} ${withProj} with named projects · all with EIA demand data</div></div>
+    <div class="card kpi"><div class="kl">Named large-load projects tracked</div><div class="kv">${n(u.n_projects)}</div><div class="small">${llKind('OBSERVED')} each with sources; ${n(LL.usRows.filter(r => r.announced_mw === null).length)} have no published MW</div></div>
+    <div class="card kpi"><div class="kl">Named projects on the grid in 2030 (P50)</div><div class="kv">${n(t.p50[i30] / 1000, 1)} GW</div><div class="small">${llKind('MODEL')} 80% range ${n(t.p10[i30] / 1000, 1)}–${n(t.p90[i30] / 1000, 1)} GW · a floor, not a forecast</div></div>
+    <div class="card kpi"><div class="kl">Largest reported utility pipeline</div><div class="kv">${n(Math.max(...pipes.map(p => p.gw || 0)), 1)} GW</div><div class="small">${llKind('OBSERVED')} ${esc(pipes.sort((a, b) => (b.gw || 0) - (a.gw || 0))[0].name)}</div></div>
+  </div>
+  <div class="card" style="margin-top:18px;overflow:auto"><div class="hd"><h3>Every US region at a glance</h3><span class="small">click a region for detail</span></div>
+    <table class="tbl" id="regtbl"><thead><tr><th>Region</th><th>Evidence</th><th class="r">2025 peak (GW)</th><th>Operator / utility forecast</th><th>Reported pipelines (not added together)</th><th class="r">Named projects</th><th class="r">Named projects on grid, 2030 P50 (MW)</th></tr></thead><tbody>
+    ${u.regions.map(r => `<tr data-r="${esc(r.id)}" tabindex="0"><td><b>${esc(r.id)}</b><div class="small">${esc(r.label)}</div></td><td>${evidTag(r.evidence_level)}</td>
+      <td class="r">${r.last_full_year && r.last_full_year.peak_gw ? n(r.last_full_year.peak_gw, 1) : '<span class="small">see note</span>'}</td>
+      <td class="small">${r.official.map(o => `${esc(o.name)}: ${fmtPts(o)}`).join('<br>')}</td>
+      <td class="small">${r.pipelines.length ? r.pipelines.map(p => `${esc(p.name)}: <b>${p.gw ? n(p.gw, 1) + ' GW' : esc(p.gw_range.join('–')) + ' GW'}</b>`).join('<br>') : 'none published'}</td>
+      <td class="r">${r.named.n_projects}${r.named.n_projects ? `<div class="small">${r.named.n_mw_disclosed} with MW</div>` : ''}</td>
+      <td class="r">${r.named.grid_mw ? n(r.named.grid_mw.p50[i30]) + `<div class="small">${n(r.named.grid_mw.p10[i30])}–${n(r.named.grid_mw.p90[i30])}</div>` : '–'}</td></tr>`).join('')}
+    </tbody></table>
+    <p class="small">Peaks are the highest hour of summed balancing-authority demand (EIA-930). Forecasts use each operator's own definition and year; they are shown, not combined. ${evidTag('deep')} ${evidTag('moderate')} ${evidTag('thin')} ${evidTag('very thin')}</p>
+    ${srcLine([esc(u.meta.eia930.source), 'operator and utility documents cited on each region page'])}</div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><div class="hd"><h3>Where the named projects are</h3>${llKind('OBSERVED')}</div><div id="c_usmap" class="chart" style="height:420px"></div>
+      <p class="small">Marker shape = sector; size = published MW. Projects with no published MW are drawn small. <a href="#/ll_map">Open the full project map →</a></p></div>
+    <div class="card"><div class="hd"><h3>Named projects nationwide: grid demand (MW)</h3>${llKind('MODEL')}</div><div id="c_usfan" class="chart" style="height:380px"></div>
+      <p class="small">All ${n(u.n_projects)} named projects through the same stage model, with shared risk across regions. Behind-the-meter load is excluded from grid demand; loads already running before 2026 are excluded.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px"><h3>Read this before using the numbers</h3><ul class="tight">${u.caveats.map(c => `<li>${esc(c)}</li>`).join('')}
+    <li>Duplicate check across the whole country: ${u.duplicates.merged.length} automatic merges, ${u.duplicates.known_phases.length} known phase splits of the same campus, ${u.duplicates.review.length} pairs flagged for a person to check (see Methods).</li></ul></div>`;
+  document.querySelectorAll('#regtbl tr[data-r]').forEach(tr => { const g = () => go('ll_region', { r: tr.dataset.r }); tr.onclick = g; tr.onkeydown = e => { if (e.key === 'Enter') g(); }; });
+  fanChart('c_usfan', yrs, t, u.total_announced_grid_mw, 'MW');
+  await usMap();
+  const c = mk('c_usmap', {
+    tooltip: { trigger: 'item', formatter: p => p.data ? `<b>${esc(p.data.r.name)}</b><br>${esc(p.data.r.iso)} · ${esc(p.data.r.iso)} · ${esc(p.data.r.stage_label)}<br>${p.data.r.announced_mw ? n(p.data.r.announced_mw) + ' MW' : 'MW not disclosed'}` : esc(p.name) },
+    legend: { bottom: 0, data: Object.values(SECTOR).map(v => v[0]) },
+    geo: { map: 'usa', roam: true, center: [-96.5, 38.2], zoom: 1.3, itemStyle: { areaColor: '#f3f4f1', borderColor: '#9aa39c' }, emphasis: { disabled: true } },
+    series: Object.entries(SECTOR).map(([k, v]) => ({ name: v[0], type: 'scatter', coordinateSystem: 'geo', symbol: v[1], color: v[2], itemStyle: { borderColor: '#111', borderWidth: 1 },
+      symbolSize: d => d[2] ? 6 + Math.sqrt(d[2]) / 3 : 7, data: LL.usRows.filter(r => r.sector === k && r.lat !== null).map(r => ({ value: [r.lon, r.lat, r.announced_mw || 0], r })) }))
+  });
+  c && c.on('click', p => p.data && p.data.r && go('ll_map', { q: p.data.r.name }));
+};
+
+/* ------------------------------------------------------------ region detail */
+P.ll_region = async q => {
+  await usData();
+  const u = LL.us, rid = q.r && u.regions.find(x => x.id === q.r) ? q.r : 'PJM', r = u.regions.find(x => x.id === rid), yrs = u.years, i30 = yrs.indexOf(2030);
+  const hist = r.eia930.filter(h => h.hours >= 8700), hy = hist.map(h => String(h.year));
+  const rows = LL.usRows.filter(x => x.iso === rid);
+  main.innerHTML = llHead(`${esc(r.label)}`, `Regional electricity demand and large loads · ${evidTag(r.evidence_level)}`, 'All US regions') + `
+  <div class="controls"><label>Region<select id="f_reg">${u.regions.map(x => `<option value="${esc(x.id)}" ${x.id === rid ? 'selected' : ''}>${esc(x.id)} (${esc(x.evidence_level)} evidence)</option>`).join('')}</select></label>
+    ${rid === 'ERCOT' ? '<a class="btn" href="#/ll">Open the ERCOT deep dive →</a>' : ''}</div>
+  ${what(`${esc(r.evidence_note)} Annual energy (TWh) and peak demand (GW) are different quantities and are shown separately.`)}
+  <div class="grid g2">
+    <div class="card"><div class="hd"><h3>Annual electricity demand (TWh)</h3>${llKind('OBSERVED')}</div><div id="c_twh" class="chart" style="height:260px"></div></div>
+    <div class="card"><div class="hd"><h3>Hourly peak demand (GW)</h3>${llKind('OBSERVED')}</div>${r.eia930_note ? `<p class="small">${esc(r.eia930_note)}</p>` : '<div id="c_pk" class="chart" style="height:260px"></div>'}</div>
+  </div>
+  ${srcLine([esc(u.meta.eia930.source), 'balancing authorities: ' + r.balancing_authorities.map(esc).join(', '), 'complete calendar years only'])}
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>What the grid operator or utilities expect ${llKind('OBSERVED')}</h3>
+      ${r.official.map(o => `<div class="event"><b>${esc(o.name)}</b> <span class="small">(${esc(o.metric)})</span><div>${fmtPts(o)}</div>${o.note ? `<div class="small">${esc(o.note)}</div>` : ''}<div class="small">${src(o.source.url, o.source.publisher)} · ${esc(o.source.published)} · ${o.source.source_type === 'primary' ? '<b>primary</b>' : 'secondary'}</div></div>`).join('')}</div>
+    <div class="card"><h3>Reported pipelines and queues ${llKind('OBSERVED')}</h3>
+      ${r.pipelines.length ? r.pipelines.map(p => `<div class="event"><b>${esc(p.name)}: ${p.gw ? n(p.gw, 2) + ' GW' : esc(p.gw_range.join('–')) + ' GW'}</b> <span class="small">as of ${esc(p.date)}</span><div class="small">${esc(p.note)}</div><div class="small">${src(p.source.url, p.source.publisher)}</div></div>`).join('') : '<p class="small">No pipeline or queue total has been published for this region.</p>'}
+      <p class="small">${rid === 'ERCOT' ? 'ERCOT publishes its queue by status, so GridFuture converts it into expected load (see the ERCOT deep dive).' : 'Shown as reported. GridFuture does not convert these into expected load, because no status breakdown is published and the same project often applies to several utilities.'}</p></div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="hd"><h3>Named projects in ${esc(rid)}: grid demand (MW)</h3>${llKind('MODEL')}</div>
+    ${r.named.grid_mw ? `<div id="c_rfan" class="chart" style="height:320px"></div><p class="small">${r.named.n_projects} named projects (${r.named.n_mw_disclosed} with a published MW). 2030 P50 ${n(r.named.grid_mw.p50[i30])} MW, 80% range ${n(r.named.grid_mw.p10[i30])}–${n(r.named.grid_mw.p90[i30])} MW. This covers named projects only and is a floor for the region, not a regional forecast.</p>` : '<p>No named large-load project with a public MW figure was found for this region. That reflects thin public disclosure, not an absence of new load.</p>'}</div>
+  ${rows.length ? `<div class="card" style="margin-top:18px;overflow:auto"><h3>Projects</h3><table class="tbl"><tr><th>Project</th><th>Place</th><th>Stage</th><th class="r">Published MW (definition)</th><th class="r">Expected grid MW 2030</th><th>Sources</th></tr>
+    ${rows.map(x => `<tr><td><b>${esc(x.name)}</b><div class="small">${esc(x.developer)}${x.tenant ? ' · ' + esc(x.tenant) : ''}</div></td><td>${esc(x.city || x.county || '–')}</td><td>${stageTag(x.stage, x.stage_label)}${x.stage_note ? `<div class="small">${esc(x.stage_note)}</div>` : ''}</td>
+      <td class="r">${mw(x.announced_mw)}<div class="small wrapdef">${esc(x.mw_definition.split(' (')[0])}</div></td><td class="r">${n(x.expected_grid_mw['2030'])}${x.grid_share < 1 ? `<div class="small">${x.grid_share === 0 ? 'behind the meter' : 'partly behind the meter'}</div>` : ''}${x.in_base_year_demand ? '<div class="small">already in base demand</div>' : ''}</td>
+      <td class="small">${x.evidence.map(e => src(e.url, e.publisher)).join('<br>')}</td></tr>`).join('')}</table></div>` : ''}`;
+  $('#f_reg').onchange = () => go('ll_region', { r: $('#f_reg').value });
+  mk('c_twh', { grid: { left: 58, right: 30, top: 20, bottom: 30 }, tooltip: { trigger: 'axis', valueFormatter: v => n(v, 0) + ' TWh' }, xAxis: ax(hy), yAxis: Object.assign(ay('TWh'), { scale: true }), series: [lineSeries(rid, hist.map(h => h.twh), OI.blue, 'solid', 'circle', { endLabel: { show: false } })] });
+  if (!r.eia930_note) mk('c_pk', { grid: { left: 58, right: 30, top: 20, bottom: 30 }, tooltip: { trigger: 'axis', valueFormatter: v => n(v, 1) + ' GW' }, xAxis: ax(hy), yAxis: Object.assign(ay('GW'), { scale: true }), series: [lineSeries(rid, hist.map(h => h.peak_gw), OI.verm, 'dashed', 'triangle', { endLabel: { show: false } })] });
+  if (r.named.grid_mw) fanChart('c_rfan', yrs, r.named.grid_mw, r.named.announced_grid_mw, 'MW');
+};
 function srcLine(items) { return `<p class="srcline">Source: ${items.join(' · ')}</p>`; }
 function csvDownload(name, rows, cols) {
   const q = v => { v = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
@@ -38,7 +142,7 @@ P.ll = async () => {
   await llData();
   const s = LL.s, h = s.headline, rf = s.regional.scenarios, yrs = s.regional.years.map(String);
   const revs = await api('v1/forecasts/revisions');
-  main.innerHTML = llHead('Electricity intelligence dashboard', 'How much of the announced large-load electricity demand in Texas will actually show up, where, and when?') + `
+  main.innerHTML = llHead('ERCOT dashboard', 'How much of the announced large-load electricity demand in Texas will actually show up, where, and when?') + `
   ${what(`ERCOT's queue holds <b>${n(h.queue_gw)} GW</b> of large-load requests (mostly data centres) against a record peak of <b>${n(s.record_peak.mw / 1000, 1)} GW</b>. GridFuture estimates how much of that is likely to draw power, with ranges, and keeps every number tied to a source. <b>The probabilities are stated assumptions, not validated predictions.</b>`)}
   <div class="grid g4">
     <div class="card kpi"><div class="kl">Requested large load in ERCOT's queue</div><div class="kv">${n(h.queue_gw)} GW</div><div class="small">${llKind('OBSERVED')} June 2026 · ${n(s.queue.data_center_share * 100)}% data centres</div></div>
@@ -100,20 +204,21 @@ function scenChart(id, reg) {
 
 /* ------------------------------------------------------------ 2-4. project tracker (map / data centres / industrial) */
 async function tracker(q, preset) {
-  await llData();
-  const rows = LL.rows;
+  await usData();
+  const rows = LL.usRows, region = q.region || '';
   const sector = q.sector ?? (preset === 'dc' ? 'dc' : preset === 'ind' ? 'ind' : ''), stage = q.stage || '', text = (q.q || '').toLowerCase();
   const keep = r => (!sector || (sector === 'dc' ? !INDUSTRIAL.includes(r.sector) : sector === 'ind' ? INDUSTRIAL.includes(r.sector) : r.sector === sector))
-    && (!stage || String(r.stage) === stage) && (!text || (r.name + ' ' + r.developer + ' ' + (r.county || '') + ' ' + (r.tenant || '')).toLowerCase().includes(text));
+    && (!stage || String(r.stage) === stage) && (!region || r.iso === region) && (!text || (r.name + ' ' + r.developer + ' ' + (r.county || '') + ' ' + (r.city || '') + ' ' + (r.state || '') + ' ' + (r.tenant || '')).toLowerCase().includes(text));
   const shown = rows.filter(keep);
   const title = preset === 'dc' ? 'Data center tracker' : preset === 'ind' ? 'Industrial demand tracker' : 'Large-load project map';
   const page = preset === 'dc' ? 'll_dc' : preset === 'ind' ? 'll_ind' : 'll_map';
   const tot = shown.reduce((a, r) => a + (r.in_base_year_demand ? 0 : r.capacity_basis_mw), 0), exp30 = shown.reduce((a, r) => a + r.expected_grid_mw['2030'], 0);
-  main.innerHTML = llHead(title, `${shown.length} of ${rows.length} named ERCOT projects · ${n(tot)} MW announced (facility basis) · ${n(exp30)} MW expected on the grid in 2030 (probability-weighted)`) + `
+  main.innerHTML = llHead(title, `${shown.length} of ${rows.length} named US projects · ${n(tot)} MW announced (facility basis) · ${n(exp30)} MW expected on the grid in 2030 (probability-weighted)`, 'All US regions') + `
   ${what('Every row is a project named in a public source, with its stage, its MW exactly as published (and what the MW means), and links to the evidence. Projects with no published MW stay listed but add 0 MW: GridFuture never converts investment dollars into megawatts.')}
   <div class="controls">
-    <label>Search<input id="f_q" value="${esc(q.q || '')}" placeholder="name, developer, county"></label>
+    <label>Search<input id="f_q" value="${esc(q.q || '')}" placeholder="name, developer, city, state"></label>
     <label>Sector<select id="f_sec"><option value="">All</option><option value="dc" ${sector === 'dc' ? 'selected' : ''}>All data centres</option><option value="ind" ${sector === 'ind' ? 'selected' : ''}>All industrial</option>${Object.entries(SECTOR).map(([k, v]) => `<option value="${k}" ${k === sector ? 'selected' : ''}>${v[0]}</option>`).join('')}</select></label>
+    <label>Region<select id="f_reg"><option value="">All US</option>${LL.us.regions.map(x => `<option value="${esc(x.id)}" ${x.id === region ? 'selected' : ''}>${esc(x.id)}</option>`).join('')}</select></label>
     <label>Stage<select id="f_stg"><option value="">All</option>${Object.entries(LL.s.stages).map(([k, v]) => `<option value="${k}" ${k === stage ? 'selected' : ''}>${STAGE_SYMBOL[k]} ${esc(v.label)}</option>`).join('')}</select></label>
     <button class="btn ghost" id="dl">Download CSV</button>
   </div>
@@ -122,15 +227,15 @@ async function tracker(q, preset) {
       <p class="small">Marker shape = sector; size = announced MW. ${rows.filter(r => r.lat === null).length} projects without a published site are not mapped. Boundaries: Natural Earth (public domain).</p></div>
     <div class="card"><div class="hd"><h3>Evidence</h3><span class="small">click a row or marker</span></div><div id="evid"><p class="small">Select a project to see its sources, MW definition and stage history.</p></div></div>
   </div>
-  <div class="card" style="margin-top:18px;overflow:auto"><table class="tbl" id="tbl"><thead><tr><th>Project</th><th>County</th><th>Sector</th><th>Stage</th><th class="r">Announced (definition)</th><th class="r">P(complete)</th><th class="r">Expected grid MW 2030</th><th>Confidence</th></tr></thead><tbody>
-  ${shown.map(r => `<tr data-id="${r.project_id}" tabindex="0"><td><b>${esc(r.name)}</b><div class="small">${esc(r.developer)}${r.tenant ? ' · ' + esc(r.tenant) : ''}</div></td><td>${esc(r.county || '–')}</td><td>${esc(SECTOR[r.sector]?.[0] || r.sector)}</td><td>${stageTag(r.stage, r.stage_label)}</td>
+  <div class="card" style="margin-top:18px;overflow:auto"><table class="tbl" id="tbl"><thead><tr><th>Project</th><th>Region</th><th>Place</th><th>Sector</th><th>Stage</th><th class="r">Announced (definition)</th><th class="r">P(complete)</th><th class="r">Expected grid MW 2030</th><th>Confidence</th></tr></thead><tbody>
+  ${shown.map(r => `<tr data-id="${r.project_id}" tabindex="0"><td><b>${esc(r.name)}</b><div class="small">${esc(r.developer)}${r.tenant ? ' · ' + esc(r.tenant) : ''}</div></td><td>${esc(r.iso)}</td><td>${esc(r.city || r.county || '–')}</td><td>${esc(SECTOR[r.sector]?.[0] || r.sector)}</td><td>${stageTag(r.stage, r.stage_label)}</td>
     <td class="r">${mw(r.announced_mw)}<div class="small wrapdef">${esc(r.mw_definition.split(' (')[0].split('. ')[0])}</div>${r.in_base_year_demand ? '<div class="small">already in base demand</div>' : ''}</td><td class="r">${n(r.p_complete * 100)}% ${llKind('ASSUMPTION')}</td><td class="r">${n(r.expected_grid_mw['2030'])}${r.grid_share < 1 ? `<div class="small">${r.grid_share === 0 ? 'behind the meter' : 'partly behind the meter'}</div>` : ''}</td><td>${esc(r.confidence)}</td></tr>`).join('')}
   </tbody></table>
-  ${srcLine(['GridFuture ERCOT inventory v' + esc(LL.s.version), 'company releases, regulators and trackers cited per project'])}</div>
+  ${srcLine(['GridFuture inventories: ERCOT v' + esc(LL.s.version) + ', US v' + esc(LL.us.version), 'company releases, regulators, Epoch AI and EEI, cited per project'])}</div>
   <div class="card" style="margin-top:18px"><h3>Excluded after checking the grid</h3><p class="small">Fermi America's 11 GW "HyperGrid" near Amarillo is served by Southwestern Public Service (Southwest Power Pool), not ERCOT, so it is not counted.</p></div>`;
-  const upd = () => go(page, Object.fromEntries(Object.entries({ q: $('#f_q').value, sector: $('#f_sec').value, stage: $('#f_stg').value }).filter(([, v]) => v)));
-  $('#f_sec').onchange = upd; $('#f_stg').onchange = upd; $('#f_q').onchange = upd;
-  $('#dl').onclick = () => csvDownload('gridfuture_ercot_large_loads.csv', shown, [['project_id', 'project_id'], ['name', 'name'], ['developer', 'developer'], ['tenant', 'tenant'], ['county', 'county'], ['sector', 'sector'], ['stage', 'stage'], ['stage_label', 'stage_label'], ['announced_mw', 'announced_mw'], ['mw_definition', 'mw_definition'], ['capacity_basis_mw', 'capacity_basis_mw'], ['p_complete', 'p_complete_assumption'], [r => r.expected_grid_mw['2030'], 'expected_grid_mw_2030'], ['behind_the_meter', 'behind_the_meter'], ['confidence', 'confidence'], [r => r.evidence.map(e => e.url).join(' | '), 'evidence_urls']]);
+  const upd = () => go(page, Object.fromEntries(Object.entries({ q: $('#f_q').value, region: $('#f_reg').value, sector: $('#f_sec').value, stage: $('#f_stg').value }).filter(([, v]) => v)));
+  $('#f_reg').onchange = upd; $('#f_sec').onchange = upd; $('#f_stg').onchange = upd; $('#f_q').onchange = upd;
+  $('#dl').onclick = () => csvDownload('gridfuture_us_large_loads.csv', shown, [['project_id', 'project_id'], ['iso', 'region'], ['state', 'state'], ['name', 'name'], ['developer', 'developer'], ['tenant', 'tenant'], ['county', 'county'], ['sector', 'sector'], ['stage', 'stage'], ['stage_label', 'stage_label'], ['announced_mw', 'announced_mw'], ['mw_definition', 'mw_definition'], ['capacity_basis_mw', 'capacity_basis_mw'], ['p_complete', 'p_complete_assumption'], [r => r.expected_grid_mw['2030'], 'expected_grid_mw_2030'], ['behind_the_meter', 'behind_the_meter'], ['confidence', 'confidence'], [r => r.evidence.map(e => e.url).join(' | '), 'evidence_urls']]);
   const show = id => {
     const r = rows.find(x => x.project_id === id); if (!r) return;
     $('#evid').innerHTML = `<h4 style="margin:0">${esc(r.name)} <span class="small mono">${r.project_id}</span></h4>
@@ -145,14 +250,16 @@ async function tracker(q, preset) {
     document.querySelectorAll('#tbl tr[data-id]').forEach(t => t.classList.toggle('sel', t.dataset.id === id));
   };
   document.querySelectorAll('#tbl tr[data-id]').forEach(t => { t.onclick = () => show(t.dataset.id); t.onkeydown = e => { if (e.key === 'Enter') show(t.dataset.id); }; });
-  if (!echarts.getMap('txregion')) { const g = await (await fetch(LIVE ? 'sapi/texas_region.geojson' : 'geo/texas_region.geojson')).json(); echarts.registerMap('txregion', g); }
+  await usMap();
+  const tx = region === 'ERCOT', focus = shown.filter(r => r.lat !== null);
+  const ctr = tx ? [-99.5, 31.2] : region && focus.length ? [focus.reduce((a, r) => a + r.lon, 0) / focus.length, focus.reduce((a, r) => a + r.lat, 0) / focus.length] : [-96.5, 38.5];
   const c = mk('c_map', {
     tooltip: { trigger: 'item', formatter: p => p.data ? `<b>${esc(p.data.r.name)}</b><br>${esc(p.data.r.stage_label)}<br>${p.data.r.announced_mw ? n(p.data.r.announced_mw) + ' MW (' + esc(p.data.r.mw_definition.split('(')[0]) + ')' : 'MW not disclosed'}` : esc(p.name) },
     legend: { bottom: 0, data: Object.values(SECTOR).map(v => v[0]) },
-    geo: { map: 'txregion', roam: true, center: [-99.5, 31.2], zoom: 1.9, itemStyle: { areaColor: '#f3f4f1', borderColor: '#9aa39c' }, emphasis: { disabled: true }, label: { show: false } },
+    geo: { map: 'usa', roam: true, center: ctr, zoom: tx ? 4.2 : region ? 2.2 : 1.3, itemStyle: { areaColor: '#f3f4f1', borderColor: '#9aa39c' }, emphasis: { disabled: true }, label: { show: false } },
     series: Object.entries(SECTOR).map(([k, v]) => ({
       name: v[0], type: 'scatter', coordinateSystem: 'geo', symbol: v[1], color: v[2], itemStyle: { borderColor: '#111', borderWidth: 1 },
-      symbolSize: d => d[2] ? 8 + Math.sqrt(d[2]) / 2.2 : 9,
+      symbolSize: d => d[2] ? 6 + Math.sqrt(d[2]) / 3 : 7,
       data: shown.filter(r => r.sector === k && r.lat !== null).map(r => ({ value: [r.lon, r.lat, r.announced_mw || 0], r }))
     }))
   });
@@ -206,7 +313,7 @@ P.ll_regional = async () => {
   const s = LL.s, h = s.regional_history, reg = s.regional, yrs = reg.years.map(String);
   const all = h.data, bas = ['ERCO', 'PJM', 'MISO'], lab = { ERCO: 'ERCOT', PJM: 'PJM', MISO: 'MISO' };
   const years = all.ERCO.filter(r => r.hours >= 8700).map(r => r.year);
-  main.innerHTML = llHead('Regional electricity demand', 'Observed demand in the three pilot markets, and the ERCOT energy outlook') + `
+  main.innerHTML = llHead('ERCOT energy outlook', 'Observed demand in ERCOT, PJM and MISO, and the ERCOT energy outlook. Every other region is on the Regions page.') + `
   ${what('Annual energy (TWh) and peak demand (GW) are different quantities and are shown separately. History is EIA Form 930 hourly demand for each balancing authority.')}
   <div class="grid g2">
     <div class="card"><div class="hd"><h3>Annual electricity demand (TWh)</h3>${llKind('OBSERVED')}</div><div id="c_twh" class="chart" style="height:300px"></div></div>
@@ -275,9 +382,9 @@ P.ll_alerts = async () => {
 
 /* ------------------------------------------------------------ 10. research & methodology */
 P.ll_methods = async () => {
-  await llData();
+  await usData();
   const s = LL.s, v = (await api('v1/models/validation')).validation, ag = v.aggregate, d = v.dedupe;
-  main.innerHTML = llHead('Research and methodology', 'How the numbers are made, what was tested, and what is not yet proven') + `
+  main.innerHTML = llHead('Research and methodology', 'How the numbers are made, what was tested, and what is not yet proven', 'All US regions') + `
   <div class="warnbox"><b>Verdict:</b> ${esc(v.verdict)}</div>
   <div class="card"><h3>Research question</h3><p>What share of announced large-load electricity demand in ERCOT materialises, when, and can stage-based evidence predict it better than taking announcements at face value?</p>
   <h4>Method in five steps</h4><ol class="tight"><li><b>Inventory:</b> named projects from primary sources (company releases, regulator filings) and labelled secondary trackers; every MW keeps its published definition.</li>
@@ -295,6 +402,11 @@ P.ll_methods = async () => {
       <p class="small">The rules were tuned on these same examples, so this is an in-sample check. The remaining error is a campus-level "2 GW" announcement merged with its 1.4 GW first phase.</p>
       <h4>Manual review queue</h4><table class="tbl">${d.review_queue.map(r => `<tr><td class="mono">${r.a} ↔ ${r.b}</td><td class="r">${n(r.score * 100)}%</td><td class="small">${r.name_conflict ? 'Different names: ' + r.name_conflict.map(esc).join(', ') : ''}</td></tr>`).join('') || '<tr><td>Empty</td></tr>'}</table></div>
   </div>
+  <div class="card" style="margin-top:18px"><h3>Nationwide coverage and duplicate check</h3>
+    <p>The same project model runs in every region. Evidence differs: ${LL.us.regions.map(r => `${esc(r.id)} ${evidTag(r.evidence_level)}`).join(' · ')}.</p>
+    <p class="small">Outside ERCOT, no operator publishes its large-load queue by status, so only named projects are modelled and utility pipelines are shown as reported. Stage probabilities are the same everywhere and are not validated outside Texas. Project MW outside Texas often comes from Epoch AI satellite estimates (labelled secondary) or the EEI large-load list.</p>
+    <p>Duplicate check over all ${LL.us.duplicates.n} projects: ${LL.us.duplicates.merged.length} automatic merges; known phases of one campus kept apart on purpose: ${LL.us.duplicates.known_phases.map(m => `<span class="mono">${m.a} ↔ ${m.b}</span>`).join(', ') || 'none'}.</p>
+    <table class="tbl"><tr><th>Pair for a person to check</th><th class="r">Similarity</th><th>Why it was not merged</th></tr>${LL.us.duplicates.review.map(r => `<tr><td class="mono">${r.a} ↔ ${r.b}</td><td class="r">${n(r.score * 100)}%</td><td class="small">${r.name_conflict ? 'Different names: ' + r.name_conflict.map(esc).join(', ') : 'Below the merge threshold'}${r.km !== null ? ' · ' + n(r.km, 0) + ' km apart' : ''}</td></tr>`).join('')}</table></div>
   <div class="card" style="margin-top:18px"><h3>Backtest 3: projects whose promised date has passed</h3>
     <table class="tbl"><tr><th>Project</th><th>Promised</th><th>Stage now</th><th class="r">Announced</th><th class="r">Operating</th></tr>
     ${v.due_projects.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.promised)}</td><td>${esc(p.stage_now)}</td><td class="r">${mw(p.announced_mw)}</td><td class="r">${mw(p.operational_mw)}</td></tr>`).join('')}</table>

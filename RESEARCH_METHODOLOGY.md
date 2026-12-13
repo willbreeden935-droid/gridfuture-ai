@@ -36,6 +36,10 @@ See DATA_CATALOG.md. Every number keeps its source, unit, definition and date.
 ## Sensitivity
 Reported in-app: stage probabilities low/high, correlation 0/0.6, extra 1-year delay.
 
+## Nationwide extension (2026-12-13)
+
+The research question is now asked for every US grid region, but the evidence to answer it exists in depth only for ERCOT. For the other ten regions GridFuture reports (1) observed demand, (2) the operator's or utilities' own forecast, (3) reported pipelines as published, and (4) named projects through the ERCOT-calibrated stage model, with an explicit evidence level. No validation outside ERCOT has been attempted; doing so needs dated project histories per region (for example PJM large-load adjustment vintages and utility IRP vintages).
+
 ## Uncertainty and limitations
 Subjective probabilities; small named sample; secondary transcriptions of ERCOT slides; ISO inferred from location for some projects; behind-the-meter grid share is a rule of thumb.
 

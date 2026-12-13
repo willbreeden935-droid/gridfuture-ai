@@ -16,6 +16,18 @@ All large-load data lives in `data/largeload/`. Retrieved 2026-12-12 to 2026-12-
 | Revision feed | `revisions.json` | Curated from the evidence above | Same | 8 events, 2025-11 to 2026-12 | With evidence |
 | State boundaries | `texas_region.geojson` | Natural Earth 1:50m admin-1 | Public domain | TX, NM, OK, LA, AR | Static |
 
+## Nationwide layer (added 2026-12-13)
+
+| File | What it holds | Source and licence | Refresh |
+|---|---|---|---|
+| `data/largeload/us_inventory.json` | 11 US regions: balancing authorities, EIA-930 history, operator/utility forecasts, reported pipelines, evidence level; 26 named non-ERCOT projects with evidence | Operator and utility documents, regulators, company releases (primary); Epoch AI Frontier Data Centers directory (CC BY 4.0), EEI Large Load Projects list (Nov 2026), trade press (secondary). Every item carries its URL. | Manual review; rebuild with `scripts/make_us.py` then `scripts/make_regions.py` |
+| `data/largeload/us_states.geojson` | Lower-48 state outlines for the national map | Natural Earth admin-1 (public domain) | Static |
+| EIA-930 regional history | Annual TWh and coincident peak GW per region, 2015-2026 | EIA Form 930 `demand_adjusted_mwh` via PUDL nightly (CC BY 4.0); `scripts/eia930_regions.py` | Re-run script on a new PUDL build |
+
+Data cleaning: an hour where one balancing authority reports more than 1.25 x its own 99th-percentile demand for that year is dropped as a data error. This removed a false 224 GW PJM "peak" in 2020 that the earlier ERCOT-pilot chart showed (corrected value 145.4 GW).
+
+Evidence levels: **deep** (ERCOT: queue by status, audit, 20 projects), **moderate** (PJM, MISO: ISO forecast with large-load adjustments plus several named campuses), **thin** (SPP, Southeast, NYISO, California, Northwest & Mountain West, Southwest), **very thin** (Florida, ISO-NE: no named project with a published MW found).
+
 ## Units and definitions
 
 - **MW (IT):** power available to computing equipment.
@@ -25,6 +37,10 @@ All large-load data lives in `data/largeload/`. Retrieved 2026-12-12 to 2026-12-
 - **Non-simultaneous vs coincident:** ERCOT's observed large load is the sum of each load's own monthly peak; coincident with system peak it was 98% of that (March 2025).
 
 ## Known gaps
+- Outside ERCOT no operator publishes its large-load queue by status, so pipelines (Dominion 54.9 GW, PG&E 12.9 GW, NYISO 12.7 GW, APS 8 GW, SRP 2 GW, ISO-NE 0.285 GW) are shown as reported and never converted or summed.
+- Northern Virginia, the largest data-center market, is represented only by Dominion's pipeline total: individual campuses rarely publish MW.
+- Several EEI-listed projects have no stage in the source; they are set to stage 2 (site identified) and labelled "stage not stated in source".
+- Southeast and Northwest regions group many utilities; their peaks are sums of balancing-authority demand at the same hour.
 
 - ERCOT does not publish project-level queue data; the named inventory covers a small share of the queue.
 - Samsung Taylor, TI Sherman, Tesla Robstown, ExxonMobil Baytown and the Wilbarger hydrogen project have no published MW; they add 0 MW.

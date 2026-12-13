@@ -150,3 +150,14 @@ body.llmode .scn,body.llmode .scnplain{display:none}
 .delta.up{color:#004b75;background:#e8f3fb;border-color:#0072B2}.delta.down{color:#8c3c00;background:#fdf0e7;border-color:#D55E00;border-style:dashed}
 .controls input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px;min-width:220px}
 .wrapdef{white-space:normal;max-width:200px;margin-left:auto}.tbl .stg{white-space:normal}
+/* evidence-level tags (shape + text, not colour alone) */
+.evid{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1.5px solid #333;white-space:nowrap;background:#fff;color:#111}
+.evid span{letter-spacing:1px;margin-right:2px}
+.ev-deep{background:#0072B2;color:#fff;border-color:#0072B2}
+.ev-moderate{background:#cfe6f5;border-color:#0072B2}
+.ev-thin{background:#fff;border-style:dashed}
+.ev-verythin{background:#fff;border-style:dotted;color:#444}
+#regtbl tr[data-r]{cursor:pointer}
+#regtbl tr[data-r]:hover,#regtbl tr[data-r]:focus{background:#f2f6f8}
+#regtbl td.small{min-width:230px}
+#regtbl td:first-child{min-width:170px}
